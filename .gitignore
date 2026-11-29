@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.lake/
+tests/h0_brute
+tests/h0_fixed
+*.cnf
+*.aux
+*.log
+*.out
+.DS_Store

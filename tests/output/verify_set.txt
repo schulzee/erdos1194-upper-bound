@@ -1,0 +1,5 @@
+reference/A_c10_D16_5.txt: |A|=650 max A=90740656 Sidon=True covered=[1,512] max_(2<=n<=512) a_n ln n / n^3 = 74.17  max over the upper half (257..512): 28.58
+reference/A_c20_D24_5.txt: |A|=750 max A=181520752 Sidon=True covered=[1,512] max_(2<=n<=512) a_n ln n / n^3 = 412.68  max over the upper half (257..512): 57.64
+reference/A_c30_D16_6.txt: |A|=1654 max A=1936289655 Sidon=True covered=[1,1024] max_(2<=n<=1024) a_n ln n / n^3 = 617.25  max over the upper half (513..1024): 88.99
+reference/A_c60_D12_6.txt: |A|=1698 max A=3872073062 Sidon=True covered=[1,1024] max_(2<=n<=1024) a_n ln n / n^3 = 1248.62  max over the upper half (513..1024): 174.65
+A_quick_c60_D12_4.txt: |A|=430 max A=77722793 Sidon=True covered=[1,256] max_(2<=n<=256) a_n ln n / n^3 = 1248.62  max over the upper half (129..256): 125.87

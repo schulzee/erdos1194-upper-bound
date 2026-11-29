@@ -1,0 +1,76 @@
+--- fixed-candidate, seed 21 A=[] I=[1, 2, 3, 4, 5, 6, 7, 8]
+N=4 P=400 W=392 |A|=0 n=8 |Omega|=3136 |Phi0|=17
+bounds: Delta2 <= 544, Delta3 <= 32514048, Delta_{3,2} <= 10368, Delta4 <= 629407744, Delta_{4,2} <= 102760448, Delta_{4,3} <= 32768
+c0=(d=4,z=259): deg2=179 deg3=131012 deg4=102326762  max_{c'} #3-edges{c0,c'}=184  #4-edges{c0,c'}=158408  #4-edges{c0,c',c''}=225   deg4/(8n^3W^2)=0.1626
+c0=(d=5,z=145): deg2=185 deg3=139810 deg4=101116682  max_{c'} #3-edges{c0,c'}=174  #4-edges{c0,c'}=157216  #4-edges{c0,c',c''}=222   deg4/(8n^3W^2)=0.1607
+c0=(d=5,z=325): deg2=185 deg3=101786 deg4=91609420  max_{c'} #3-edges{c0,c'}=174  #4-edges{c0,c'}=123859  #4-edges{c0,c',c''}=222   deg4/(8n^3W^2)=0.1455
+
+--- fixed-candidate, seed 22 A=[12, 71, 94, 124, 228, 313] I=[1, 2, 3, 4, 5, 6, 7, 8]
+N=4 P=400 W=392 |A|=6 n=8 |Omega|=3136 |Phi0|=47
+bounds: Delta2 <= 1504, Delta3 <= 32514048, Delta_{3,2} <= 10368, Delta4 <= 629407744, Delta_{4,2} <= 102760448, Delta_{4,3} <= 32768
+c0=(d=3,z=246): deg2=751 deg3=65851 deg4=23495623  max_{c'} #3-edges{c0,c'}=146  #4-edges{c0,c'}=50326  #4-edges{c0,c',c''}=161   deg4/(8n^3W^2)=0.0373
+c0=(d=3,z=2): deg2=480 deg3=47709 deg4=25586208  max_{c'} #3-edges{c0,c'}=99  #4-edges{c0,c'}=59051  #4-edges{c0,c',c''}=133   deg4/(8n^3W^2)=0.0407
+c0=(d=3,z=289): deg2=685 deg3=57361 deg4=25512835  max_{c'} #3-edges{c0,c'}=146  #4-edges{c0,c'}=55888  #4-edges{c0,c',c''}=161   deg4/(8n^3W^2)=0.0405
+
+--- fixed-candidate, seed 23 A=[8, 42, 66, 148, 157, 183, 194, 216, 232, 271] I=[1, 2, 3, 4, 6, 7, 10, 12]
+N=6 P=300 W=288 |A|=10 n=8 |Omega|=2304 |Phi0|=111
+bounds: Delta2 <= 3552, Delta3 <= 23887872, Delta_{3,2} <= 10368, Delta4 <= 339738624, Delta_{4,2} <= 75497472, Delta_{4,3} <= 32768
+c0=(d=2,z=171): deg2=1374 deg3=5284 deg4=115561  max_{c'} #3-edges{c0,c'}=46  #4-edges{c0,c'}=1685  #4-edges{c0,c',c''}=41   deg4/(8n^3W^2)=0.0003
+c0=(d=12,z=185): deg2=1397 deg3=3665 deg4=112871  max_{c'} #3-edges{c0,c'}=44  #4-edges{c0,c'}=1324  #4-edges{c0,c',c''}=36   deg4/(8n^3W^2)=0.0003
+c0=(d=1,z=185): deg2=1365 deg3=4827 deg4=129962  max_{c'} #3-edges{c0,c'}=48  #4-edges{c0,c'}=1516  #4-edges{c0,c',c''}=42   deg4/(8n^3W^2)=0.0004
+
+--- fixed-candidate, seed 24 A=[13, 93, 154, 171, 172, 186, 198, 223, 290, 392, 451, 596] I=[3, 6, 7, 9, 13, 16]
+N=8 P=600 W=584 |A|=12 n=6 |Omega|=3504 |Phi0|=157
+bounds: Delta2 <= 3768, Delta3 <= 27247104, Delta_{3,2} <= 7776, Delta4 <= 589344768, Delta_{4,2} <= 86114304, Delta_{4,3} <= 24576
+c0=(d=3,z=245): deg2=1689 deg3=10729 deg4=998957  max_{c'} #3-edges{c0,c'}=50  #4-edges{c0,c'}=4309  #4-edges{c0,c',c''}=49   deg4/(8n^3W^2)=0.0017
+c0=(d=9,z=560): deg2=1200 deg3=10719 deg4=1606549  max_{c'} #3-edges{c0,c'}=46  #4-edges{c0,c'}=7020  #4-edges{c0,c',c''}=49   deg4/(8n^3W^2)=0.0027
+c0=(d=13,z=534): deg2=1305 deg3=9607 deg4=1410510  max_{c'} #3-edges{c0,c'}=49  #4-edges{c0,c'}=8751  #4-edges{c0,c',c''}=46   deg4/(8n^3W^2)=0.0024
+
+--- fixed-candidate, seed 25 A=[3, 54, 78, 96, 196, 215, 223, 237] I=[1, 2, 3, 4, 5, 6, 7, 9, 10]
+N=5 P=250 W=240 |A|=8 n=9 |Omega|=2160 |Phi0|=75
+bounds: Delta2 <= 2700, Delta3 <= 25194240, Delta_{3,2} <= 11664, Delta4 <= 335923200, Delta_{4,2} <= 79626240, Delta_{4,3} <= 36864
+c0=(d=10,z=112): deg2=877 deg3=30348 deg4=1368507  max_{c'} #3-edges{c0,c'}=108  #4-edges{c0,c'}=11114  #4-edges{c0,c',c''}=82   deg4/(8n^3W^2)=0.0041
+c0=(d=4,z=67): deg2=968 deg3=21014 deg4=1309708  max_{c'} #3-edges{c0,c'}=115  #4-edges{c0,c'}=7221  #4-edges{c0,c',c''}=78   deg4/(8n^3W^2)=0.0039
+c0=(d=6,z=4): deg2=875 deg3=18103 deg4=1311363  max_{c'} #3-edges{c0,c'}=77  #4-edges{c0,c'}=6686  #4-edges{c0,c',c''}=75   deg4/(8n^3W^2)=0.0039
+
+--- subsample 5-set check, seed 31 A=[50, 460, 576, 1609, 1923] I=[1, 2, 3, 4, 5, 6, 7, 8]
+SUBSAMPLE of the candidates, keep probability 0.0060: measured values are for the induced subhypergraph
+N=4 P=3000 W=2992 |A|=5 n=8 |Omega|=139 |Phi0|=37 K0=16 max r_A=6 (bound K0 <= r+8N+2 = 40)
+2-edges: 257  Delta2=10 (bound 4n|Phi0| = 1184)  max nbrs in one class=5 (bound 4|Phi0| = 148)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=3 (bound 16nK0+4|Phi0| = 2196); pairs with a common point max=3
+3-edges: 1377  Delta3=53 (bound 1296 n^2 W = 248168448)  Delta_{3,2}=4 (bound 1296 n = 10368)
+4-edges: 46122  Delta4=1744 (bound 8 n^3 W^2 = 36667654144)  Delta_{4,2}=72 (bound 4096 n^2 W = 784334848)  Delta_{4,3}=8 (bound 4096 n = 32768)
+good 4-sets: 5059960   minimal bad 5-sets: 0 (theory: 0)
+ALL BOUNDS HOLD
+
+--- subsample 5-set check, seed 32 A=[796, 1263, 2536, 4739, 6999, 7792, 9932, 16261] I=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+SUBSAMPLE of the candidates, keep probability 0.0008: measured values are for the induced subhypergraph
+N=6 P=20000 W=19988 |A|=8 n=12 |Omega|=170 |Phi0|=81 K0=24 max r_A=12 (bound K0 <= r+8N+2 = 62)
+2-edges: 137  Delta2=6 (bound 4n|Phi0| = 3888)  max nbrs in one class=3 (bound 4|Phi0| = 324)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=2 (bound 16nK0+4|Phi0| = 4932); pairs with a common point max=2
+3-edges: 455  Delta3=17 (bound 1296 n^2 W = 3730240512)  Delta_{3,2}=3 (bound 1296 n = 15552)
+4-edges: 26480  Delta4=769 (bound 8 n^3 W^2 = 5522966470656)  Delta_{4,2}=31 (bound 4096 n^2 W = 11789402112)  Delta_{4,3}=5 (bound 4096 n = 49152)
+good 4-sets: 18200454   minimal bad 5-sets: 0 (theory: 0)
+ALL BOUNDS HOLD
+
+--- subsample 5-set check, seed 33 A=[] I=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+SUBSAMPLE of the candidates, keep probability 0.0150: measured values are for the induced subhypergraph
+N=5 P=1000 W=990 |A|=0 n=10 |Omega|=141 |Phi0|=21 K0=20 max r_A=0 (bound K0 <= r+8N+2 = 42)
+2-edges: 263  Delta2=7 (bound 4n|Phi0| = 840)  max nbrs in one class=4 (bound 4|Phi0| = 84)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=7 (bound 16nK0+4|Phi0| = 3284); pairs with a common point max=5
+3-edges: 5567  Delta3=176 (bound 1296 n^2 W = 128304000)  Delta_{3,2}=10 (bound 1296 n = 12960)
+4-edges: 193980  Delta4=7113 (bound 8 n^3 W^2 = 7840800000)  Delta_{4,2}=245 (bound 4096 n^2 W = 405504000)  Delta_{4,3}=13 (bound 4096 n = 40960)
+good 4-sets: 6023965   minimal bad 5-sets: 0 (theory: 0)
+ALL BOUNDS HOLD
+
+--- subsample 5-set check, seed 34 A=[1813, 1960, 4231, 15028, 23401, 23900, 25497, 34664, 38387, 55268, 57814, 58893] I=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+SUBSAMPLE of the candidates, keep probability 0.0002: measured values are for the induced subhypergraph
+N=8 P=60000 W=59984 |A|=12 n=16 |Omega|=186 |Phi0|=165 K0=32 max r_A=20 (bound K0 <= r+8N+2 = 86)
+2-edges: 89  Delta2=4 (bound 4n|Phi0| = 10560)  max nbrs in one class=2 (bound 4|Phi0| = 660)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=1 (bound 16nK0+4|Phi0| = 8852); pairs with a common point max=0
+3-edges: 272  Delta3=9 (bound 1296 n^2 W = 19901251584)  Delta_{3,2}=3 (bound 1296 n = 20736)
+4-edges: 15568  Delta4=434 (bound 8 n^3 W^2 = 117901893828608)  Delta_{4,2}=21 (bound 4096 n^2 W = 62897782784)  Delta_{4,3}=4 (bound 4096 n = 65536)
+good 4-sets: 31075015   minimal bad 5-sets: 0 (theory: 0)
+ALL BOUNDS HOLD
+
+python3 run_h0b.py  182.29s user 4.76s system 41% cpu 7:30.48 total

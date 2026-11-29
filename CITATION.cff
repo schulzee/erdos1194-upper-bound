@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It is not peer reviewed."
+title: "A perfect difference set with a_n <= C n^3 / log n (upper side of Erdős Problem 1194), modulo a theorem of Delcourt and Postle"
+authors:
+  - alias: schulzee
+    name: "schulzee"
+date-released: 2026-11-29
+license: Apache-2.0
+keywords:
+  - additive combinatorics
+  - perfect difference set
+  - Sidon set
+  - Erdős Problem 1194
+  - conflict-free hypergraph matching
+abstract: >-
+  A written proof, produced by AI agents and checked by AI referees only, that there is a perfect difference
+  set A of positive integers with a_n <= C n^3 / log n for all n >= 2. The proof uses Theorem 1.16 of Delcourt
+  and Postle as a black box. It is not a solution of Erdős Problem 1194. Not peer reviewed by a human.
+references:
+  - type: article
+    title: "Finding an almost perfect matching in a hypergraph avoiding forbidden submatchings"
+    authors:
+      - family-names: Delcourt
+        given-names: Michelle
+      - family-names: Postle
+        given-names: Luke
+    journal: "Journal of the London Mathematical Society"
+    volume: 114
+    issue: 2
+    year: 2026
+    doi: 10.1112/jlms.70660
+    notes: "Article e70660. Theorem 1.16 (arXiv:2204.08981v4) is used as a black box."
+  - type: article
+    title: "On the density of B2-bases"
+    authors:
+      - family-names: Pollington
+        given-names: Andrew D.
+    journal: "Discrete Mathematics"
+    volume: 58
+    start: 209
+    end: 211
+    year: 1986
+    notes: "The closest earlier idea."
+  - type: article
+    title: "A dense infinite Sidon sequence"
+    authors:
+      - family-names: Ajtai
+        given-names: Miklós
+      - family-names: Komlós
+        given-names: János
+      - family-names: Szemerédi
+        given-names: Endre
+    journal: "European Journal of Combinatorics"
+    volume: 2
+    start: 1
+    end: 11
+    year: 1981
+    notes: "The model of the proof."

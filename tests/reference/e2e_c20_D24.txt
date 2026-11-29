@@ -1,0 +1,68 @@
+e2e: N0=8 stages=6 c=20.0 D0=24.0 seed=3   (P_j = ceil(c N^3/ln N), offset +1 at the end)
+stage 0: N=8 P=4925 |A|=0 n=|I|=16 W=4909 |Phi0|=33  rho=(4n|Phi0|+8n^3)/P=7.08
+  thinning: attempts=1  kept=391  class sizes min/mean/max=17/24.4/33  point coincidences among kept=60
+  relations x1+x4=x2+x3 among kept points: 6460783  by number of owners 1/2/3/4: [0, 5159, 131500, 6324124]
+  H': 2-edges=688 Delta2=8 (mean 3.5; D0*4n|Phi0|/W=10.3)  local degree max=5  common 2-degree max=6
+      3-edges=28835 Delta3=338 Delta_(3,2)=10   4-edges=3780906 Delta4=47010 (mean 38679.3; 8n^3D0^3/W=92276.4) Delta_(4,2)=553 Delta_(4,3)=14
+      relations with 2 owners that are NOT Phi0-hits (Lemma 2(b) says 0): 0;  first-moment exponent ln D - d2/2D - d3/3D^2 - d4/4D^3 = +2.34
+  cadical: ['s SATISFIABLE'] in 0.9s  (vars 391, clauses 3810445)
+  verify: S1=True S2=True S3=True R1(Sidon,|A_j|=32<=4N)=True R2=True R4(max=4762<=3P)=True R5=True
+  invariant r_A(u): max over 1<=u<=4N: 241 at u=12;  EXACT max over all u!=0: 241 at |u|=12 (in D(A_j))   | max/N=30.1 max/(N ln N)=14.49  N^1.5=23 N^1.4=18
+  Lemma 5 superset: |Q|=722  max_u Y(u) = 37271081 at u=4;  generic term (2/3)|Q|^4/W = 36903240  ratio=1.01   (N^1.4=18)
+  a_n (with the final shift +1): max over n in [2,16] of a_n ln n / n^3 = 412.68 at n=2;  max A_j = 4762 = 3.22 * (2N)^3/ln(2N)
+stage 1: N=16 P=29547 |A|=32 n=|I|=8 W=29515 |Phi0|=1009  rho=(4n|Phi0|+8n^3)/P=1.23
+  thinning: attempts=1  kept=177  class sizes min/mean/max=16/22.1/28  point coincidences among kept=4
+  relations x1+x4=x2+x3 among kept points: 49044  by number of owners 1/2/3/4: [0, 1961, 2768, 44315]
+  H': 2-edges=1460 Delta2=26 (mean 16.5; D0*4n|Phi0|/W=26.3)  local degree max=9  common 2-degree max=15
+      3-edges=248 Delta3=12 Delta_(3,2)=2   4-edges=9088 Delta4=308 (mean 205.4; 8n^3D0^3/W=1918.5) Delta_(4,2)=15 Delta_(4,3)=4
+      relations with 2 owners that are NOT Phi0-hits (Lemma 2(b) says 0): 0;  first-moment exponent ln D - d2/2D - d3/3D^2 - d4/4D^3 = +2.72
+  cadical: ['s SATISFIABLE'] in 0.0s  (vars 177, clauses 10804)
+  verify: S1=True S2=True S3=True R1(Sidon,|A_j|=48<=4N)=True R2=True R4(max=86888<=3P)=True R5=True
+  invariant r_A(u): max over 1<=u<=4N: 354 at u=11;  EXACT max over all u!=0: 354 at |u|=11 (in D(A_j))   | max/N=22.1 max/(N ln N)=7.98  N^1.5=64 N^1.4=49
+  Lemma 5 superset: |Q|=350  max_u Y(u) = 386466 at u=27;  generic term (2/3)|Q|^4/W = 338952  ratio=1.14   (N^1.4=49)
+  a_n (with the final shift +1): max over n in [17,32] of a_n ln n / n^3 = 29.83 at n=18;  max A_j = 86888 = 9.19 * (2N)^3/ln(2N)
+stage 2: N=32 P=189097 |A|=48 n=|I|=28 W=189033 |Phi0|=2313  rho=(4n|Phi0|+8n^3)/P=2.30
+  thinning: attempts=1  kept=678  class sizes min/mean/max=16/24.2/31  point coincidences among kept=5
+  relations x1+x4=x2+x3 among kept points: 1483468  by number of owners 1/2/3/4: [0, 8159, 17054, 1458255]
+  H': 2-edges=7466 Delta2=37 (mean 22.0; D0*4n|Phi0|/W=32.9)  local degree max=6  common 2-degree max=16
+      3-edges=3887 Delta3=36 Delta_(3,2)=3   4-edges=957853 Delta4=6803 (mean 5651.1; 8n^3D0^3/W=12842.8) Delta_(4,2)=62 Delta_(4,3)=5
+      relations with 2 owners that are NOT Phi0-hits (Lemma 2(b) says 0): 0;  first-moment exponent ln D - d2/2D - d3/3D^2 - d4/4D^3 = +2.62
+  cadical: ['s SATISFIABLE'] in 0.3s  (vars 678, clauses 969234)
+  verify: S1=True S2=True S3=True R1(Sidon,|A_j|=104<=4N)=True R2=True R4(max=566733<=3P)=True R5=True
+  invariant r_A(u): max over 1<=u<=4N: 824 at u=7;  EXACT max over all u!=0: 824 at |u|=7 (in D(A_j))   | max/N=25.8 max/(N ln N)=7.43  N^1.5=181 N^1.4=128
+  Lemma 5 superset: |Q|=1351  max_u Y(u) = 11781446 at u=36;  generic term (2/3)|Q|^4/W = 11748773  ratio=1.00   (N^1.4=128)
+  a_n (with the final shift +1): max over n in [33,64] of a_n ln n / n^3 = 54.43 at n=33;  max A_j = 566733 = 8.99 * (2N)^3/ln(2N)
+stage 3: N=64 P=1260647 |A|=104 n=|I|=44 W=1260519 |Phi0|=10801  rho=(4n|Phi0|+8n^3)/P=2.05
+  thinning: attempts=1  kept=1034  class sizes min/mean/max=9/23.5/38  point coincidences among kept=2
+  relations x1+x4=x2+x3 among kept points: 1205737  by number of owners 1/2/3/4: [0, 12430, 10070, 1183237]
+  H': 2-edges=12785 Delta2=47 (mean 24.7; D0*4n|Phi0|/W=36.2)  local degree max=6  common 2-degree max=21
+      3-edges=2239 Delta3=18 Delta_(3,2)=3   4-edges=885864 Delta4=4156 (mean 3426.9; 8n^3D0^3/W=7473.6) Delta_(4,2)=35 Delta_(4,3)=4
+      relations with 2 owners that are NOT Phi0-hits (Lemma 2(b) says 0): 0;  first-moment exponent ln D - d2/2D - d3/3D^2 - d4/4D^3 = +2.56
+  cadical: ['s SATISFIABLE'] in 0.3s  (vars 1034, clauses 900932)
+  verify: S1=True S2=True S3=True R1(Sidon,|A_j|=192<=4N)=True R2=True R4(max=3779378<=3P)=True R5=True
+  invariant r_A(u): max over 1<=u<=4N: 1575 at u=16;  EXACT max over all u!=0: 1575 at |u|=16 (in D(A_j))   | max/N=24.6 max/(N ln N)=5.92  N^1.5=512 N^1.4=338
+  Lemma 5 superset: |Q|=2066  max_u Y(u) = 9765414 at u=69;  generic term (2/3)|Q|^4/W = 9635641  ratio=1.01   (N^1.4=338)
+  a_n (with the final shift +1): max over n in [65,128] of a_n ln n / n^3 = 56.20 at n=65;  max A_j = 3779378 = 8.74 * (2N)^3/ln(2N)
+stage 4: N=128 P=8644431 |A|=192 n=|I|=98 W=8644175 |Phi0|=36869  rho=(4n|Phi0|+8n^3)/P=2.54
+  thinning: attempts=1  kept=2422  class sizes min/mean/max=12/24.7/39  point coincidences among kept=1
+  relations x1+x4=x2+x3 among kept points: 5247207  by number of owners 1/2/3/4: [0, 30276, 16345, 5200586]
+  H': 2-edges=37253 Delta2=57 (mean 30.8; D0*4n|Phi0|/W=40.1)  local degree max=5  common 2-degree max=24
+      3-edges=4551 Delta3=17 Delta_(3,2)=2   4-edges=4514840 Delta4=8609 (mean 7456.4; 8n^3D0^3/W=12041.4) Delta_(4,2)=33 Delta_(4,3)=3
+      relations with 2 owners that are NOT Phi0-hits (Lemma 2(b) says 0): 0;  first-moment exponent ln D - d2/2D - d3/3D^2 - d4/4D^3 = +2.46
+  cadical: ['s SATISFIABLE'] in 2.0s  (vars 2422, clauses 4556742)
+  verify: S1=True S2=True S3=True R1(Sidon,|A_j|=388<=4N)=True R2=True R4(max=25881713<=3P)=True R5=True
+  invariant r_A(u): max over 1<=u<=4N: 3518 at u=103;  EXACT max over all u!=0: 3518 at |u|=103 (in D(A_j))   | max/N=27.5 max/(N ln N)=5.66  N^1.5=1448 N^1.4=891
+  Lemma 5 superset: |Q|=4843  max_u Y(u) = 42410682 at u=237;  generic term (2/3)|Q|^4/W = 42427073  ratio=1.00   (N^1.4=891)
+  a_n (with the final shift +1): max over n in [129,256] of a_n ln n / n^3 = 57.84 at n=129;  max A_j = 25881713 = 8.55 * (2N)^3/ln(2N)
+stage 5: N=256 P=60511016 |A|=388 n=|I|=181 W=60510504 |Phi0|=150519  rho=(4n|Phi0|+8n^3)/P=2.58
+  thinning: attempts=1  kept=4275  class sizes min/mean/max=12/23.6/39  point coincidences among kept=2
+  relations x1+x4=x2+x3 among kept points: 7418742  by number of owners 1/2/3/4: [0, 50350, 27112, 7341280]
+  H': 2-edges=70342 Delta2=63 (mean 32.9; D0*4n|Phi0|/W=43.2)  local degree max=4  common 2-degree max=19
+      3-edges=3648 Delta3=12 Delta_(3,2)=2   4-edges=6771541 Delta4=7370 (mean 6335.9; 8n^3D0^3/W=10837.5) Delta_(4,2)=22 Delta_(4,3)=3
+      relations with 2 owners that are NOT Phi0-hits (Lemma 2(b) says 0): 0;  first-moment exponent ln D - d2/2D - d3/3D^2 - d4/4D^3 = +2.34
+  cadical: ['s SATISFIABLE'] in 6.7s  (vars 4275, clauses 6845712)
+  verify: S1=True S2=True S3=True R1(Sidon,|A_j|=750<=4N)=True R2=True R4(max=181520752<=3P)=True R5=True
+  invariant r_A(u): max over 1<=u<=4N: 6960 at u=151;  EXACT max over all u!=0: 6960 at |u|=151 (in D(A_j))   | max/N=27.2 max/(N ln N)=4.90  N^1.5=4096 N^1.4=2353
+  Lemma 5 superset: |Q|=8548  max_u Y(u) = 60111470 at u=435;  generic term (2/3)|Q|^4/W = 58821490  ratio=1.02   (N^1.4=2353)
+  a_n (with the final shift +1): max over n in [257,512] of a_n ln n / n^3 = 57.64 at n=258;  max A_j = 181520752 = 8.44 * (2N)^3/ln(2N)
+FINAL: |A|=750 max A=181520752 Sidon(all differences distinct)=True [1,512] covered=True

@@ -1,0 +1,42 @@
+--- seed 1  A=[]  I=[1, 2, 3, 4, 5, 6, 7, 8]
+N=4 P=48 W=40 |A|=0 n=8 |Omega|=320 |Phi0|=17 K0=16 max r_A=0 (bound K0 <= r+8N+2 = 34)
+2-edges: 24248  Delta2=203 (bound 4n|Phi0| = 544)  max nbrs in one class=32 (bound 4|Phi0| = 68)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=196 (bound 16nK0+4|Phi0| = 2116); pairs with a common point max=165
+3-edges: 101482  Delta3=2761 (bound 1296 n^2 W = 3317760)  Delta_{3,2}=60 (bound 1296 n = 10368)
+4-edges: 125  Delta4=57 (bound 8 n^3 W^2 = 6553600)  Delta_{4,2}=16 (bound 4096 n^2 W = 10485760)  Delta_{4,3}=5 (bound 4096 n = 32768)
+ALL BOUNDS HOLD
+
+--- seed 2  A=[3, 5, 10, 23]  I=[1, 3, 4, 6, 8]
+N=4 P=48 W=40 |A|=4 n=5 |Omega|=200 |Phi0|=23 K0=17 max r_A=4 (bound K0 <= r+8N+2 = 38)
+2-edges: 12349  Delta2=153 (bound 4n|Phi0| = 460)  max nbrs in one class=40 (bound 4|Phi0| = 92)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=145 (bound 16nK0+4|Phi0| = 1452); pairs with a common point max=146
+3-edges: 1314  Delta3=73 (bound 1296 n^2 W = 1296000)  Delta_{3,2}=10 (bound 1296 n = 6480)
+4-edges: 0  Delta4=0 (bound 8 n^3 W^2 = 1600000)  Delta_{4,2}=0 (bound 4096 n^2 W = 4096000)  Delta_{4,3}=0 (bound 4096 n = 20480)
+ALL BOUNDS HOLD
+
+--- seed 3  A=[8, 15, 23, 34, 37, 58]  I=[1, 2, 4, 5, 6]
+N=4 P=60 W=52 |A|=6 n=5 |Omega|=260 |Phi0|=41 K0=26 max r_A=14 (bound K0 <= r+8N+2 = 48)
+2-edges: 24150  Delta2=206 (bound 4n|Phi0| = 820)  max nbrs in one class=52 (bound 4|Phi0| = 164)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=204 (bound 16nK0+4|Phi0| = 2244); pairs with a common point max=203
+3-edges: 16  Delta3=1 (bound 1296 n^2 W = 1684800)  Delta_{3,2}=1 (bound 1296 n = 6480)
+4-edges: 0  Delta4=0 (bound 8 n^3 W^2 = 2704000)  Delta_{4,2}=0 (bound 4096 n^2 W = 5324800)  Delta_{4,3}=0 (bound 4096 n = 20480)
+ALL BOUNDS HOLD
+
+--- seed 11  A=[]  I=[1, 2, 3, 4, 5, 6]
+N=3 P=30 W=24 |A|=0 n=6 |Omega|=144 |Phi0|=13 K0=12 max r_A=0 (bound K0 <= r+8N+2 = 26)
+2-edges: 5660  Delta2=110 (bound 4n|Phi0| = 312)  max nbrs in one class=24 (bound 4|Phi0| = 52)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=105 (bound 16nK0+4|Phi0| = 1204); pairs with a common point max=85
+3-edges: 2052  Delta3=258 (bound 1296 n^2 W = 1119744)  Delta_{3,2}=20 (bound 1296 n = 7776)
+4-edges: 0  Delta4=0 (bound 8 n^3 W^2 = 995328)  Delta_{4,2}=0 (bound 4096 n^2 W = 3538944)  Delta_{4,3}=0 (bound 4096 n = 24576)
+good 4-sets: 0   minimal bad 5-sets: 0 (theory: 0)
+ALL BOUNDS HOLD
+
+--- seed 12  A=[17, 30, 33]  I=[1, 2, 4, 5, 6]
+N=3 P=34 W=28 |A|=3 n=5 |Omega|=140 |Phi0|=17 K0=12 max r_A=2 (bound K0 <= r+8N+2 = 28)
+2-edges: 6382  Delta2=106 (bound 4n|Phi0| = 340)  max nbrs in one class=28 (bound 4|Phi0| = 68)  pairs with (g1) but not Sidon: 0
+common 2-degree: point-disjoint pairs max=102 (bound 16nK0+4|Phi0| = 1028); pairs with a common point max=100
+3-edges: 507  Delta3=35 (bound 1296 n^2 W = 907200)  Delta_{3,2}=7 (bound 1296 n = 6480)
+4-edges: 0  Delta4=0 (bound 8 n^3 W^2 = 784000)  Delta_{4,2}=0 (bound 4096 n^2 W = 2867200)  Delta_{4,3}=0 (bound 4096 n = 20480)
+good 4-sets: 0   minimal bad 5-sets: 0 (theory: 0)
+ALL BOUNDS HOLD
+

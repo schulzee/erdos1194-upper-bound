@@ -1,0 +1,10 @@
+Lemma 3(b): good pairs tested 7086 non-Sidon: 0
+Lemma 3(d): max number of c'' per (c,c',class), W=3000: 32 (bound 1296)
+Lemma 5 i=1,o=3: max over u of (solutions carried by one candidate)/(48N) = 0.156
+item 6: 32.8*1.02 = 33.455999999999996 <= 34 ; need C1*alpha*theta >= 5024.558147272842
+item 8: 64*1.02 = 65.28 <= 66 ; need C1*alpha*theta >= 14630331075.882687 have 2e10
+(e/4) = exp( -0.3862943611198907 )
+(iv): 1/(1-2^-1.15) = 1.8202510508012284  2^1.2 = 2.2973967099940698
+(iii): (1.01/8)*(4/3) = 0.16833333333333333
+1+8*theta = 1.1333333333333333
+D0 in [20,10^4): violations of t<=D0/2 or D>=D0/5: 0
