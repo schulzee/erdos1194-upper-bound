@@ -13,9 +13,8 @@ with `C = 16`, and `Erdos1194Greedy.exists_perfect_difference_set`. These are th
 google-deepmind/formal-conjectures.
 
 **It does not prove Theorem 1 of the paper** (`a_n ≤ C·n³/log n`). There is no Lean proof of that bound in this
-repository. A formalization is in progress: the reduction to the Stage Lemma, the deterministic counting lemmas,
-the probability tools (Bernstein tails, the disjoint-family lemma) and the skeleton of the Star Transversal
-Theorem are formalized in Lean in a working tree that is not yet in this repository; the theorem itself is not.
+repository. A formalization is in progress.
+Machine-checked in Lean in a working tree that is not yet in this repository: all twelve statements of the round, the schedule and the counting finish of the Star Transversal Theorem; all ten items of the thinning lemma; the application lemma; and seven of the ten cases of the invariant lemma (Lemma 5). Open: three cases of the invariant lemma and the final assembly.
 
 The mathematics of the file is the greedy construction: the greedy step is in Hall (1947), a greedy sequence
 with cubic growth is due to Erdős (reported by Pollington and Vanden Eynden 1981), and Lev (2004) wrote it out

@@ -1,5 +1,5 @@
 % A perfect difference set with a_n <= C n^3 / log n.
-% Version 2.1. LaTeX version of erdos1194_upper_bound.md (the markdown file is the reference text).
+% Version 2.2. LaTeX version of erdos1194_upper_bound.md (the markdown file is the reference text).
 % Compile: tectonic erdos1194_upper_bound.tex (the PDF is in this directory). Version 1: directory v1/.
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
@@ -66,7 +66,7 @@
 
 \title[A perfect difference set with $a_n \le C n^3/\log n$]{A perfect difference set with $a_n \le C\,n^3/\log n$}
 \author{schulzee}
-\thanks{Version 2.1, 2026-11-29. Credit: GitHub user \texttt{schulzee}. Written by AI agents (Claude,
+\thanks{Version 2.2, 2026-11-29. Credit: GitHub user \texttt{schulzee}. Written by AI agents (Claude,
 Anthropic); see the README of the repository. \textbf{Not peer reviewed by a human.}}
 
 \begin{abstract}
@@ -90,8 +90,10 @@ replaced by a special case with a direct proof (Theorem~STT, \S\ref{sec:stt} and
 version~2 (a referee of the assembled text; a referee of the relation to the cited theorem; a second
 reading of the literature): letters and labels are renamed, the attribution and the history are made
 exact, Appendix~\ref{app:dp} is new. No constant and no step of a proof was changed; two definitions were
-repaired (a transversal is a map on the classes, \S\ref{sec:stt}; $\cK := I$ in Lemma~APP). Provenance and
-the list of all changes: end of the text.
+repaired (a transversal is a map on the classes, \S\ref{sec:stt}; $\cK := I$ in Lemma~APP). Version~2.2 corrects
+intermediate formulas that a referee from a different model family found to be false as written (8
+issues; change log, items 28--30); Theorem~1, Theorem~STT, the Stage Lemma, all constants and the
+construction are not changed. Provenance and the list of all changes: end of the text.
 
 \smallskip
 \noindent\textbf{Status words.} \textbf{proved} = complete proof in this text (checked by AI referees
@@ -147,10 +149,14 @@ that is not yet present, with $x$ outside a finite set of excluded values, and h
 without a growth bound. (Hall's sets are sets of integers; $x$ can be taken positive, which gives sets of
 positive integers.) Cubic growth is the later quantitative statement: a greedy sequence with cubic growth
 is due to Erd\H{o}s (before 1981; \cit{PVE} report: ``Prof.\ Erd\H{o}s informs us he has constructed such a sequence
-using the `greedy algorithm'\,''). \cit{Lev} wrote the greedy construction out and states that the
-elements added at step $n$ are $O(n^3)$; this gives $a_n \ll n^3$. The first explicit statement in this
-form ($t_n \ll n^3$ for $t_n := a_n - n$) is in \cit{CN, \S4.1}, and \cit{CN, \S4.1, Problem~1} asks
-whether $t_n$ can be $o(n^3)$. A lower bound: for each fixed $B > 1/2 + \gamma_E - \log\log 2$
+using the `greedy algorithm'\,''). \cit{Lev} wrote the greedy construction out: he bounds the number of excluded choices at step $n$ by
+$O(n^3)$ and states that the $n$-th element of the resulting set is $O(n^3)$. The bound $a_n \ll n^3$ is a
+deduction from this, not a statement of \cit{Lev}: with the least admissible choice the two elements added
+at step $n$ are $O(n^3)$, and the difference $m$ is present after step $m + 1$. The first explicit
+statement in this form ($t_n \ll n^3$ for $t_n := a_n - n$) is in \cit{CN, \S4.1}, and the problem stated
+there asks whether $t_n$ can be $o(n^3)$. This problem has the label ``Problem~1'' in the arXiv version of
+\cit{CN} and the label ``Problem~4.1'' in the version on the web page of the first author; we write
+``Problem~1 of \cit{CN}''. A lower bound: for each fixed $B > 1/2 + \gamma_E - \log\log 2$
 ($\gamma_E$ is Euler's constant) and for every perfect difference set,
 $a_n > n^2/(2\cdot\log 2\cdot(\log n - \log\log n + B))$ for infinitely many $n$. It has a Lean proof in
 the public repository \cit{LB} of the GitHub user \texttt{lechmazur} (29--30 April 2026; see also the forum
@@ -160,8 +166,11 @@ constant $C$ of Theorem~1 is not computed and is astronomically large.
 \textbf{What Theorem 1 is not.} It is not a solution of Erd\H{o}s problem 1194: the gap between
 $n^2/\log n$ (infinitely often, every perfect difference set) and $n^3/\log n$ (all $n$, one set) remains.
 The gain over the greedy bound is one logarithm; the exponent $3$ is not improved. The set is not a density
-record: by (R1) and (R4) of \S\ref{sec:proofthm} it has $O((x\cdot\log x)^{1/3})$ elements below $x$, which
-is not more than the set of \cit{Pol} and less than the $x^{\sqrt{2}-1+o(1)}$ of \cit{CN}.
+record: it has $O((x\cdot\log x)^{1/3})$ elements below $x$. This is an upper bound for the present
+construction; it follows from (R1) and from the place of the blocks in \S\ref{sec:proofthm} (the block of
+stage $j + 1$ lies above $L_{j+1} = 2P_{j+1} + 1$, so the elements below $2P_{j+1}$ are in $A_j$, and
+$\abs{A_j} \le 2N_{j+1}$). \cit{Pol} proves a lower bound of the same order for his set, and \cit{CN} have
+sets with $x^{\sqrt{2}-1+o(1)}$ elements below $x$.
 
 \textbf{Earlier work} (see also \S\ref{sec:notverified}, item~5). Existence of an infinite perfect difference set, with the greedy step: \cit{Hall} (Theorem~3.1 and Lemma~3.1; no growth bound). Perfect difference sets with cubic growth: the greedy
 sequence of Erd\H{o}s (reported in \cit{PVE}), \cit{PVE} (the $i$-th element lies in
@@ -289,8 +298,8 @@ $r_X(u) = \abs{\cD(X) \cap (\cD(X) + u)}$. \textbf{\CodK}: $r_X(u) \le K$ for al
 empty set has $r \equiv 0$.
 
 \begin{namedup}{Lemma 1 (far block; proved)}
-Let $A \subset \Z_{\ge 0}$ be a finite non-empty Sidon set, $M := \max A$, let $P \ge 1$ and
-$B \subset [0, P)$ be a Sidon set of integers with $\cD(B) \cap \cD(A) = \emptyset$, and let
+Let $A \subset \Z_{\ge 0}$ be a finite non-empty Sidon set, $M := \max A$, let $P \ge 1$ be an integer and
+$B \subset [0, P)$ be a Sidon set of integers with $\cD(B) \cap \cD(A) = \emptyset$, and let $L$ be an integer with
 $L \ge M + \max(P, M) + 1$. Put $A' := A \cup (L + B)$. Then
 \textup{(a)} $A'$ is Sidon and $A \cap (L + B) = \emptyset$;
 \textup{(b)} $\cD(A') \cap \N$ is the disjoint union of $\cD(A) \cap \N$, $\cD(B) \cap \N$ and
@@ -358,13 +367,15 @@ $d(c) := d$ and \emph{points} $\pt(c) := \{z, z + d\} \subset [0, P)$ (integers;
 anything occurs in this paper). $\abs{\Omega} = nW \le 2N^5$. For $S \subset \Omega$ put
 $\pt(S) := \bigcup_{c \in S} \pt(c)$.
 
-A set $S \subset \Omega$ of candidates with pairwise distinct classes is \textbf{good} if
+Call a set $S \subset \Omega$ of candidates \emph{admissible} if its members have pairwise distinct
+classes (the map $c \mapsto d(c)$ is injective on $S$). An admissible set $S$ is \textbf{good} if
 \begin{itemize}[nosep]
 \item[(g1)] $x - x' \notin \Phz$ for all $x \in \pt(c)$, $x' \in \pt(c')$, $c \ne c' \in S$ (so the
   $2\abs{S}$ points are distinct), and
 \item[(g2)] $\pt(S)$ is a Sidon set.
 \end{itemize}
-Otherwise $S$ is \textbf{bad}. Singletons and $\emptyset$ are good. Subsets of good sets are good.
+An admissible set that is not good is \textbf{bad}. A set that is not admissible is neither good nor
+bad. Singletons and $\emptyset$ are good. Subsets of good sets are good.
 $\Hz :=$ the set of all minimal bad sets (bad sets all of whose proper subsets are good).
 
 \begin{namedup}{Lemma 2 (transversals)}
@@ -418,9 +429,20 @@ failure of the Sidon property for four distinct points is a coincidence of two o
 lies in $J \setminus \{0\} \subset \Phz$ (as $d, e \le 2N$): excluded by (g1). Two cross differences are
 never equal (their differences are $\pm e$, $\pm d$, $\pm(e - d)$, $\pm(e + d)$, all non-zero); they have
 equal absolute value only if their sum is $0$, i.e.\ one of $2u + e$, $2u - d$, $2u + e - d$,
-$2u + 2e - d$, $2u + e - 2d$ is $0$. Then respectively $u = -e/2$, $u = d/2$, $u = (d - e)/2$ (first with
-second or third with fourth pair: $u + e - d = -u$), $u + e = d/2$, $u - d = -e/2$: in each case one of the
-cross differences has absolute value $\le N$, so it lies in $J \subset \Phz$: excluded. Hence (g2). Count:
+$2u + 2e - d$, $2u + e - 2d$ is $0$. Then respectively $u = -e/2$, $u = d/2$, $u = (d - e)/2$ (the first with the fourth cross difference: $u + e - d = -u$; or the second with the third:
+$u + e = -(u - d)$), $u + e = d/2$, $u - d = -e/2$: in each case one of the
+cross differences has absolute value $\le N$, so it lies in $J \subset \Phz$: excluded. Hence (g2).
+
+(A second proof of (g2), without the five sums. By (g1) no point of $c'$ lies in the interval
+$[z, z + d]$ and no point of $c$ lies in $[y, y + e]$: such a point would differ from a point of the other
+candidate by an element of $[0, 2N] \subset \Phz$. So the two intervals are disjoint, and the four cross
+differences $x' - x$ ($x' \in \pt(c')$, $x \in \pt(c)$) have the same sign. They are $u$, $u + e$,
+$u - d$, $u + e - d$; the offsets $0$, $e$, $-d$, $e - d$ are pairwise distinct ($d, e > 0$ and
+$d \ne e$), so the absolute values of the four cross differences are pairwise distinct. They are not in
+$J$, so these absolute values are $> 2N \ge d, e$. With $d \ne e$, the six positive differences are
+pairwise distinct.)
+
+Count:
 for a class $e \ne d$, $y$ is a partner of $c$ iff $y + j' - z - j \in \Phz$ for some $j \in \{0, d\}$,
 $j' \in \{0, e\}$: at most $4\abs{\Phz}$ values of $y$.
 
@@ -450,9 +472,12 @@ quadruple:
 Two given candidates: the third is free ($\le nW$), the class of the fourth ($\le n$), the pattern
 ($\le 8^4 = 4096$), then the fourth base point is determined. Three given: class and pattern.
 
-(f) By (b), $c_3 = (f, w)$ is a common partner iff for $i = 1, 2$ there are $x_i \in \pt(c_i)$,
-$j_i \in \{0, f\}$ with $w + j_i - x_i \in \Phz$. For fixed $(f, x_1, j_1, x_2, j_2)$ the number of such $w$
-is $\abs{\Phz \cap (\Phz + u)}$ with $u := (x_2 - x_1) - (j_2 - j_1)$. There are $\le 16n$ tuples; if
+(f) By (b), a candidate $c_3 = (f, w)$ ($f \in I$, $0 \le w < W$) of a class $f \ne d(c_1), d(c_2)$ is a
+common partner iff for $i = 1, 2$ there are $x_i \in \pt(c_i)$, $j_i \in \{0, f\}$ with
+$w + j_i - x_i \in \Phz$. So the number of common partners is at most the number of tuples
+$(f, x_1, j_1, x_2, j_2, w)$, $f \in I$, $w$ an integer, with these two conditions (an upper bound: the
+window $0 \le w < W$ and the condition on $f$ are dropped). For fixed $(f, x_1, j_1, x_2, j_2)$ the number
+of such integers $w$ is $\abs{\Phz \cap (\Phz + u)}$ with $u := (x_2 - x_1) - (j_2 - j_1)$. There are $\le 16n$ tuples; if
 $u \ne 0$ the number is $\le \Kz$. $u = 0$ needs $x_2 - x_1 = j_2 - j_1 \in \{0, \pm f\}$; $x_1 \ne x_2$, so
 $f = \abs{x_2 - x_1}$ and $(j_1, j_2)$ is determined: at most $4$ tuples $(x_1, x_2)$, each with
 $\le \abs{\Phz}$ values of $w$. Finally
@@ -551,7 +576,8 @@ expected number of kept such pairs is $\le nW\cdot 4n\cdot p^2 = 4n^2\Dz^2/W \le
 with mean $\le 4n\abs{\Phz}p$; (T1) with $b = 1$, $s = 40\cdot\log N$; union over $\abs{\Omega} \le 2N^5$.
 
 (d) $\le 4\abs{\Phz} \le 16.4\cdot N^2$ partners in one class; mean of the kept ones
-$\le 16.4\cdot\Dz\eta_N/N \le N^{-1/2}$; (T2) for singletons: $\Prob(\ge 100) \le N^{-50}$; union over
+$\le 16.4\cdot\Dz\eta_N/N \le N^{-1/2}$; (T2) for singletons: $\Prob(\ge 101) \le N^{-50}$ (the bound ``at most $100$'' fails iff there are at
+least $101$); union over
 $\le 4N^6$ pairs $(c, f)$.
 
 (e) On the event (b), two distinct kept candidates have disjoint point sets, so Lemma~3(f) applies: at
@@ -561,12 +587,12 @@ most
 \]
 common partners. For every pair $c_1 \ne c_2 \in \Omega$ with disjoint point sets the number of kept common
 partners has mean $\le 40\cdot N^{2.2}\cdot p = 40\cdot\Dz\eta_N/N^{0.8} \le N^{-0.7}$, so
-$\Prob(\ge 100) \le N^{-70}$ by (T2); union over $\le 4N^{10}$ pairs. \textbf{This is the only place where
+$\Prob(\ge 101) \le N^{-70}$ by (T2); union over $\le 4N^{10}$ pairs. \textbf{This is the only place where
 the hypothesis \CodK{} on $A$ is used.}
 
 (f) Two (three) given candidates are completed to a triple (quadruple) of $\Hz$ by $\le 1296n$
 ($\le 4096n$) candidates, Lemma~3(d), (e); mean of the kept ones $\le 4096\cdot np \le N^{-1.9}$;
-$\Prob(\ge 100) \le N^{-190}$; union over $\le 8N^{15}$ triples. Quadruples through two given $c$, $c'$:
+$\Prob(\ge 101) \le N^{-190}$; union over $\le 8N^{15}$ triples. Quadruples through two given $c$, $c'$:
 the pairs $\{c_3, c_4\}$ completing them form a family with
 $\mu \le 4096\cdot n^2W\cdot p^2 \le N^{-0.8}$; by (T2) there are no $100$ pairwise disjoint kept pairs
 (probability $\le N^{-80}$; union over $\le 4N^{10}$); so all kept pairs meet a set of $< 200$ candidates,
@@ -596,12 +622,13 @@ one new count (Lemma~C).
 
 \begin{named}{Lemma C (a count in $\Hz$; proved)}
 Let $c_1 \ne c_2 \in \Omega$ with $\pt(c_1) \cap \pt(c_2) = \emptyset$. The number of $3$-subsets $T$ of
-$\Omega$ with $T \cup \{c_1\} \in \Hz$ and $T \cup \{c_2\} \in \Hz$ is at most
+$\Omega$ with $c_1 \notin T$, $c_2 \notin T$, $T \cup \{c_1\} \in \Hz$ and $T \cup \{c_2\} \in \Hz$ is at most
 $9216\cdot(n^3W + n^2W^2)$.
 \end{named}
 
 \begin{proof}
-By Lemma~3(c) and the first sentence of the proof of Lemma~3(e), a quadruple $R \in \Hz$ has a relation
+As $c_1, c_2 \notin T$, the sets $T \cup \{c_1\}$ and $T \cup \{c_2\}$ are quadruples. By Lemma~3(c) and
+the first sentence of the proof of Lemma~3(e), a quadruple $R \in \Hz$ has a relation
 $x_1 + x_4 = x_2 + x_3$ in which every member of $R$ holds exactly one place. So there are signs
 $\sigma_c \in \{\pm 1\}$ ($c \in R$), two of them $+1$ and two $-1$, and point indices
 $\delta_c \in \{0, 1\}$ with $\sum_{c \in R} \sigma_c\cdot(z_c + \delta_c\cdot d(c)) = 0$, where $z_c$ is
@@ -665,8 +692,8 @@ $\le 2\cdot 10^{4}$ triples of $H'$).
 \emph{Type $(2,2)$.} $\le 100$ by Lemma~4(e).
 
 \emph{Type $(2,4)$: $\{c_1, x\} \in \Hz$ and a quadruple $R \in H'$ contains $c_2$, $x$.} For every
-ordered pair $c_1 \ne c_2 \in \Omega$ consider the family of triples $R \setminus \{c_2\}$, $R \in \Hz$ a
-quadruple through $c_2$ that contains a pair partner $x$ of $c_1$. Number:
+ordered pair $c_1 \ne c_2 \in \Omega$ consider the family of triples $R \setminus \{c_2\}$, $R \in \Hz$ a quadruple through $c_2$ that contains a pair partner $x \ne c_2$ of $c_1$ (so
+$x \in R \setminus \{c_2\}$). Number:
 $\le 4n\abs{\Phz}\cdot 4096n^2W$ (Lemma~3(b), 3(e)).
 $\mu \le 16384\cdot n^3\abs{\Phz}\cdot W\cdot p^3 = 16384\cdot n^3\abs{\Phz}\Dz^3/W^2
 \le 5.4\cdot 10^{5}\cdot\Dz^3\eta_N^2/N \le N^{-0.8}$. (T2): no $100$ pairwise disjoint kept triples,
@@ -685,7 +712,8 @@ with disjoint point sets consider the family of all such $U$ over pairs $(R_1, R
 $\Hz$ with $c_1 \in R_1 \not\ni c_2$, $c_2 \in R_2 \not\ni c_1$, $R_1 \cap R_2 \ne \emptyset$. Number of
 pairs $(R_1, R_2)$: $r = 1$: $\le 8n^3W^2$ ($R_1$) $\cdot\ 3$ ($x$) $\cdot\ 4096n^2W$
 ($R_2 \ni c_2, x$) $= 98304\cdot n^5W^3$; $r = 2$: $\le 8n^3W^2\cdot 3\cdot 4096n = 98304\cdot n^4W^2$
-($R_2$ contains $c_2$ and two given members of $R_1$); $r = 3$: $\le 9216(n^3W + n^2W^2)$ by Lemma~C. So
+($R_2$ contains $c_2$ and two given members of $R_1$); $r = 3$: $\le 9216(n^3W + n^2W^2)$ by Lemma~C (here
+$T := R_1 \setminus \{c_1\} = R_2 \setminus \{c_2\}$, and $c_1, c_2 \notin T$). So
 \[
   \mu \le 98304\cdot(n^5\Dz^5 + n^4\Dz^4)/W^2 + 9216\cdot(n^3\Dz^3/W^2 + n^2\Dz^3/W) \le N^{-0.8}
 \]
@@ -698,6 +726,8 @@ $y \in R_2 \setminus \{c_2, x\}$ (the same). Total
 $\le 8\cdot 10^{4} + 495 + 495\cdot 8\cdot 10^{4} \le 4\cdot 10^{7}$.
 
 Sum over the types: $8\cdot 10^{4} + 100 + 2\cdot 1.2\cdot 10^{7} + 4\cdot 10^{7} \le 7\cdot 10^{7}$.
+(This sum of the rounded bounds is $64{,}080{,}100$. The sum of the bounds as they are counted above,
+$8\cdot 10^{4} + 100 + 2\cdot 11{,}880{,}297 + 39{,}680{,}495$, is $63{,}521{,}189$.)
 \end{proof}
 
 Remark. In type $(2,4)$ the candidate $c_1$ is not a member of $R$ ($\Hz$ is an antichain, Lemma~3(a));
@@ -811,6 +841,40 @@ number of cases and patterns, so all bounds hold together with probability $\ge 
 with Lemma~4(a) with probability $\ge 3/4$. We use $\Dz \ge 100\cdot\log N$ for $N \ge \Nst$ freely. (No
 lower bound on $\eta_N$ is used: $P$ may be as large as $N^4$.)
 
+\medskip\noindent Guide to the cases (the proofs follow; this table adds nothing to them). $o$ = the
+number of old coordinates. ``Split'' = the numbers of new coordinates that the candidates hold.
+``Coefficients'' = the coefficient of the base point of each candidate in the equation; a candidate is
+active iff its coefficient is not $0$. The ten pairs $(i, o)$ with $i \ge 1$ and $i + o \le 4$ are covered.
+
+\smallskip
+\begingroup\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabular}{@{}p{0.12\textwidth} p{0.08\textwidth} p{0.09\textwidth} p{0.11\textwidth} p{0.29\textwidth} p{0.16\textwidth}@{}}
+\hline
+Case & $o$ & Split & Coefficients & Masses & Bound for the kept solutions \\
+\hline
+$i = 1$, first part & $3$ & $1$ & $\pm 1$ & mean $\le 128\cdot N\cdot\Dz\eta_N$; one candidate carries $\le 48N$; (T1) & $e^2\cdot 128\cdot N\cdot\Dz\eta_N + 4800\cdot N\cdot\log N$ \\
+$i = 1$, second part & $0, 1, 2$ & $4 - o$ & any & no tail bound: $\le 2$ solutions for a kept candidate and a pattern, or the cancelling case & $9\LamE\cdot N\cdot\Dz$ \\
+$i = 2$ (i) & $2$ & $1 + 1$ & $\pm 1, \pm 1$ & $\mu_0 \le 16\LamE\cdot N\cdot\Dz^2\eta_N$, $\mu_1 \le 8\LamE\cdot\Dz\eta_N$ & $4\LamE\cdot\tau_0\tau_1$ \\
+$i = 2$ (ii) & $2$ (equal; they cancel) & $1 + 1$ & $\pm 1, \pm 1$ & $\mu_0 \le 1$, $\mu_1 \le 8np \le 1$ & $16\cdot 4N\cdot(100\log N)^2$ \\
+$i = 2$ (iii) & $1$ & $2 + 1$ & $0$ or $\pm 2$; $\pm 1$ & $\mu_0 \le 8\LamE\cdot\Dz^2\eta_N$, $\mu_1 \le 2\LamE\cdot N\cdot\Dz$ & $2\LamE\cdot\tau_0\tau_1$ \\
+$i = 2$ (iv), active & $0$ & $3 + 1$, or $2 + 2$ & $\pm 1, \pm 1$; or $\pm 2, \pm 2$ & $\mu_0 \le 1$, $\mu_1 \le 1$ & $2\LamE(100\log N)^2$ \\
+$i = 2$ (iv), not active & $0$ & $2 + 2$ & $0, 0$ & no tail bound: the classes satisfy $\sigma\cdot d(c) + \sigma'\cdot d(c') = u$, or one increment is zero & $40\LamE\cdot N\cdot\Dz^2$ \\
+$i = 3$ (i) & $1$ & $1 + 1 + 1$ & $\pm 1$ each & $\mu_0 \le 16\LamE\cdot N\cdot\Dz^3\eta_N$, $\mu_1 \le 8\LamE\cdot\Dz^2\eta_N$, $\mu_2 \le 1$ & $6\LamE\cdot\tau_0\tau_1\tau_2$ \\
+$i = 3$ (ii) & $0$ & $2 + 1 + 1$ & $0$ or $\pm 2$; $\pm 1$; $\pm 1$ & $\mu_0 \le 8\LamE\cdot\Dz^3\eta_N$, $\mu_1 \le 1$, $\mu_2 \le 2\LamE\cdot N\cdot\Dz$ & $6\LamE\cdot\tau_0\tau_1\tau_2$ \\
+$i = 4$ & $0$ & $1 + 1 + 1 + 1$ & $\pm 1$ each & $\mu_0 \le 16\LamE\cdot N\cdot\Dz^4\eta_N$, $\mu_1 \le 8\LamE\cdot\Dz^3\eta_N$, $\mu_2 \le 1$, $\mu_3 \le 1$ & $24\LamE\cdot\tau_0\tau_1\tau_2\tau_3$ \\
+\hline
+\end{tabular}
+\endgroup
+
+\smallskip
+The factor $N$ of the final bound enters in two ways: through $\mu_0$ when old coordinates are present or
+four candidates occur, and through a free base point of a candidate that is not active ($\mu_1$ in
+$i = 2$ (iii), $\mu_2$ in $i = 3$ (ii)). In the cases with a prescribed difference $\pm u$ of two points,
+both signs and both points of each candidate are counted ($i = 2$ (ii)); in the case of two candidates
+that are not active, the two signs are independent and a zero increment is treated separately ($i = 2$
+(iv)).
+
 \medskip\noindent\emph{$i = 1$.} $o = 3$: for a class and a place of the new coordinate, the old triple
 determines $z$ (E1): $\le 8\cdot(2N)^3\cdot n$ decorated solutions; the kept ones have mean
 $\le 64N^3\cdot n\cdot p \le 128\cdot N\cdot\Dz\eta_N$; one candidate carries $\le 48N$ of them (choose the
@@ -822,7 +886,8 @@ with $b = 48N$: $\le e^2\cdot 128\cdot N\cdot\Dz\eta_N + 4800\cdot N\cdot\log N$
 $o \le 2$: a kept candidate with a pattern carries $\le 2$ solutions by (E2), except in the cancelling
 case: $x_2 = x_4 = a \in A$ arbitrary and $x_1 - x_3 = u$ with $x_1$, $x_3$ the two points of $c$, i.e.\
 $d(c) = \abs{u}$ (or the same with $(1, 3)$ and $(2, 4)$ exchanged):
-$\le 2\cdot\abs{A}\cdot(\text{number of kept candidates of one class}) \le 8N\cdot\Dz$. Total
+$\le 2\cdot\abs{A}\cdot(\text{number of kept candidates of one class}) \le 8N\cdot\Dz$ (the class of
+$c$ is $\abs{u}$, and the sign of $u$ fixes which point of $c$ stands in which place). Total
 $\le 2\LamE\cdot\abs{\Omega'} + 8N\cdot\Dz \le 9\LamE\cdot N\cdot\Dz$ by Lemma~4(a).
 
 \medskip\noindent\emph{$i = 2$.} (i) $o = 2$ without cancellation: each candidate holds one coordinate
@@ -832,7 +897,8 @@ $\mu_1 \le \LamE\cdot 4N^2\cdot n\cdot p \le 8\LamE\cdot\Dz\eta_N$; multiplicity
 $\le 4\LamE\cdot\tau_0\tau_1$.
 
 (ii) $o = 2$ with cancellation: the two new points differ by $\pm u$. Pairs of candidates with a
-prescribed difference of two of their points: $\mu_0 \le nW\cdot 8n\cdot p^2 \le 1$, $\mu_1 \le 4np \le 1$:
+prescribed difference of two of their points: $\mu_0 \le nW\cdot 8n\cdot p^2 \le 1$, $\mu_1 \le 8np \le 1$ (for a fixed candidate: one of its $2$
+points, the sign of the difference, the class of the partner and one of the $2$ points of the partner):
 $\le 2\cdot(100\log N)^2$ kept pairs, each with $\le \abs{A} \le 2N$ choices of the two equal old points
 and at most $16$ ways to place them (the cancelled places are $(1, 3)$ or $(2, 4)$, and two candidates can
 have several pairs of points with difference $\pm u$): $\le 16\cdot 4N\cdot(100\log N)^2$.
@@ -847,8 +913,11 @@ $\le 2\LamE\cdot\tau_0\tau_1$.
 (iv) $o = 0$. Coordinates split $3 + 1$: both active; $\mu_0 \le \LamE\cdot n^2Wp^2 \le 1$,
 $\mu_1 \le \LamE\cdot np \le 1$: $\le 2\LamE(100\log N)^2$. Split $2 + 2$, both active: the same. Split
 $2 + 2$, both not active (a mixed case is impossible: the places $(1, 4)$ and $(2, 3)$ are complementary):
-the equation reads $\pm d(c) \mp d(c') = u$, or $\pm d(c') = u$ with $x_1 = x_3$ or $x_2 = x_4$ the same
-point of $c$: $\le 4n$ pairs of classes, or one class and an arbitrary second kept candidate:
+the equation reads $\sigma\cdot d(c) + \sigma'\cdot d(c') = u$ with independent signs
+$\sigma, \sigma' \in \{\pm 1\}$ (each of the two candidates has a non-zero increment), or $\pm d(c') = u$
+with $x_1 = x_3$ or $x_2 = x_4$ the same point of $c$ (the increment of $c$ is zero): $\le 4n$ pairs of
+classes (choose $\sigma$, $\sigma'$ and the class of $c$; then the class of $c'$ is determined), or one
+class and an arbitrary second kept candidate:
 $\le \LamE\cdot(4n\cdot(2\Dz)^2 + 2\Dz\cdot\abs{\Omega'}) \le 40\LamE\cdot N\cdot\Dz^2$ by Lemma~4(a).
 
 \medskip\noindent\emph{$i = 3$.} (i) $o = 1$, one coordinate each (all active):
@@ -876,7 +945,8 @@ $\mu_3 \le \LamE\cdot np \le 1$. Lemma~T: $\le 24\LamE\cdot\tau_0\tau_1\tau_2\ta
 
 \medskip
 Every pattern is in exactly one case (the first referee enumerated the cases $(i, o, \text{split})$
-independently). Inserting $\tau_j \le e^2\cdot\mu_j + 100\cdot\log N$ and $\eta_N \le \log N$: every case is
+independently). Inserting $\tau_j \le e^2\cdot\mu_j + 100\cdot\log N$ and $\eta_N \le \log N$ (this uses $C_1 \ge 1.02$; for another $C_1$ the constant $\LamN$ depends on
+$C_1$): every case is
 $\le \LamN\cdot N\cdot\Dz^7\cdot(\log N)^6$ with an absolute constant $\LamN$ (the largest is $i = 4$:
 $\tau_0 \le e^2\cdot 16\LamE\cdot N\cdot\Dz^4\cdot\log N + 100\cdot\log N$,
 $\tau_1 \le e^2\cdot 8\LamE\cdot\Dz^3\cdot\log N + 100\cdot\log N$, $\tau_2, \tau_3 \le 100\cdot\log N$,
@@ -994,9 +1064,17 @@ for all $m \ge 2$. \qed
   stood, up to local repairs of constants}. In its words, the remaining risk ``is not in the assembly. It
   is in Appendix~A (\S A.6: one earlier referee pass; I re-derived a part only) and in Lemma~3 and Lemma~5
   (which I read and did not derive again in full).'' All fixes of that report are applied in version~2.1.
-  \textbf{Version~2.1 itself was not refereed}: the renamed letters and labels (rename table in the change
-  log), Appendix~\ref{app:dp} as copied here, and the new sentences on other work were checked by the
-  editing agent only, with program comparisons of the markdown and LaTeX files. The LaTeX version is a
+  \textbf{Version~2.1 (the reference markdown file) was then read in full by a referee from a different
+  model family} (GPT-6.2 Astra), independently of the earlier referees, which are Claude agents. Verdict:
+  ``correct after listed fixes''; its probability that the text proves Theorem~1, allowing the local
+  repairs: 95\,\%. It found 8 issues: ``Several intermediate formulas are false literally. I found no
+  defect that requires a stronger theorem, a different construction, or a change to the final
+  constants.'' It names as the largest remaining risk ``the bookkeeping of decorated quadruples in
+  Lemma~5''. It did not check the LaTeX file, the PDF, the proofs of the cited theorems or the Lean work.
+  The editing agent derived each of the 8 issues again (the counterexamples and the numbers were
+  reproduced) and applied the corrections in version~2.2 (change log, items 28--30).
+  \textbf{Version~2.2 itself (these corrections, two guide tables and the remarks of item 8) was not
+  refereed.} The LaTeX version is a
   conversion by hand of the markdown file.
 \item \textbf{The second route.} The proof of \cit{DP, Theorem~1.16} was not verified by us in full; see
   version~1, \S8, items 1--3. The present proof of Theorem~1 does not use that theorem.
@@ -1015,8 +1093,13 @@ for all $m \ge 2$. \qed
   \S\ref{sec:thinning} and \S\ref{sec:invariant}, the condition (ii) of \S\ref{sec:proofthm} and the
   constant $C$) and found that none breaks. The absolute constants ($100$, $2\cdot 10^{4}$,
   $6\cdot 10^{6}$, $7\cdot 10^{7}$, $\LamE$, $\LamN$, $C_1$) were not optimised and $\Nst$, $\ell_0$ are
-  not computed; only their existence is used. $\ell_0(7\cdot 10^{7}, 61)$ is very large (the referee's
-  estimate: near $10^{109}$), and $D = \lfloor N^{1/60}/4\rfloor \ge \ell_0$ makes $\Nst$ far larger.
+  not computed; only their existence is used. $\ell_0(7\cdot 10^{7}, 61)$ is very large. A sufficient choice is $\ell_0 := 10^{121}$: the conditions
+  (L1)--(L3) of \S A.4.2 hold for all $\ell \ge 10^{121}$, and (L1) fails at $\ell = 10^{120}$.
+  (Evaluation in floating point by the editing agent: the left side of (L1) is about $3405$ at
+  $\ell = 10^{109}$, $1.26$ at $10^{120}$ and $0.615$ at $10^{121}$, and it decreases for larger $\ell$;
+  (L2) and (L3) hold from $10^{111}$ on. An earlier estimate ``near $10^{109}$'' was too small. These are
+  values of the sufficient conditions, not of the smallest threshold for which Theorem~STT holds.)
+  $D = \lfloor N^{1/60}/4\rfloor \ge \ell_0$ makes $\Nst$ far larger.
 \item \textbf{Novelty.} For Theorem~1: checked by search only. An independent AI agent searched on
   2026-11-29 (erdosproblems.com and its forum, GitHub repository and code search, arXiv metadata,
   hexagonmath.org, zbMATH Open, citation lists from OpenAlex and Semantic Scholar, MathOverflow, web
@@ -1057,6 +1140,30 @@ for all $m \ge 2$. \qed
 \item \textbf{No formal proof.} There is no Lean proof of Theorem~1 and none of Theorem~STT. A
   formalization is in progress (see the README of the repository). The Lean file of the repository proves
   the classical bound $a_n \le 16\cdot n^3$ only. No human mathematician has read this text.
+\item \textbf{Remarks from the Lean formalization.} The formalization (a working tree that is not public;
+  not complete) gave these remarks. The editing agent checked the first group; the second group is
+  reported as the Lean project states it.
+
+  Checked and used in version~2.2: the condition $C_1 \ge 1.02$ in the last paragraph of \S6;
+  ``$\Prob(\ge 101)$'' for ``$\Prob(\ge 100)$'' in Lemma~4(d), (e), (f); the sentence in \S A.5.2 that the
+  new state has the structure of a state; the transversal as a map on the classes (version~2.1; Lemma~F
+  is a statement about a choice $t(d) \in L(d)$ for $d \in U$ with lists of size $\ge \lambda \ge 1$, so
+  it needs no change and holds also for $U = \emptyset$). Two constants were compared. In \S6, case
+  $i = 1$, cancelling case, the machine-checked proof has the coarser bound $64\cdot N\cdot\Dz$ (it counts
+  all four pairs of point indices and two classes); the bound $8N\cdot\Dz$ of the text was derived again
+  by the editing agent and is kept; both are below the total $9\LamE\cdot N\cdot\Dz$. In
+  Lemma~4$^{+}$(i) the total of the machine-checked proof is $63{,}521{,}686$; it differs from the
+  $63{,}521{,}189$ of \S5 by $497$, because that proof counts $80{,}002$ and $39{,}600{,}990$ where \S5
+  has $8\cdot 10^{4}$ and $39{,}600{,}495$ in type $(4,4)$; a referee computed $64{,}080{,}100$, the sum
+  of the rounded bounds. All are below $7\cdot 10^{7}$.
+
+  Reported, not checked by us: the machine-checked proofs did not need the following hypotheses or steps
+  of the text. In Lemma~APP a condition $\alpha \le 1$ (the proof works for every $\alpha > 0$ with $C_1$
+  of the form $\mathrm{const}/\alpha$). In Claim~A the bound (K2) (the multiplicity and $\mu_2$ follow
+  from (K3)). In Lemma~R6 Claim~A (it is needed only for the existence of the new lists). In Lemma~R3 the
+  notion of an effective cause. In Lemma~C the argument that the signs of a relation sum to $0$ (the
+  points are non-negative). In \S7 that $N_0$ is a power of two. The proofs of the text are not changed
+  for these remarks.
 \end{enumerate}
 
 \section{Numerical tests (programs of AI agents; nothing here is a proof)}\label{sec:tests}
@@ -1140,14 +1247,15 @@ $v := \sum a_e^2p_e \le b\cdot\E X \le b\mu^{+}$. For $0 < \lambda < 3/b$:
 $\E e^{\lambda a \xi} = 1 + p(e^{\lambda a} - 1) \le \exp(p(e^{\lambda a} - 1))$, and
 $e^x - 1 - x \le x^2/(2(1 - x/3))$ for $0 \le x < 3$ (compare the power series:
 $x^m/m! \le x^2\cdot(x/3)^{m-2}/2$ for $m \ge 2$). Hence
-$\E e^{\lambda(X - \E X)} \le \exp(\lambda^2v/(2(1 - \lambda b/3)))$. Markov with
-$\lambda := t/(v + bt/3)$: $1 - \lambda b/3 = v/(v + bt/3)$, so the exponent is
+$\E e^{\lambda(X - \E X)} \le \exp(\lambda^2v/(2(1 - \lambda b/3)))$. If $v = 0$, then $X = \E X$ almost surely and the probability is $0$. If $v > 0$: Markov with
+$\lambda := t/(v + bt/3)$ (then $0 < \lambda < 3/b$): $1 - \lambda b/3 = v/(v + bt/3)$, so the exponent is
 $-\lambda t + \lambda t/2 = -t^2/(2(v + bt/3))$. (P1$'$): for $t \ge \mu^{+}$ the denominator is
 $\le 2b\cdot(4t/3)$.
 \end{proof}
 
 \textbf{(P2) Lower tail.} Same $X$, $\E X \le \mu^{+}$, $t > 0$:
-$\Prob(X \le \E X - t) \le \exp(-t^2 / (2b\mu^{+}))$.
+$\Prob(X \le \E X - t) \le \exp(-t^2 / (2b\mu^{+}))$. (If $\mu^{+} = 0$, then $X = 0$ almost surely and
+the left side is $0$; the right side is then read as $0$.)
 
 \begin{proof}
 For $\lambda > 0$:
@@ -1372,7 +1480,9 @@ $\Sel$-coordinates. $\Sel := \{c : \Sel(c) = 1\}$.
 
 If $\abs{\Surv(d)} \ge \lambda'$ for all $d \in U'$ (this is event (A) of \S A.6), choose
 $L'(d) \subset \Surv(d)$ with $\abs{L'(d)} = \lambda'$, arbitrarily. The \textbf{new state} is
-$(U', m', L', \lambda', \omega')$. Its listed set is $\cL' \subset \cL \setminus M'$; its live set and
+$(U', m', L', \lambda', \omega')$. It has the structure of a state: $U' \subset \classes$,
+$m'(d) \in L_0(d)$ for $d \in \classes \setminus U'$, and $L'(d) \subset L(d) \subset L_0(d)$ with
+$\abs{L'(d)} = \lambda'$ for $d \in U'$. Its invariants are Lemma~R0(a) and Lemma~R6. Its listed set is $\cL' \subset \cL \setminus M'$; its live set and
 residues are $\cR'$, $\res'$.
 
 \subsubsection{Lemma R0 (deterministic)}
@@ -1459,15 +1569,16 @@ $Y_1 \le \kappa\lambda + \gamma\varepsilon\lambda/2$ except on one elementary ev
 $\res(R) \setminus \{c\}$ (a $2$-set of $\Sel$-coordinates). Multiplicity: a $2$-set $\{y, y'\}$ occurs
 for $\le k$ indices ($R \supset \{y, y'\}$, (K2); $R$ determines $c$).
 $\mu(\emptyset) = p^2\cdot\sum_{c \in L(d)} d_3(c) \le p^2\cdot\lambda\cdot\omega\lambda^2/2
-= \varepsilon^2\omega\lambda/2 =: \mu_0$. $\mu(\{y\}) = p\cdot\#\{(c, R) : y \in R\} \le p\cdot k =: \mu_1$
-by (K3) ($R$ is a live conflict through $y$ with another member in $L(d)$; $R$ determines $c$). By (n5)
+= \varepsilon^2\omega\lambda/2 =: \mu_0$. $\mu(\{y\}) = p\cdot\#\{(c, R) : y \in \res(R) \setminus \{c\}\} \le p\cdot k =: \mu_1$
+by (K3) ($R$ is a live conflict through $y$ with another member $c$ in $L(d)$; $R$ determines $c$; for
+$y \in L(d)$ the number is $0$, because a conflict has at most one member in $L(d)$). By (n5)
 $e^2\mu_1 \le s$, so $\tau_1 = s$. (P4), $i = 2$:
 count $\le 2k\cdot\max(e^2\varepsilon^2\omega\lambda/2, s)\cdot s \le \gamma\varepsilon\lambda/4$ by (n5).
 
 \emph{$Y_2$, residues of size $4$.} Family: $(c, R)$, $c \in L(d)$, $R \in \cR_4(c)$; set
 $\res(R) \setminus \{c\}$ (a $3$-set). Multiplicity $\le k$.
 $\mu_0 := \varepsilon^3\omega\lambda/3 \ge p^3\cdot\lambda\cdot\omega\lambda^3/3$. $\mu_1 := p^2k$,
-$\mu_2 := pk$ ((K3), (K2)). $\tau_1 = \tau_2 = s$ by (n6). (P4), $i = 3$:
+$\mu_2 := pk$ ((K3), (K2); the fixed elements are members of $\res(R) \setminus \{c\}$, as before). $\tau_1 = \tau_2 = s$ by (n6). (P4), $i = 3$:
 count $\le 6k\cdot\max(e^2\varepsilon^3\omega\lambda/3, s)\cdot s^2 \le \gamma\varepsilon\lambda/4$ by
 (n6).
 
@@ -1505,6 +1616,25 @@ A \textbf{cause} for $R \in A$ is one of
 \item $(u, c', y)$ with $c' \in \cO(R)$, $y \in L(\cl(c'))$ ($y = c'$ allowed); variable $\Sel(y)$;
   \emph{true} if $\Sel(y) = 1$; \emph{effective} if moreover the class $\cl(c')$ is clean.
 \end{itemize}
+
+Guide (the same three types as a table). A cause is an incidence of a conflict $R \in A$ with one
+coordinate of the product space $\{0,1\}^E$. In each type the member $c'$ belongs to
+$\cO(R) = \res(R) \setminus \{c\}$; the root $c$ is never such a member.
+
+\smallskip
+\begingroup\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabular}{@{}p{0.1\textwidth} p{0.29\textwidth} p{0.1\textwidth} p{0.1\textwidth} p{0.29\textwidth}@{}}
+\hline
+Type & Data & Coordinate & True if & Consequence \\
+\hline
+$z$ (coin) & $c' \in \cO(R)$ & $Z_{c'}$ & $Z_{c'} = 1$ & $c'$ is killed \\
+$b$ (partner) & $c' \in \cO(R)$, $y \in P(c')$, $y \ne c$ & $\Sel(y)$ & $\Sel(y) = 1$ & $c'$ is blocked, hence killed \\
+$u$ (class) & $c' \in \cO(R)$, $y \in L(\cl(c'))$ ($y = c'$ allowed) & $\Sel(y)$ & $\Sel(y) = 1$ & only if the class $\cl(c')$ is clean (the cause is then effective): the class of $c'$ is served \\
+\hline
+\end{tabular}
+\endgroup
+\smallskip
 
 (The condition $y \ne c$ in the causes of type $b$ is necessary: for $j = 2$ the coefficient of $\Sel(c)$
 would be $d_2(c)$, which is not bounded by $k^2$.)
@@ -1610,8 +1740,10 @@ $\Dist_2 \le (4 + 18 + 96)\cdot k^2\cdot\max(e^2\varepsilon^2\omega^2\lambda^{j-
 $q(y) := \#\{(R, \text{degenerate pair with variable } \Sel(y))\}$. For one $R$ there are at most
 $\binom{3}{2} + 3\cdot 2 = 9$ degenerate pairs with a given $y$, and $R$ must have a member in $P(y)$:
 $q(y) \le 9k^2 =: b$ ((K4), (K2), as for $h(y)$).
-$\sum_y q(y) \le \sum_R \bigl(\sum_{c' \ne c''} \abs{P(c') \cap P(c'')}
-+ \sum_{(c',c''),\ c' \ne c''} \abs{P(c') \cap L(\cl(c''))}\bigr) \le d\cdot(3k + 6k)$ by (K4) and (K3). So
+$\sum_y q(y) \le \sum_R \bigl(\sum_{\{c',c''\}} \abs{P(c') \cap P(c'')}
++ \sum_{(c',c'')} \abs{P(c') \cap L(\cl(c''))}\bigr) \le d\cdot(3k + 6k)$ by (K4) and (K3); here the
+first inner sum is over the at most $3$ unordered pairs $\{c', c''\}$ of distinct members of $\cO(R)$,
+and the second over the at most $6$ ordered pairs $(c', c'')$ of distinct members of $\cO(R)$. So
 $\E \Deg \le 9k\cdot d\cdot\varepsilon/\lambda \le 9k\varepsilon\omega\lambda^{j-2} =: \mu^{+}$. (P1$'$)
 with $t := \max(\mu^{+}, 8bs/3)$:
 $\Deg \le 2\mu^{+} + 24k^2s \le \delta\cdot\varepsilon\omega\lambda^{j-1}$ by (n12), except on one
@@ -1646,8 +1778,9 @@ $X_j(c) \ge (j - 1)(\kappa + \varepsilon)d - (2 + 1 + 1 + 1 + 1)\delta\cdot\vare
 \qed
 
 \subsubsection{(B-ii), (B-iii): shrinking conflicts}
-\emph{(B-ii).} $S^1_{j+1}(c) = \sum_{c'} g_{j+1}(c')\cdot\Sel(c')$ with
-$g_{j+1}(c') := \#\{R \in \cR_{j+1}(c) : c' \in R\} \le k$ (K2).
+\emph{(B-ii).} $S^1_{j+1}(c) = \sum_{c' \in \cL} g_{j+1}(c')\cdot\Sel(c')$ with
+$g_{j+1}(c') := \#\{R \in \cR_{j+1}(c) : c' \in \res(R) \setminus \{c\}\}$. So $g_{j+1}(c) = 0$,
+$g_{j+1}(c') \le k$ for $c' \ne c$ (K2), and $\sum_{c' \in \cL} g_{j+1}(c') = j\cdot d_{j+1}(c)$.
 $\E S^1_{j+1} = p\cdot j\cdot d_{j+1}(c) \le \varepsilon\omega\lambda^{j-1} =: \mu^{+}$ by (A3.1). (P1)
 with $b := k$, $t := \delta\varepsilon\omega\lambda^{j-1}$: exponent
 $\ge \delta^2\cdot\varepsilon\omega\lambda^{j-1}/(2k(1 + \delta/3)) \ge \delta^2\varepsilon\lambda/(24k)
@@ -1656,7 +1789,8 @@ $\ge \delta^2\cdot\varepsilon\omega\lambda^{j-1}/(2k(1 + \delta/3)) \ge \delta^2
 \emph{(B-iii).} Family: index $(R, Q)$, $R \in \cR_4(c)$, $Q \subset \cO(R)$, $\abs{Q} = 2$; set $Q$.
 Multiplicity $\le k$ ((K2) for the $3$-set $\{c\} \cup Q$).
 $\mu(\emptyset) = 3d_4(c)p^2 \le \varepsilon^2\omega\lambda =: \mu_0$.
-$\mu(\{c'\}) = p\cdot 2\cdot\#\{R \in \cR_4(c) : c' \in R\} \le 2kp =: \mu_1$; $\tau_1 = s$ by (n9). (P4),
+$\mu(\{c'\}) = p\cdot 2\cdot\#\{R \in \cR_4(c) : c' \in \res(R) \setminus \{c\}\} \le 2kp =: \mu_1$ (it is
+$0$ for $c' = c$); $\tau_1 = s$ by (n9). (P4),
 $i = 2$: $S^2_4 \le 2k\cdot\max(e^2\varepsilon^2\omega\lambda, s)\cdot s
 \le \delta\cdot\varepsilon\omega\lambda$ by (n9). \qed
 
@@ -1936,9 +2070,8 @@ $\alpha = \alpha'$, with this $k$ and with some integer $\ell \ge \ell_0'(k)$ ha
 
 So Theorem~DP gives the statement of Theorem~STT without (Q0), with $\ell_0$ independent of $\nu$, and
 with the absolute constant $\alpha'$ in place of $\alpha$. It does not give the clause ``one can take
-$\alpha = 1/200$'': the largest constant that the statement of Theorem~DP can give in this way is the
-supremum over $\beta$ of its constant for $(2, 4, \beta)$, which \cit{DP} does not give explicitly
-(\S B.5).
+$\alpha = 1/200$'': $\alpha_{DP}$ is an admissible constant that the cited theorem supplies; \cit{DP} does
+not give its value, and nothing is said here about the best constant (\S B.5).
 
 \subsection{Dictionary}
 
@@ -2012,14 +2145,12 @@ $R \subset \psi(\classes)$ would be in $\conf'$ and its image an edge of $H$ ins
 good transversal. \qed
 
 \medskip
-Remarks. (1) Only the first conclusion of Theorem~DP (one matching) is used. (2) The constant: with
-$D :=$ the largest integer with $(1 + D^{-\alpha_{DP}})\cdot D \le \ell$ one has $\ell/D \to 1$ and gets
-every $\alpha' < \alpha_{DP}$ for large $\ell$. One cannot do better: the degree gap forces $D < \ell$, so
-Theorem~DP with parameter $D$ covers at most $\dg_j \le \alpha_{DP}\cdot\ell^{j-1}\cdot\log\ell$. Hence
-the largest $\alpha$ that the statement of Theorem~DP yields for star systems is the supremum over
-$\beta$ of its constant for $(2, 4, \beta)$. \cit{DP} does not give this constant explicitly; an AI
-referee of version~1 estimated from the written proof of \cit{DP} a constant below $5\cdot 10^{-6}$ for
-$r = 2$, $g = 4$. (3) The bounds by the constant $k$ are much stronger than what Theorem~DP needs (it
+Remarks. (1) Only the first conclusion of Theorem~DP (one matching) is used. (2) The constant: $\alpha_{DP}$ is any admissible constant of the cited theorem for $(2, 4, 1/2)$; it is
+not an optimal constant. With $D :=$ the largest integer with $(1 + D^{-\alpha_{DP}})\cdot D \le \ell$ one
+has $\ell/D \to 1$ and gets every $\alpha' < \alpha_{DP}$ for large $\ell$. This argument does not compute
+the best constant for which the statement holds, and it does not prove a comparison of that constant with
+$1/200$. \cit{DP} does not give a value; an AI referee of version~1 estimated from the written proof of
+\cit{DP} an admissible constant below $5\cdot 10^{-6}$ for $r = 2$, $g = 4$. (3) The bounds by the constant $k$ are much stronger than what Theorem~DP needs (it
 would allow bounds as large as $(\ell/2)^{1-\beta}$ here). (Q3) and (Q4) are used in this derivation
 through conflicts of size $2$ only; the direct proof of Appendix~\ref{app:stt} needs them for conflicts
 of all sizes (Remark (M3) of \S\ref{sec:stt}). In this respect Theorem~STT assumes more than Theorem~DP.
@@ -2043,7 +2174,8 @@ classes, is in \cit{BDLP}, where \cit{DP, Theorem~1.16} is applied to a disjoint
 
 \bibitem[CN]{CN} J.~Cilleruelo, M.~B.~Nathanson, Perfect difference sets constructed from Sidon sets,
   \emph{Combinatorica} 28(4) (2008), 401--414, DOI 10.1007/s00493-008-2339-4; arXiv:math/0609244.
-  (\S4.1, Problem~1, read in the arXiv version.)
+  (\S4.1 was read in the arXiv version, where the question is ``Problem~1''; in the version on the web
+  page of the first author it is ``Problem~4.1''.)
 
 \bibitem[DP]{DP} M.~Delcourt, L.~Postle, Finding an almost perfect matching in a hypergraph avoiding
   forbidden submatchings, \emph{J. London Math. Soc.} 114(2) (2026), e70660, DOI 10.1112/jlms.70660;
@@ -2204,7 +2336,8 @@ not refereed.} No argument was changed on purpose. Every change against (V1) and
 \textbf{Changes of version 2.1.} Sources: three AI reports on version~2: (R2) a referee of the assembled
 text (verdict: ``Correct after the listed fixes. No fix changes a statement, a constant or a proof
 step.''); (D) a referee of the sentence ``special case of \cit{DP, Theorem~1.16}''; (N) a second reading of
-the literature. \textbf{Version 2.1 was not refereed.} No constant and no step of a proof was changed.
+the literature. \textbf{Version 2.1 was not refereed when it was made} (it was refereed later: see version~2.2). No
+constant and no step of a proof was changed.
 Every change:
 
 \begin{enumerate}[leftmargin=2em,resume]
@@ -2274,6 +2407,59 @@ Every change:
   two sections have the same order in the markdown file and in the PDF.
 \item Not done: the loose lines of the PDF (pp.~11--12 of version~2); the points of report (R2) under
   ``no repair necessary'', except $\Phz$.
+\end{enumerate}
+
+\textbf{Changes of version 2.2.} Source: (X) the report of a referee from a different model family
+(GPT-6.2 Astra) on the reference markdown file of version~2.1 (verdict: ``correct after listed fixes''; 8
+issues). The editing agent derived each issue again before the change. \textbf{Version 2.2 was not
+refereed.} Theorem~1, Theorem~STT, the Stage Lemma, all constants and the construction are not changed.
+Three statements have a new restriction that their uses already satisfied: Lemma~1 ($P$ and $L$ are
+integers), Lemma~C ($c_1, c_2 \notin T$) and the definition of ``bad'' in \S3.
+
+\begin{enumerate}[leftmargin=2em,resume]
+\item Corrected formulas and statements, by issue of (X).
+
+  (1) \S A.6.8: the coefficient $g_{j+1}(c')$ of (B-ii) and the mass $\mu(\{c'\})$ of (B-iii) are defined
+  with $c' \in \res(R) \setminus \{c\}$ (were: $c' \in R$, which gives the root the full degree);
+  \S A.6.1: the mass $\mu(\{y\})$ the same, and the remark for residues of size $4$.
+
+  (2) \S6, Lemma~5: in $i = 2$ (ii), $\mu_1 \le 8np$ (was $4np$; example: $I = \{1\}$, $u = 10$, candidate
+  $(1, 100)$ has the six partners with bases $89$, $90$, $91$, $109$, $110$, $111$); in $i = 2$ (iv), the
+  equation $\sigma\cdot d(c) + \sigma'\cdot d(c') = u$ with independent signs (was
+  ``$\pm d(c) \mp d(c') = u$''; example $(z + d, z, w, w + e)$ with $u = d + e$). The bounds of both cases
+  are the same as before.
+
+  (3) \S5: in type $(2,4)$ of Lemma~4$^{+}$(i) the pair partner is $x \ne c_2$; Lemma~C has the hypothesis
+  $c_1, c_2 \notin T$ (its proof used it), with one sentence at the start of the proof and a bracket at
+  its use ($r = 3$).
+
+  (4) \S3: the definition before Lemma~2 (admissible sets; ``bad'' only for admissible sets); proof of
+  Lemma~3(f): the test with the points is for candidates of an admissible class with base in the window,
+  and the count is an upper bound.
+
+  (5) Lemma~1: $P$ and $L$ are integers (example for the old text: $P = 3/2$, $A = \{0\}$, $B = \{1\}$,
+  $L = 3$). Proof of Lemma~3(b): the bracket on the case $2u + e - d = 0$ (the first with the fourth cross
+  difference, or the second with the third; was: ``first with second or third with fourth''); a second,
+  shorter proof of (g2) is added after the first.
+
+  (6) \S A.6.7, $\Deg$: the first inner sum is over unordered pairs and the second over ordered pairs (the
+  bounds $3k$ and $6k$ are the same). \S A.2: (P1), the case $v = 0$; (P2), the case $\mu^{+} = 0$.
+
+  (7) \S8, item 4: the estimate ``near $10^{109}$'' for $\ell_0$ is replaced by evaluated values of
+  (L1)--(L3) and the sufficient choice $10^{121}$.
+
+  (8) \S0: what \cit{Lev} states and what is deduced; the two labels of the problem of \cit{CN}; the
+  sentence on the density (an upper bound for this construction, from (R1) and the place of the blocks).
+  \S B.3 and \S B.5, Remark (2): $\alpha_{DP}$ is an admissible constant, not an optimal one. Reference
+  \cit{CN}: note.
+\item Two guide tables are added, as (X) proposed: the cases of Lemma~5 (\S6) and the three types of
+  causes (\S A.6.3). The proofs are not rewritten.
+\item Header and \S8, item 2: the referee pass on version~2.1.
+\item Remarks from the Lean formalization (\S8, item 8, is new): ``(this uses $C_1 \ge 1.02$ \dots)'' in
+  the last paragraph of \S6; ``$\Prob(\ge 101)$'' in the proofs of Lemma~4(d), (e), (f) (was
+  ``$\Prob(\ge 100)$''; the bounds $N^{-50}$, $N^{-70}$, $N^{-190}$ are the same); a bracket in \S6, case
+  $i = 1$, cancelling case (the bound $8N\cdot\Dz$ is kept); the two exact sums after Lemma~4$^{+}$(i); in
+  \S A.5.2 the sentence on the structure of the new state.
 \end{enumerate}
 
 \textbf{Changes of version 1} (before the publication of version~1; details in \texttt{paper/v1/}): the

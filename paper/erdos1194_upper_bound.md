@@ -1,6 +1,6 @@
 # A perfect difference set with a_n ≤ C·n³/log n
 
-Version 2.1, 2026-11-29. Credit: GitHub user `schulzee`. Written by AI agents (Claude, Anthropic); see the
+Version 2.2, 2026-11-29. Credit: GitHub user `schulzee`. Written by AI agents (Claude, Anthropic); see the
 README of the repository. **Not peer reviewed by a human.**
 
 **Abstract.** We show that there are a perfect difference set A of positive integers and a constant C such
@@ -20,6 +20,9 @@ with a direct proof (Theorem STT, §1 and Appendix A); **no cited result is used
 relation to the cited theorem; a second reading of the literature): letters and labels are renamed, the
 attribution and the history are made exact, Appendix B is new. No constant and no step of a proof was
 changed; two definitions were repaired (a transversal is a map on the classes, §1; 𝒦 := I in Lemma APP).
+Version 2.2 corrects intermediate formulas
+that a referee from a different model family found to be false as written (8 issues; change log, items
+28–30); Theorem 1, Theorem STT, the Stage Lemma, all constants and the construction are not changed.
 Provenance and the list of all changes: end of the text.
 
 **Status words.** **proved** = complete proof in this text (checked by AI referees only; what each referee
@@ -63,9 +66,13 @@ constructed". This is the greedy construction, without a growth bound. (Hall's s
 x can be taken positive, which gives sets of positive integers.) Cubic growth is the later quantitative
 statement: a greedy sequence with cubic growth is due to Erdős (before 1981; [PVE] report: "Prof. Erdős
 informs us he has constructed such a sequence using the 'greedy algorithm'"). [Lev] wrote the greedy
-construction out and states that the elements added at step n are O(n³); this gives a_n ≪ n³. The first
-explicit statement in this form (t_n ≪ n³ for t_n := a_n − n) is in [CN, §4.1], and [CN, §4.1, Problem 1]
-asks whether t_n can be o(n³). A lower bound: for each fixed B > 1/2 + γ_E − log log 2 (γ_E is Euler's
+construction out: he bounds the number of excluded choices at step n by O(n³) and states that the n-th
+element of the resulting set is O(n³). The bound a_n ≪ n³ is a deduction from this, not a statement of
+[Lev]: with the least admissible choice the two elements added at step n are O(n³), and the difference m
+is present after step m + 1. The first explicit statement in this form (t_n ≪ n³ for t_n := a_n − n) is in
+[CN, §4.1], and the problem stated there asks whether t_n can be o(n³). This problem has the label
+"Problem 1" in the arXiv version of [CN] and the label "Problem 4.1" in the version on the web page of
+the first author; we write "Problem 1 of [CN]". A lower bound: for each fixed B > 1/2 + γ_E − log log 2 (γ_E is Euler's
 constant) and for every perfect difference set, a_n > n²/(2·log 2·(log n − log log n + B)) for infinitely
 many n. It has a Lean proof in the public repository [LB] of the GitHub user `lechmazur` (29–30 April
 2026; see also the forum page [Forum]); it is **Lean-verified by its author, not re-checked by us**, and
@@ -73,9 +80,11 @@ not used. The constant C of Theorem 1 is not computed and is astronomically larg
 
 What Theorem 1 is not. It is not a solution of Erdős problem 1194: the gap between n²/log n (infinitely
 often, every perfect difference set) and n³/log n (all n, one set) remains. The gain over the greedy bound
-is one logarithm; the exponent 3 is not improved. The set is not a density record: by (R1) and (R4) of §7
-it has O((x·log x)^{1/3}) elements below x, which is not more than the set of [Pol] and less than the
-x^{√2−1+o(1)} of [CN].
+is one logarithm; the exponent 3 is not improved. The set is not a density record: it has
+O((x·log x)^{1/3}) elements below x. This is an upper bound for the present construction; it follows from
+(R1) and from the place of the blocks in §7 (the block of stage j + 1 lies above L_{j+1} = 2P_{j+1} + 1, so
+the elements below 2P_{j+1} are in A_j, and |A_j| ≤ 2N_{j+1}). [Pol] proves a lower bound of the same order
+for his set, and [CN] have sets with x^{√2−1+o(1)} elements below x.
 
 Earlier work (see also §8, item 5). Existence of an infinite perfect difference set, with the greedy
 step: [Hall] (Theorem 3.1 and Lemma 3.1; no growth bound). Perfect difference sets with cubic growth: the greedy sequence of Erdős (reported in [PVE]), [PVE]
@@ -179,8 +188,9 @@ as multisets; equivalently x₁ − x₂ = x₃ − x₄ with x₁ ≠ x₂ impl
 r_X(u) is non-decreasing in X (for any finite sets X ⊂ X′, Sidon or not). If X is Sidon,
 r_X(u) = |𝒟(X) ∩ (𝒟(X) + u)|. **(Cod_K)**: r_X(u) ≤ K for all integers u ≠ 0. The empty set has r ≡ 0.
 
-**Lemma 1 (far block; proved).** Let A ⊂ ℤ_{≥0} be a finite non-empty Sidon set, M := max A, let P ≥ 1 and
-B ⊂ [0, P) be a Sidon set of integers with 𝒟(B) ∩ 𝒟(A) = ∅, and let L ≥ M + max(P, M) + 1. Put
+**Lemma 1 (far block; proved).** Let A ⊂ ℤ_{≥0} be a finite non-empty Sidon set, M := max A, let P ≥ 1 be an integer and
+B ⊂ [0, P) be a Sidon set of integers with 𝒟(B) ∩ 𝒟(A) = ∅, and let L be an integer with
+L ≥ M + max(P, M) + 1. Put
 A′ := A ∪ (L + B). Then (a) A′ is Sidon and A ∩ (L + B) = ∅; (b) 𝒟(A′) ∩ ℕ is the disjoint union of
 𝒟(A) ∩ ℕ, 𝒟(B) ∩ ℕ and X := {b − a : b ∈ L + B, a ∈ A}, and every element of X is > max(P − 1, M);
 (c) max A′ ≤ L + P − 1.
@@ -225,10 +235,11 @@ n := |I| ≥ 1 from now on; n ≤ 2N. J := [−2N, 2N] ∩ ℤ. Φ₀ := 𝒟(A)
 *Candidates:* Ω := I × ([0, W) ∩ ℤ). The candidate c = (d, z) has *class* d(c) := d and *points*
 pt(c) := {z, z + d} ⊂ [0, P) (integers; no reduction modulo anything occurs in this paper).
 |Ω| = nW ≤ 2N⁵. For S ⊂ Ω put pt(S) := ⋃_{c∈S} pt(c).
-A set S ⊂ Ω of candidates with pairwise distinct classes is **good** if
+Call a set S ⊂ Ω of candidates *admissible* if its members have pairwise distinct classes (the map
+c ↦ d(c) is injective on S). An admissible set S is **good** if
 (g1) x − x′ ∉ Φ₀ for all x ∈ pt(c), x′ ∈ pt(c′), c ≠ c′ ∈ S (so the 2|S| points are distinct), and
 (g2) pt(S) is a Sidon set.
-Otherwise S is **bad**. Singletons and ∅ are good. Subsets of good sets are good. H₀ := the set of all
+An admissible set that is not good is **bad**. A set that is not admissible is neither good nor bad. Singletons and ∅ are good. Subsets of good sets are good. H₀ := the set of all
 minimal bad sets (bad sets all of whose proper subsets are good).
 
 **Lemma 2 (transversals).** If S ⊂ Ω contains exactly one candidate of each class d ∈ I and no element
@@ -264,9 +275,16 @@ distinct points is a coincidence of two of these six numbers (belonging to two d
 points). d ≠ e. A cross difference of absolute value d or e lies in J ∖ {0} ⊂ Φ₀ (as d, e ≤ 2N): excluded
 by (g1). Two cross differences are never equal (their differences are ±e, ±d, ±(e − d), ±(e + d), all
 non-zero); they have equal absolute value only if their sum is 0, i.e. one of 2u + e, 2u − d, 2u + e − d,
-2u + 2e − d, 2u + e − 2d is 0. Then respectively u = −e/2, u = d/2, u = (d − e)/2 (first with second or third
-with fourth pair: u + e − d = −u), u + e = d/2, u − d = −e/2: in each case one of the cross differences has
-absolute value ≤ N, so it lies in J ⊂ Φ₀: excluded. Hence (g2). Count: for a class e ≠ d, y is a partner
+2u + 2e − d, 2u + e − 2d is 0. Then respectively u = −e/2, u = d/2, u = (d − e)/2 (the first with the fourth cross difference: u + e − d = −u; or the second
+with the third: u + e = −(u − d)), u + e = d/2, u − d = −e/2: in each case one of the cross differences has
+absolute value ≤ N, so it lies in J ⊂ Φ₀: excluded. Hence (g2).
+(A second proof of (g2), without the five sums. By (g1) no point of c′ lies in the interval [z, z + d]
+and no point of c lies in [y, y + e]: such a point would differ from a point of the other candidate by an
+element of [0, 2N] ⊂ Φ₀. So the two intervals are disjoint, and the four cross differences x′ − x
+(x′ ∈ pt(c′), x ∈ pt(c)) have the same sign. They are u, u + e, u − d, u + e − d; the offsets 0, e, −d, e − d are
+pairwise distinct (d, e > 0 and d ≠ e), so the absolute values of the four cross differences are pairwise
+distinct. They are not in J, so these absolute values are > 2N ≥ d, e. With d ≠ e, the six positive
+differences are pairwise distinct.) Count: for a class e ≠ d, y is a partner
 of c iff y + j′ − z − j ∈ Φ₀ for some j ∈ {0, d}, j′ ∈ {0, e}: at most 4|Φ₀| values of y.
 (d) Let {c, c′, c″} ∈ H₀ and fix a relation as in (c). It is described by a *pattern*: which of the six
 points stands in each of the four places (at most 6⁴ = 1296). Given c, c′, the class f of c″ and the
@@ -287,8 +305,11 @@ can be made the first); x₄: a candidate (≤ nW) and one of its points (2); th
 (≤ 2n), whose base point is then determined; the two orders of (x₂, x₃) give the same quadruple:
 2·2nW·(2nW·2n)/2 = 8n³W². Two given candidates: the third is free (≤ nW), the class of the fourth (≤ n),
 the pattern (≤ 8⁴ = 4096), then the fourth base point is determined. Three given: class and pattern.
-(f) By (b), c₃ = (f, w) is a common partner iff for i = 1, 2 there are x_i ∈ pt(c_i), j_i ∈ {0, f} with
-w + j_i − x_i ∈ Φ₀. For fixed (f, x₁, j₁, x₂, j₂) the number of such w is |Φ₀ ∩ (Φ₀ + u)| with
+(f) By (b), a candidate c₃ = (f, w) (f ∈ I, 0 ≤ w < W) of a class f ≠ d(c₁), d(c₂) is a common partner iff
+for i = 1, 2 there are x_i ∈ pt(c_i), j_i ∈ {0, f} with w + j_i − x_i ∈ Φ₀. So the number of common partners is
+at most the number of tuples (f, x₁, j₁, x₂, j₂, w), f ∈ I, w an integer, with these two conditions (an upper
+bound: the window 0 ≤ w < W and the condition on f are dropped). For fixed (f, x₁, j₁, x₂, j₂) the number of
+such integers w is |Φ₀ ∩ (Φ₀ + u)| with
 u := (x₂ − x₁) − (j₂ − j₁). There are ≤ 16n tuples; if u ≠ 0 the number is ≤ K₀. u = 0 needs
 x₂ − x₁ = j₂ − j₁ ∈ {0, ±f}; x₁ ≠ x₂, so f = |x₂ − x₁| and (j₁, j₂) is determined: at most 4 tuples
 (x₁, x₂), each with ≤ |Φ₀| values of w. Finally Φ₀ ∩ (Φ₀ + u) ⊂ (𝒟(A) ∩ (𝒟(A) + u)) ∪ J ∪ (J + u), and
@@ -351,14 +372,14 @@ number of kept such pairs is ≤ nW·4n·p² = 4n²D₀²/W ≤ 16·D₀²η_N/N
 (c) By Lemma 3(b) the number of kept partners of c is a sum of ≤ 4n|Φ₀| independent indicators with
 mean ≤ 4n|Φ₀|p; (T1) with b = 1, s = 40·log N; union over |Ω| ≤ 2N⁵.
 (d) ≤ 4|Φ₀| ≤ 16.4·N² partners in one class; mean of the kept ones ≤ 16.4·D₀η_N/N ≤ N^{−1/2};
-(T2) for singletons: P(≥ 100) ≤ N^{−50}; union over ≤ 4N⁶ pairs (c, f).
+(T2) for singletons: P(≥ 101) ≤ N^{−50} (the bound "at most 100" fails iff there are at least 101); union over ≤ 4N⁶ pairs (c, f).
 (e) On the event (b), two distinct kept candidates have disjoint point sets, so Lemma 3(f) applies:
 at most 16n·K₀ + 4|Φ₀| ≤ 32N·(N^{1.2} + 8N + 2) + 16.4·N² ≤ 40·N^{2.2} common partners. For every pair
 c₁ ≠ c₂ ∈ Ω with disjoint point sets the number of kept common partners has mean
-≤ 40·N^{2.2}·p = 40·D₀η_N/N^{0.8} ≤ N^{−0.7}, so P(≥ 100) ≤ N^{−70} by (T2); union over ≤ 4N¹⁰ pairs.
+≤ 40·N^{2.2}·p = 40·D₀η_N/N^{0.8} ≤ N^{−0.7}, so P(≥ 101) ≤ N^{−70} by (T2); union over ≤ 4N¹⁰ pairs.
 **This is the only place where the hypothesis (Cod_K) on A is used.**
 (f) Two (three) given candidates are completed to a triple (quadruple) of H₀ by ≤ 1296n (≤ 4096n)
-candidates, Lemma 3(d), (e); mean of the kept ones ≤ 4096·np ≤ N^{−1.9}; P(≥ 100) ≤ N^{−190}; union over
+candidates, Lemma 3(d), (e); mean of the kept ones ≤ 4096·np ≤ N^{−1.9}; P(≥ 101) ≤ N^{−190}; union over
 ≤ 8N¹⁵ triples. Quadruples through two given c, c′: the pairs {c₃, c₄} completing them form a family
 with µ ≤ 4096·n²W·p² ≤ N^{−0.8}; by (T2) there are no 100 pairwise disjoint kept pairs (probability
 ≤ N^{−80}; union over ≤ 4N¹⁰); so all kept pairs meet a set of < 200 candidates, each of which lies in
@@ -382,9 +403,10 @@ and a quadruple with c₂, or a quadruple with each. Both follow from Lemma 3, L
 count (Lemma C).
 
 **Lemma C (a count in H₀; proved).** *Let c₁ ≠ c₂ ∈ Ω with pt(c₁) ∩ pt(c₂) = ∅. The number of 3-subsets T of Ω
-with T ∪ {c₁} ∈ H₀ and T ∪ {c₂} ∈ H₀ is at most 9216·(n³W + n²W²).*
+with c₁ ∉ T, c₂ ∉ T, T ∪ {c₁} ∈ H₀ and T ∪ {c₂} ∈ H₀ is at most 9216·(n³W + n²W²).*
 
-*Proof.* By Lemma 3(c) and the first sentence of the proof of Lemma 3(e), a quadruple R ∈ H₀ has a
+*Proof.* As c₁, c₂ ∉ T, the sets T ∪ {c₁} and T ∪ {c₂} are quadruples. By Lemma 3(c) and the first sentence of
+the proof of Lemma 3(e), a quadruple R ∈ H₀ has a
 relation x₁ + x₄ = x₂ + x₃ in which every member of R holds exactly one place. So there are signs σ_c ∈ {±1}
 (c ∈ R), two of them +1 and two −1, and point indices δ_c ∈ {0, 1} with Σ_{c∈R} σ_c·(z_c + δ_c·d(c)) = 0, where
 z_c is the base point and d(c) the class of c. Count ordered triples (t₁, t₂, t₃) with classes (e₁, e₂, e₃)
@@ -425,7 +447,8 @@ of ≤ 297 kept candidates, every kept triple of the family contains some y ∈ 
 (Lemma 4(f): every candidate lies in ≤ 2·10⁴ triples of H′).
 *Type (2,2).* ≤ 100 by Lemma 4(e).
 *Type (2,4): {c₁, x} ∈ H₀ and a quadruple R ∈ H′ contains c₂, x.* For every ordered pair c₁ ≠ c₂ ∈ Ω consider
-the family of triples R ∖ {c₂}, R ∈ H₀ a quadruple through c₂ that contains a pair partner x of c₁. Number:
+the family of triples R ∖ {c₂}, R ∈ H₀ a quadruple through c₂ that contains a pair partner x ≠ c₂ of c₁
+(so x ∈ R ∖ {c₂}). Number:
 ≤ 4n|Φ₀|·4096n²W (Lemma 3(b), 3(e)). µ ≤ 16384·n³|Φ₀|·W·p³ = 16384·n³|Φ₀|D₀³/W² ≤ 5.4·10⁵·D₀³η_N²/N ≤ N^{−0.8}.
 (T2): no 100 pairwise disjoint kept triples, except with probability N^{−80}; union over ≤ 4N¹⁰ pairs. Then
 all kept triples of the family meet a set Z of ≤ 297 kept candidates. For x of this type, R ∖ {c₂} is a kept
@@ -438,13 +461,15 @@ U := (R₁ ∪ R₂) ∖ {c₁, c₂} = (R₁ ∖ {c₁}) ∪ (R₂ ∖ {c₂}),
 c₁ ≠ c₂ ∈ Ω with disjoint point sets consider the family of all such U over pairs (R₁, R₂) of quadruples of H₀
 with c₁ ∈ R₁ ∌ c₂, c₂ ∈ R₂ ∌ c₁, R₁ ∩ R₂ ≠ ∅. Number of pairs (R₁, R₂):
 r = 1: ≤ 8n³W² (R₁) · 3 (x) · 4096n²W (R₂ ∋ c₂, x) = 98304·n⁵W³; r = 2: ≤ 8n³W²·3·4096n = 98304·n⁴W² (R₂ contains c₂
-and two given members of R₁); r = 3: ≤ 9216(n³W + n²W²) by Lemma C. So
+and two given members of R₁); r = 3: ≤ 9216(n³W + n²W²) by Lemma C (here
+T := R₁ ∖ {c₁} = R₂ ∖ {c₂}, and c₁, c₂ ∉ T). So
 µ ≤ 98304·(n⁵D₀⁵ + n⁴D₀⁴)/W² + 9216·(n³D₀³/W² + n²D₀³/W) ≤ N^{−0.8} (each term is ≤ N^{−0.9} for N ≥ N\*: W ≥ 0.99·C₁N³/log N).
 (T2): no 100 pairwise disjoint kept members, except with probability N^{−80}; union over ≤ 4N¹⁰ pairs. Then
 the kept members meet a set Z of ≤ 495 kept candidates. For x of this type, U is a kept member; it contains
 y ∈ Z; y = x (≤ 495), or y ∈ R₁ ∖ {c₁, x} (x is a further member of a quadruple of H′ through c₁, y:
 ≤ 495·2·10⁴·2), or y ∈ R₂ ∖ {c₂, x} (the same). Total ≤ 8·10⁴ + 495 + 495·8·10⁴ ≤ 4·10⁷.
-Sum over the types: 8·10⁴ + 100 + 2·1.2·10⁷ + 4·10⁷ ≤ 7·10⁷. ∎
+Sum over the types: 8·10⁴ + 100 + 2·1.2·10⁷ + 4·10⁷ ≤ 7·10⁷. (This sum of the rounded bounds is 64,080,100. The
+sum of the bounds as they are counted above, 8·10⁴ + 100 + 2·11,880,297 + 39,680,495, is 63,521,189.) ∎
 
 Remark. In type (2,4) the candidate c₁ is not a member of R (H₀ is an antichain, Lemma 3(a)); this
 is not needed for the argument.
@@ -515,6 +540,30 @@ patterns, so all bounds hold together with probability ≥ 1 − N^{−70}, and 
 with probability ≥ 3/4. We use D₀ ≥ 100·log N for N ≥ N\* freely. (No lower bound on η_N is used: P may
 be as large as N⁴.)
 
+Guide to the cases (the proofs follow; this table adds nothing to them). o = the number of old
+coordinates. "Split" = the numbers of new coordinates that the candidates hold. "Coefficients" = the
+coefficient of the base point of each candidate in the equation; a candidate is active iff its
+coefficient is not 0. The ten pairs (i, o) with i ≥ 1 and i + o ≤ 4 are covered.
+
+| Case | o | Split | Coefficients | Masses | Bound for the kept solutions |
+|---|---|---|---|---|---|
+| i = 1, first part | 3 | 1 | ±1 | mean ≤ 128·N·D₀η_N; one candidate carries ≤ 48N; (T1) | e²·128·N·D₀η_N + 4800·N·log N |
+| i = 1, second part | 0, 1, 2 | 4 − o | any | no tail bound: ≤ 2 solutions for a kept candidate and a pattern, or the cancelling case | 9Λ₈·N·D₀ |
+| i = 2 (i) | 2 | 1 + 1 | ±1, ±1 | µ₀ ≤ 16Λ₈·N·D₀²η_N, µ₁ ≤ 8Λ₈·D₀η_N | 4Λ₈·τ₀τ₁ |
+| i = 2 (ii) | 2 (equal; they cancel) | 1 + 1 | ±1, ±1 | µ₀ ≤ 1, µ₁ ≤ 8np ≤ 1 | 16·4N·(100 log N)² |
+| i = 2 (iii) | 1 | 2 + 1 | 0 or ±2; ±1 | µ₀ ≤ 8Λ₈·D₀²η_N, µ₁ ≤ 2Λ₈·N·D₀ | 2Λ₈·τ₀τ₁ |
+| i = 2 (iv), active | 0 | 3 + 1, or 2 + 2 | ±1, ±1; or ±2, ±2 | µ₀ ≤ 1, µ₁ ≤ 1 | 2Λ₈(100 log N)² |
+| i = 2 (iv), not active | 0 | 2 + 2 | 0, 0 | no tail bound: the classes satisfy σ·d(c) + σ′·d(c′) = u, or one increment is zero | 40Λ₈·N·D₀² |
+| i = 3 (i) | 1 | 1 + 1 + 1 | ±1 each | µ₀ ≤ 16Λ₈·N·D₀³η_N, µ₁ ≤ 8Λ₈·D₀²η_N, µ₂ ≤ 1 | 6Λ₈·τ₀τ₁τ₂ |
+| i = 3 (ii) | 0 | 2 + 1 + 1 | 0 or ±2; ±1; ±1 | µ₀ ≤ 8Λ₈·D₀³η_N, µ₁ ≤ 1, µ₂ ≤ 2Λ₈·N·D₀ | 6Λ₈·τ₀τ₁τ₂ |
+| i = 4 | 0 | 1 + 1 + 1 + 1 | ±1 each | µ₀ ≤ 16Λ₈·N·D₀⁴η_N, µ₁ ≤ 8Λ₈·D₀³η_N, µ₂ ≤ 1, µ₃ ≤ 1 | 24Λ₈·τ₀τ₁τ₂τ₃ |
+
+The factor N of the final bound enters in two ways: through µ₀ when old coordinates are present or four
+candidates occur, and through a free base point of a candidate that is not active (µ₁ in i = 2 (iii), µ₂ in
+i = 3 (ii)). In the cases with a prescribed difference ±u of two points, both signs and both points of each
+candidate are counted (i = 2 (ii)); in the case of two candidates that are not active, the two signs are
+independent and a zero increment is treated separately (i = 2 (iv)).
+
 *i = 1.* o = 3: for a class and a place of the new coordinate, the old triple determines z (E1):
 ≤ 8·(2N)³·n decorated solutions; the kept ones have mean ≤ 64N³·n·p ≤ 128·N·D₀η_N; one candidate carries
 ≤ 48N of them (choose the place of the new coordinate and one old point such that the two other old
@@ -523,13 +572,16 @@ then the two other old points satisfy a + a′ = const, ≤ 2 solutions by (E2):
 ≤ e²·128·N·D₀η_N + 4800·N·log N.
 o ≤ 2: a kept candidate with a pattern carries ≤ 2 solutions by (E2), except in the cancelling case:
 x₂ = x₄ = a ∈ A arbitrary and x₁ − x₃ = u with x₁, x₃ the two points of c, i.e. d(c) = |u| (or the same with
-(1, 3) and (2, 4) exchanged): ≤ 2·|A|·(number of kept candidates of one class) ≤ 8N·D₀. Total
+(1, 3) and (2, 4) exchanged): ≤ 2·|A|·(number of kept candidates of one class) ≤ 8N·D₀ (the class of c is |u|, and the sign of u
+fixes which point of c stands in which place). Total
 ≤ 2Λ₈·|Ω′| + 8N·D₀ ≤ 9Λ₈·N·D₀ by Lemma 4(a).
 *i = 2.* (i) o = 2 without cancellation: each candidate holds one coordinate (both active). Decorated
 solutions with given classes: ≤ Λ₈·nW·(2N)²·n; µ₀ ≤ 4Λ₈N²n²D₀²/W ≤ 16Λ₈·N·D₀²η_N; µ₁ ≤ Λ₈·4N²·n·p ≤
 8Λ₈·D₀η_N; multiplicity ≤ 2Λ₈. Lemma T: ≤ 4Λ₈·τ₀τ₁.
 (ii) o = 2 with cancellation: the two new points differ by ±u. Pairs of candidates with a prescribed
-difference of two of their points: µ₀ ≤ nW·8n·p² ≤ 1, µ₁ ≤ 4np ≤ 1: ≤ 2·(100 log N)² kept pairs, each with
+difference of two of their points: µ₀ ≤ nW·8n·p² ≤ 1, µ₁ ≤ 8np ≤ 1 (for a fixed
+candidate: one of its 2 points, the sign of the difference, the class of the partner and one of the 2
+points of the partner): ≤ 2·(100 log N)² kept pairs, each with
 ≤ |A| ≤ 2N choices of the two equal old points and at most 16 ways to place them (the cancelled places
 are (1, 3) or (2, 4), and two candidates can have several pairs of points with difference ±u):
 ≤ 16·4N·(100 log N)².
@@ -539,9 +591,10 @@ are (1, 3) or (2, 4), and two candidates can have several pairs of points with d
 Lemma T: ≤ 2Λ₈·τ₀τ₁.
 (iv) o = 0. Coordinates split 3 + 1: both active; µ₀ ≤ Λ₈·n²Wp² ≤ 1, µ₁ ≤ Λ₈·np ≤ 1: ≤ 2Λ₈(100 log N)².
 Split 2 + 2, both active: the same. Split 2 + 2, both not active (a mixed case is impossible: the
-places (1, 4) and (2, 3) are complementary): the equation reads ±d(c) ∓ d(c′) = u, or ±d(c′) = u with
-x₁ = x₃ or x₂ = x₄ the same point of c: ≤ 4n pairs of classes, or one class and an arbitrary second kept
-candidate: ≤ Λ₈·(4n·(2D₀)² + 2D₀·|Ω′|) ≤ 40Λ₈·N·D₀² by Lemma 4(a).
+places (1, 4) and (2, 3) are complementary): the equation reads σ·d(c) + σ′·d(c′) = u with independent signs σ, σ′ ∈ {±1} (each of the two candidates
+has a non-zero increment), or ±d(c′) = u with x₁ = x₃ or x₂ = x₄ the same point of c (the increment of c is
+zero): ≤ 4n pairs of classes (choose σ, σ′ and the class of c; then the class of c′ is determined), or one
+class and an arbitrary second kept candidate: ≤ Λ₈·(4n·(2D₀)² + 2D₀·|Ω′|) ≤ 40Λ₈·N·D₀² by Lemma 4(a).
 *i = 3.* (i) o = 1, one coordinate each (all active): ≤ Λ₈·(nW)²·2N·n decorated solutions;
 µ₀ ≤ 2Λ₈·N·n³D₀³/W ≤ 16Λ₈·N·D₀³η_N; µ₁ ≤ 2Λ₈·N·n²D₀²/W ≤ 8Λ₈·D₀²η_N; µ₂ ≤ Λ₈·2N·n·p ≤ 1; multiplicity ≤ Λ₈.
 Lemma T: ≤ 6Λ₈·τ₀τ₁τ₂.
@@ -554,7 +607,8 @@ determined, ≤ 2n candidates, and the base point of c is free); µ₂ ≤ max(�
 8Λ₈·D₀³η_N; µ₂ ≤ Λ₈·n²D₀²/W ≤ 1; µ₃ ≤ Λ₈·np ≤ 1. Lemma T: ≤ 24Λ₈·τ₀τ₁τ₂τ₃.
 Every pattern is in exactly one case (the first referee enumerated the cases (i, o, split)
 independently). Inserting
-τ_j ≤ e²·µ_j + 100·log N and η_N ≤ log N: every case is ≤ Λ₉·N·D₀⁷·(log N)⁶ with an absolute constant Λ₉
+τ_j ≤ e²·µ_j + 100·log N and η_N ≤ log N (this uses C₁ ≥ 1.02; for another C₁ the
+constant Λ₉ depends on C₁): every case is ≤ Λ₉·N·D₀⁷·(log N)⁶ with an absolute constant Λ₉
 (the largest is i = 4: τ₀ ≤ e²·16Λ₈·N·D₀⁴·log N + 100·log N, τ₁ ≤ e²·8Λ₈·D₀³·log N + 100·log N,
 τ₂, τ₃ ≤ 100·log N, product ≤ Λ₉·N·D₀⁷·(log N)⁴; in i = 3 (ii) and i = 2 (iii) the factor N comes from
 τ₂ ≤ e²·2N·D₀, resp. τ₁ ≤ e²·2Λ₈·N·D₀; here τ₂ ≤ e²·2Λ₈·N·D₀ as well). The absolute factors of the single cases (pattern
@@ -625,10 +679,17 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
    **85 % that Theorem 1 is proved by the text as it stood, up to local repairs of constants**. In its
    words, the remaining risk "is not in the assembly. It is in Appendix A (§A.6: one earlier referee pass;
    I re-derived a part only) and in Lemma 3 and Lemma 5 (which I read and did not derive again in full)."
-   All fixes of that report are applied in version 2.1. **Version 2.1 itself was not refereed**: the
-   renamed letters and labels (rename table in the change log), Appendix B as copied here, and the new
-   sentences on other work were checked by the editing agent only, with program comparisons of the
-   markdown and LaTeX files. The LaTeX version is a conversion by hand of the markdown file.
+   All fixes of that report are applied in version 2.1. **Version 2.1 (the reference
+   markdown file) was then read in full by a referee from a different model family** (GPT-6.2 Astra),
+   independently of the earlier referees, which are Claude agents. Verdict: "correct after listed fixes";
+   its probability that the text proves Theorem 1, allowing the local repairs: 95 %. It found 8 issues:
+   "Several intermediate formulas are false literally. I found no defect that requires a stronger theorem,
+   a different construction, or a change to the final constants." It names as the largest remaining risk
+   "the bookkeeping of decorated quadruples in Lemma 5". It did not check the LaTeX file, the PDF, the
+   proofs of the cited theorems or the Lean work. The editing agent derived each of the 8 issues again
+   (the counterexamples and the numbers were reproduced) and applied the corrections in version 2.2
+   (change log, items 28–30). **Version 2.2 itself (these corrections, two guide tables and the
+   remarks of item 8) was not refereed.** The LaTeX version is a conversion by hand of the markdown file.
 3. **The second route.** The proof of [DP, Theorem 1.16] was not verified by us in full; see version 1,
    §8, items 1–3. The present proof of Theorem 1 does not use that theorem.
 4. **§2–§4, §6, §7.** These sections are those of version 1, with the changes of the change log
@@ -643,8 +704,12 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
    referee of Theorem STT checked the places of these sections that the new values of C₁ and α touch
    (the constants of §2, the uses of η_N in §4 and §6, the condition (ii) of §7 and the constant C) and
    found that none breaks. The absolute constants (100, 2·10⁴, 6·10⁶, 7·10⁷, Λ₈, Λ₉, C₁) were not optimised
-   and N\*, ℓ₀ are not computed; only their existence is used. ℓ₀(7·10⁷, 61) is very large (the referee's
-   estimate: near 10¹⁰⁹), and D = ⌊N^{1/60}/4⌋ ≥ ℓ₀ makes N\* far larger.
+   and N\*, ℓ₀ are not computed; only their existence is used. ℓ₀(7·10⁷, 61) is very large. A sufficient
+   choice is ℓ₀ := 10¹²¹: the conditions (L1)–(L3) of §A.4.2 hold for all ℓ ≥ 10¹²¹, and (L1) fails at
+   ℓ = 10¹²⁰. (Evaluation in floating point by the editing agent: the left side of (L1) is about 3405 at
+   ℓ = 10¹⁰⁹, 1.26 at 10¹²⁰ and 0.615 at 10¹²¹, and it decreases for larger ℓ; (L2) and (L3) hold from 10¹¹¹ on.
+   An earlier estimate "near 10¹⁰⁹" was too small. These are values of the sufficient conditions, not of
+   the smallest threshold for which Theorem STT holds.) D = ⌊N^{1/60}/4⌋ ≥ ℓ₀ makes N\* far larger.
 5. **Novelty.** For Theorem 1: checked by search only. An independent AI agent searched on 2026-11-29
    (erdosproblems.com and its forum, GitHub repository and code search, arXiv metadata, hexagonmath.org,
    zbMATH Open, citation lists from OpenAlex and Semantic Scholar, MathOverflow, web search) and **found
@@ -679,6 +744,25 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
 7. **No formal proof.** There is no Lean proof of Theorem 1 and none of Theorem STT. A formalization is in
    progress (see the README of the repository). The Lean file of the repository proves the classical
    bound a_n ≤ 16·n³ only. No human mathematician has read this text.
+8. **Remarks from the Lean formalization.** The formalization (a working tree that is not public; not
+   complete) gave these remarks. The editing agent checked the first group; the second group is reported
+   as the Lean project states it.
+   Checked and used in version 2.2: the condition C₁ ≥ 1.02 in the last paragraph of §6; "P(≥ 101)" for
+   "P(≥ 100)" in Lemma 4(d), (e), (f); the sentence in §A.5.2 that the new state has the structure of a
+   state; the transversal as a map on the classes (version 2.1; Lemma F is a statement about a choice
+   t(d) ∈ L(d) for d ∈ U with lists of size ≥ λ ≥ 1, so it needs no change and holds also for U = ∅). Two
+   constants were compared. In §6, case i = 1, cancelling case, the machine-checked proof has the coarser
+   bound 64·N·D₀ (it counts all four pairs of point indices and two classes); the bound 8N·D₀ of the text
+   was derived again by the editing agent and is kept; both are below the total 9Λ₈·N·D₀. In Lemma 4⁺(i)
+   the total of the machine-checked proof is 63,521,686; it differs from the 63,521,189 of §5 by 497,
+   because that proof counts 80,002 and 39,600,990 where §5 has 8·10⁴ and 39,600,495 in type (4,4); a
+   referee computed 64,080,100, the sum of the rounded bounds. All are below 7·10⁷.
+   Reported, not checked by us: the machine-checked proofs did not need the following hypotheses or
+   steps of the text. In Lemma APP a condition α ≤ 1 (the proof works for every α > 0 with C₁ of the form
+   const/α). In Claim A the bound (K2) (the multiplicity and µ₂ follow from (K3)). In Lemma R6 Claim A (it
+   is needed only for the existence of the new lists). In Lemma R3 the notion of an effective cause. In
+   Lemma C the argument that the signs of a relation sum to 0 (the points are non-negative). In §7 that N₀
+   is a power of two. The proofs of the text are not changed for these remarks.
 
 ## 9. Numerical tests (programs of AI agents; nothing here is a proof)
 
@@ -742,10 +826,12 @@ P(X ≥ µ⁺ + t) ≤ exp(−3t/(8b)).
 
 *Proof.* v := Σ a_e²p_e ≤ b·E X ≤ bµ⁺. For 0 < λ < 3/b: E e^{λ a ξ} = 1 + p(e^{λa} − 1) ≤ exp(p(e^{λa} − 1)), and
 e^x − 1 − x ≤ x²/(2(1 − x/3)) for 0 ≤ x < 3 (compare the power series: x^m/m! ≤ x²·(x/3)^{m−2}/2 for m ≥ 2).
-Hence E e^{λ(X − EX)} ≤ exp(λ²v/(2(1 − λb/3))). Markov with λ := t/(v + bt/3): 1 − λb/3 = v/(v + bt/3), so the
+Hence E e^{λ(X − EX)} ≤ exp(λ²v/(2(1 − λb/3))). If v = 0, then X = E X almost surely and
+the probability is 0. If v > 0: Markov with λ := t/(v + bt/3) (then 0 < λ < 3/b): 1 − λb/3 = v/(v + bt/3), so the
 exponent is −λt + λt/2 = −t²/(2(v + bt/3)). (P1′): for t ≥ µ⁺ the denominator is ≤ 2b·(4t/3). ∎
 
 **(P2) Lower tail.** Same X, E X ≤ µ⁺, t > 0: P(X ≤ E X − t) ≤ exp(−t² / (2bµ⁺)).
+(If µ⁺ = 0, then X = 0 almost surely and the left side is 0; the right side is then read as 0.)
 
 *Proof.* For λ > 0: E e^{−λaξ} = 1 − p(1 − e^{−λa}) ≤ 1 − p(λa − λ²a²/2) ≤ exp(−λap + λ²a²p/2), so
 E e^{−λ(X − EX)} ≤ exp(λ²v/2) and P(X ≤ EX − t) ≤ exp(−λt + λ²v/2) = exp(−t²/(2v)) for λ := t/v (if v = 0 then
@@ -898,7 +984,8 @@ E := 𝓛 × {sel, coin}. For c ∈ 𝓛: Sel(c) := ξ_{(c,sel)} with probabilit
 - For d ∈ U′: Surv(d) := {c ∈ L(d) : c not killed}.
 
 If |Surv(d)| ≥ λ′ for all d ∈ U′ (this is event (A) of §A.6), choose L′(d) ⊂ Surv(d) with |L′(d)| = λ′, arbitrarily.
-The **new state** is (U′, m′, L′, λ′, ω′). Its listed set is 𝓛′ ⊂ 𝓛 ∖ M′; its live set and residues are 𝓡′, res′.
+The **new state** is (U′, m′, L′, λ′, ω′). It has the structure of a state: U′ ⊂ classes, m′(d) ∈ L₀(d) for
+d ∈ classes ∖ U′, and L′(d) ⊂ L(d) ⊂ L₀(d) with |L′(d)| = λ′ for d ∈ U′. Its invariants are Lemma R0(a) and Lemma R6. Its listed set is 𝓛′ ⊂ 𝓛 ∖ M′; its live set and residues are 𝓡′, res′.
 
 #### A.5.3 Lemma R0 (deterministic)
 *For every outcome with |Surv(d)| ≥ λ′ for all d ∈ U′:*
@@ -958,12 +1045,14 @@ exponent t²/(2k(κλ + t/3)) = γ²ελ/(8k(ω + γ/6)) ≥ γ²ελ/(8k(ω₀ 
 
 *Y₂, residues of size 3.* Family: index (c, R) with c ∈ L(d), R ∈ 𝓡₃(c); set res(R) ∖ {c} (a 2-set of
 Sel-coordinates). Multiplicity: a 2-set {y, y′} occurs for ≤ k indices (R ⊃ {y, y′}, (K2); R determines c).
-µ(∅) = p²·Σ_{c∈L(d)} d₃(c) ≤ p²·λ·ωλ²/2 = ε²ωλ/2 =: µ₀. µ({y}) = p·#{(c, R) : y ∈ R} ≤ p·k =: µ₁ by (K3) (R is a
-live conflict through y with another member in L(d); R determines c). By (n5) e²µ₁ ≤ s, so τ₁ = s. (P4), i = 2:
+µ(∅) = p²·Σ_{c∈L(d)} d₃(c) ≤ p²·λ·ωλ²/2 = ε²ωλ/2 =: µ₀. µ({y}) = p·#{(c, R) : y ∈ res(R) ∖ {c}} ≤ p·k =: µ₁ by (K3) (R is a
+live conflict through y with another member c in L(d); R determines c; for y ∈ L(d) the number is 0, because
+a conflict has at most one member in L(d)). By (n5) e²µ₁ ≤ s, so τ₁ = s. (P4), i = 2:
 count ≤ 2k·max(e²ε²ωλ/2, s)·s ≤ γελ/4 by (n5).
 
 *Y₂, residues of size 4.* Family: (c, R), c ∈ L(d), R ∈ 𝓡₄(c); set res(R) ∖ {c} (a 3-set). Multiplicity ≤ k.
-µ₀ := ε³ωλ/3 ≥ p³·λ·ωλ³/3. µ₁ := p²k, µ₂ := pk ((K3), (K2)). τ₁ = τ₂ = s by (n6). (P4), i = 3:
+µ₀ := ε³ωλ/3 ≥ p³·λ·ωλ³/3. µ₁ := p²k, µ₂ := pk ((K3), (K2); the
+fixed elements are members of res(R) ∖ {c}, as before). τ₁ = τ₂ = s by (n6). (P4), i = 3:
 count ≤ 6k·max(e²ε³ωλ/3, s)·s² ≤ γελ/4 by (n6).
 
 Together: #killed ≤ κλ + γελ/2 + γελ/4 + γελ/4. ∎
@@ -990,6 +1079,16 @@ A **cause** for R ∈ A is one of
 - (b, c′, y) with c′ ∈ 𝓞(R), y ∈ P(c′), y ≠ c; variable Sel(y); *true* if Sel(y) = 1;
 - (u, c′, y) with c′ ∈ 𝓞(R), y ∈ L(cl(c′)) (y = c′ allowed); variable Sel(y); *true* if Sel(y) = 1;
   *effective* if moreover the class cl(c′) is clean.
+
+Guide (the same three types as a table). A cause is an incidence of a conflict R ∈ A with one coordinate
+of the product space {0,1}^E. In each type the member c′ belongs to 𝓞(R) = res(R) ∖ {c}; the root c is never
+such a member.
+
+| Type | Data | Coordinate | True if | Consequence |
+|---|---|---|---|---|
+| z (coin) | c′ ∈ 𝓞(R) | Z_{c′} | Z_{c′} = 1 | c′ is killed |
+| b (partner) | c′ ∈ 𝓞(R), y ∈ P(c′), y ≠ c | Sel(y) | Sel(y) = 1 | c′ is blocked, hence killed |
+| u (class) | c′ ∈ 𝓞(R), y ∈ L(cl(c′)) (y = c′ allowed) | Sel(y) | Sel(y) = 1 | only if the class cl(c′) is clean (the cause is then effective): the class of c′ is served |
 
 (The condition y ≠ c in the causes of type b is necessary: for j = 2 the coefficient of Sel(c) would be
 d₂(c), which is not bounded by k².)
@@ -1056,8 +1155,9 @@ Dist₂ ≤ (4 + 18 + 96)·k²·max(e²ε²ω²λ^{j−1}, s)·s³ ≤ δ·εω�
 #### A.6.7 (B-i): Deg and Over (two causes for one conflict)
 *Deg.* Deg = Σ_{y≠c} q(y)·Sel(y), q(y) := #{(R, degenerate pair with variable Sel(y))}. For one R there are
 at most C(3, 2) + 3·2 = 9 degenerate pairs with a given y, and R must have a member in P(y): q(y) ≤ 9k² =: b
-((K4), (K2), as for h(y)). Σ_y q(y) ≤ Σ_R (Σ_{c′≠c″} |P(c′) ∩ P(c″)| + Σ_{(c′,c″), c′≠c″} |P(c′) ∩ L(cl(c″))|) ≤ d·(3k + 6k)
-by (K4) and (K3). So E Deg ≤ 9k·d·ε/λ ≤ 9kεωλ^{j−2} =: µ⁺. (P1′) with t := max(µ⁺, 8bs/3):
+((K4), (K2), as for h(y)). Σ_y q(y) ≤ Σ_R (Σ_{{c′,c″}} |P(c′) ∩ P(c″)| + Σ_{(c′,c″)} |P(c′) ∩ L(cl(c″))|) ≤ d·(3k + 6k)
+by (K4) and (K3); here the first inner sum is over the at most 3 unordered pairs {c′, c″} of distinct members
+of 𝓞(R), and the second over the at most 6 ordered pairs (c′, c″) of distinct members of 𝓞(R). So E Deg ≤ 9k·d·ε/λ ≤ 9kεωλ^{j−2} =: µ⁺. (P1′) with t := max(µ⁺, 8bs/3):
 Deg ≤ 2µ⁺ + 24k²s ≤ δ·εωλ^{j−1} by (n12), except on one elementary event. (For j = 2: Deg = 0.)
 
 *Over.* Family: index (R, {e, e′}) with R ∈ A and {e, e′} a proper pair of causes for R; set: the two
@@ -1075,11 +1175,12 @@ variables (a 2-subset of E). For R ∈ A let σ_R := Σ over the causes e of R o
 *Conclusion of (B-i).* Lemma R3, (A6.4) and §A.6.5–§A.6.7: X_j(c) ≥ (j − 1)(κ + ε)d − (2 + 1 + 1 + 1 + 1)δ·εωλ^{j−1}. ∎
 
 #### A.6.8 (B-ii), (B-iii): shrinking conflicts
-*(B-ii).* S¹_{j+1}(c) = Σ_{c′} g_{j+1}(c′)·Sel(c′) with g_{j+1}(c′) := #{R ∈ 𝓡_{j+1}(c) : c′ ∈ R} ≤ k (K2).
+*(B-ii).* S¹_{j+1}(c) = Σ_{c′∈𝓛} g_{j+1}(c′)·Sel(c′) with g_{j+1}(c′) := #{R ∈ 𝓡_{j+1}(c) : c′ ∈ res(R) ∖ {c}}. So
+g_{j+1}(c) = 0, g_{j+1}(c′) ≤ k for c′ ≠ c (K2), and Σ_{c′∈𝓛} g_{j+1}(c′) = j·d_{j+1}(c).
 E S¹_{j+1} = p·j·d_{j+1}(c) ≤ εωλ^{j−1} =: µ⁺ by (A3.1). (P1) with b := k, t := δεωλ^{j−1}:
 exponent ≥ δ²·εωλ^{j−1}/(2k(1 + δ/3)) ≥ δ²ελ/(24k) ≥ s by ω > 1/8 and (n8).
 *(B-iii).* Family: index (R, Q), R ∈ 𝓡₄(c), Q ⊂ 𝓞(R), |Q| = 2; set Q. Multiplicity ≤ k ((K2) for the 3-set
-{c} ∪ Q). µ(∅) = 3d₄(c)p² ≤ ε²ωλ =: µ₀. µ({c′}) = p·2·#{R ∈ 𝓡₄(c) : c′ ∈ R} ≤ 2kp =: µ₁; τ₁ = s by (n9). (P4), i = 2:
+{c} ∪ Q). µ(∅) = 3d₄(c)p² ≤ ε²ωλ =: µ₀. µ({c′}) = p·2·#{R ∈ 𝓡₄(c) : c′ ∈ res(R) ∖ {c}} ≤ 2kp =: µ₁ (it is 0 for c′ = c); τ₁ = s by (n9). (P4), i = 2:
 S²₄ ≤ 2k·max(e²ε²ωλ, s)·s ≤ δ·εωλ by (n9). ∎
 
 #### A.6.9 Count of the elementary events
@@ -1263,9 +1364,9 @@ Fix r = 2, g = 4, β = 1/2. Let D_{1/2} and α_DP be the constants of Theorem DP
 with some integer ℓ ≥ ℓ₀′(k) has a good transversal.*
 
 So Theorem DP gives the statement of Theorem STT without (Q0), with ℓ₀ independent of ν, and with the
-absolute constant α′ in place of α. It does not give the clause "one can take α = 1/200": the largest
-constant that the statement of Theorem DP can give in this way is the supremum over β of its constant
-for (2, 4, β), which [DP] does not give explicitly (§B.5).
+absolute constant α′ in place of α. It does not give the clause "one can take α = 1/200": α_DP is an
+admissible constant that the cited theorem supplies; [DP] does not give its value, and nothing is said
+here about the best constant (§B.5).
 
 ### B.4 Dictionary
 
@@ -1321,12 +1422,12 @@ Theorem DP gives an H-avoiding X-perfect matching M. For d ∈ classes let ψ(d)
 e_c ∈ M, cl(c) = d. Then ψ(d) ∈ list(d), and a conflict R ⊂ ψ(classes) would be in conf′ and its image an
 edge of H inside M. So ψ is a good transversal. ∎
 
-Remarks. (1) Only the first conclusion of Theorem DP (one matching) is used. (2) The constant: with D := the
-largest integer with (1 + D^{−α_DP})·D ≤ ℓ one has ℓ/D → 1 and gets every α′ < α_DP for large ℓ. One cannot do
-better: the degree gap forces D < ℓ, so Theorem DP with parameter D covers at most deg_j ≤ α_DP·ℓ^{j−1}·log ℓ.
-Hence the largest α that the statement of Theorem DP yields for star systems is the supremum over β of
-its constant for (2, 4, β). [DP] does not give this constant explicitly; an AI referee of version 1
-estimated from the written proof of [DP] a constant below 5·10⁻⁶ for r = 2, g = 4. (3) The bounds by the
+Remarks. (1) Only the first conclusion of Theorem DP (one matching) is used. (2) The constant: α_DP is any
+admissible constant of the cited theorem for (2, 4, 1/2); it is not an optimal constant. With D := the
+largest integer with (1 + D^{−α_DP})·D ≤ ℓ one has ℓ/D → 1 and gets every α′ < α_DP for large ℓ. This argument
+does not compute the best constant for which the statement holds, and it does not prove a comparison of
+that constant with 1/200. [DP] does not give a value; an AI referee of version 1 estimated from the
+written proof of [DP] an admissible constant below 5·10⁻⁶ for r = 2, g = 4. (3) The bounds by the
 constant k are much stronger than what Theorem DP needs (it would allow bounds as large as (ℓ/2)^{1−β}
 here). (Q3) and (Q4) are used in this derivation through conflicts of size 2 only; the direct proof of
 Appendix A needs them for conflicts of all sizes (Remark (M3) of §1). In this respect Theorem STT assumes
@@ -1345,8 +1446,8 @@ All bibliographic data below were compared with Crossref or with the paper itsel
 - [CF] Y.-G. Chen, J.-H. Fang, Dense perfect difference sets constructed from Sidon sets, J. Combin. Theory
   Ser. A 225 (2027), 106239, DOI 10.1016/j.jcta.2026.106239.
 - [CN] J. Cilleruelo, M. B. Nathanson, Perfect difference sets constructed from Sidon sets, Combinatorica
-  28(4) (2008), 401–414, DOI 10.1007/s00493-008-2339-4; arXiv:math/0609244. (§4.1, Problem 1, read in the
-  arXiv version.)
+  28(4) (2008), 401–414, DOI 10.1007/s00493-008-2339-4; arXiv:math/0609244. (§4.1 was read in the arXiv version, where the question is "Problem 1"; in the version on
+  the web page of the first author it is "Problem 4.1".)
 - [DP] M. Delcourt, L. Postle, Finding an almost perfect matching in a hypergraph avoiding forbidden
   submatchings, J. London Math. Soc. 114(2) (2026), e70660, DOI 10.1112/jlms.70660; arXiv:2204.08981v4
   (24 Aug 2026). (Journal data from Crossref; journal PDF not seen. Not used in the proof of Theorem 1;
@@ -1467,7 +1568,8 @@ Against (S):
 **Changes of version 2.1.** Sources: three AI reports on version 2: (R2) a referee of the assembled text
 (verdict: "Correct after the listed fixes. No fix changes a statement, a constant or a proof step."); (D) a
 referee of the sentence "special case of [DP, Theorem 1.16]"; (N) a second reading of the literature.
-**Version 2.1 was not refereed.** No constant and no step of a proof was changed. Every change:
+**Version 2.1 was not refereed when it was made** (it was refereed later: see version 2.2). No constant and
+no step of a proof was changed. Every change:
 
 18. Letters and labels (report (R2), issue C1). Rename table:
 
@@ -1525,6 +1627,45 @@ referee of the sentence "special case of [DP, Theorem 1.16]"; (N) a second readi
     order in this file and in the PDF.
 27. Not done: the loose lines of the PDF (pp. 11–12 of version 2); the points of report (R2) under "no
     repair necessary", except Φ₀.
+
+**Changes of version 2.2.** Source: (X) the report of a referee from a different model family (GPT-6.2
+Astra) on the reference markdown file of version 2.1 (verdict: "correct after listed fixes"; 8 issues).
+The editing agent derived each issue again before the change. **Version 2.2 was not refereed.** Theorem 1,
+Theorem STT, the Stage Lemma, all constants and the construction are not changed. Three statements have a
+new restriction that their uses already satisfied: Lemma 1 (P and L are integers), Lemma C (c₁, c₂ ∉ T) and
+the definition of "bad" in §3.
+
+28. Corrected formulas and statements, by issue of (X).
+    (1) §A.6.8: the coefficient g_{j+1}(c′) of (B-ii) and the mass µ({c′}) of (B-iii) are defined with
+    c′ ∈ res(R) ∖ {c} (were: c′ ∈ R, which gives the root the full degree); §A.6.1: the mass µ({y}) the same,
+    and the remark for residues of size 4.
+    (2) §6, Lemma 5: in i = 2 (ii), µ₁ ≤ 8np (was 4np; example: I = {1}, u = 10, candidate (1, 100) has the
+    six partners with bases 89, 90, 91, 109, 110, 111); in i = 2 (iv), the equation σ·d(c) + σ′·d(c′) = u
+    with independent signs (was "±d(c) ∓ d(c′) = u"; example (z + d, z, w, w + e) with u = d + e). The
+    bounds of both cases are the same as before.
+    (3) §5: in type (2,4) of Lemma 4⁺(i) the pair partner is x ≠ c₂; Lemma C has the hypothesis c₁, c₂ ∉ T
+    (its proof used it), with one sentence at the start of the proof and a bracket at its use (r = 3).
+    (4) §3: the definition before Lemma 2 (admissible sets; "bad" only for admissible sets); proof of
+    Lemma 3(f): the test with the points is for candidates of an admissible class with base in the
+    window, and the count is an upper bound.
+    (5) Lemma 1: P and L are integers (example for the old text: P = 3/2, A = {0}, B = {1}, L = 3). Proof
+    of Lemma 3(b): the bracket on the case 2u + e − d = 0 (the first with the fourth cross difference, or
+    the second with the third; was: "first with second or third with fourth"); a second, shorter proof of
+    (g2) is added after the first.
+    (6) §A.6.7, Deg: the first inner sum is over unordered pairs and the second over ordered pairs (the
+    bounds 3k and 6k are the same). §A.2: (P1), the case v = 0; (P2), the case µ⁺ = 0.
+    (7) §8, item 4: the estimate "near 10¹⁰⁹" for ℓ₀ is replaced by evaluated values of (L1)–(L3) and the
+    sufficient choice 10¹²¹.
+    (8) §0: what [Lev] states and what is deduced; the two labels of the problem of [CN]; the sentence on
+    the density (an upper bound for this construction, from (R1) and the place of the blocks). §B.3 and
+    §B.5, Remark (2): α_DP is an admissible constant, not an optimal one. Reference [CN]: note.
+29. Two guide tables are added, as (X) proposed: the cases of Lemma 5 (§6) and the three types of causes
+    (§A.6.3). The proofs are not rewritten.
+30. Header and §8, item 2: the referee pass on version 2.1.
+31. Remarks from the Lean formalization (§8, item 8, is new): "(this uses C₁ ≥ 1.02 …)" in the last
+    paragraph of §6; "P(≥ 101)" in the proofs of Lemma 4(d), (e), (f) (was "P(≥ 100)"; the bounds N^{−50},
+    N^{−70}, N^{−190} are the same); a bracket in §6, case i = 1, cancelling case (the bound 8N·D₀ is kept);
+    the two exact sums after Lemma 4⁺(i); in §A.5.2 the sentence on the structure of the new state.
 
 **Changes of version 1** (before the publication of version 1; details in `paper/v1/`): the 12 fixes of
 the last referee of version 1 were applied; names of internal working files were removed; context

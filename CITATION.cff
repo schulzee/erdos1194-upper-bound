@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. It is not peer reviewed."
 title: "A perfect difference set with a_n <= C n^3 / log n (upper side of Erdős Problem 1194)"
-version: "2.1"
+version: "2.2"
 authors:
   - alias: schulzee
     name: "schulzee"
