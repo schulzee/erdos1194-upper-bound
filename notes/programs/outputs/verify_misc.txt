@@ -1,0 +1,12 @@
+s=6,T=27 witness: (True, 12, 121)
+s=6,T=28 witness: (True, 12, 136) (4s^2 = 144 )
+Singer sets: flat spectrum and largest gap over all unit multipliers
+  q=2 v=7: max_r ||D^(r)|^2-q| = 5.3e-15; largest gap over multipliers = 4; bound 2v sqrt(q)/(q+1)+1 = 7.6; ok True
+  q=3 v=13: max_r ||D^(r)|^2-q| = 1.6e-14; largest gap over multipliers = 7; bound 2v sqrt(q)/(q+1)+1 = 12.3; ok True
+  q=5 v=31: max_r ||D^(r)|^2-q| = 1.0e-13; largest gap over multipliers = 14; bound 2v sqrt(q)/(q+1)+1 = 24.1; ok True
+  q=7 v=57: max_r ||D^(r)|^2-q| = 3.1e-13; largest gap over multipliers = 22; bound 2v sqrt(q)/(q+1)+1 = 38.7; ok True
+  q=11 v=133: max_r ||D^(r)|^2-q| = 1.5e-12; largest gap over multipliers = 48; bound 2v sqrt(q)/(q+1)+1 = 74.5; ok True
+  q=13 v=183: max_r ||D^(r)|^2-q| = 2.6e-12; largest gap over multipliers = 56; bound 2v sqrt(q)/(q+1)+1 = 95.3; ok True
+  q=17 v=307: max_r ||D^(r)|^2-q| = 5.9e-12; largest gap over multipliers = 91; bound 2v sqrt(q)/(q+1)+1 = 141.6; ok True
+  q=19 v=381: max_r ||D^(r)|^2-q| = 9.3e-12; largest gap over multipliers = 98; bound 2v sqrt(q)/(q+1)+1 = 167.1; ok True
+  q=23 v=553: max_r ||D^(r)|^2-q| = 1.1e-11; largest gap over multipliers = 128; bound 2v sqrt(q)/(q+1)+1 = 222.0; ok True

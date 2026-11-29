@@ -1,0 +1,1 @@
+Lemma S: 924 random instances (all primes q<400, I random, Q>=4q-1): Sidon, |C|=q, range, D(C) cap [1,M]=I all exact: OK

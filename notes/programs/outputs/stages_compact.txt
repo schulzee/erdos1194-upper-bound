@@ -1,0 +1,16 @@
+stage 1: X_old=1 K=0 q=3 N=M=1 Q=17 P=7 |B|=4 top=R<=26  top/N^2=26.0000 top/q^2=2.8889
+   exact check: Sidon=True  [1,1] covered=True  exact R(1)=26  R/N^2=26.0000
+stage 2: X_old=26 K=6 q=53 N=M=26 Q=342 P=132 |B|=57 top=R<=17946  top/N^2=26.5473 top/q^2=6.3888
+   exact check: Sidon=True  [1,26] covered=True  exact R(26)=17946  R/N^2=26.5473
+stage 3: X_old=17946 K=1596 q=35897 N=M=17948 Q=233326 P=89740 |B|=35954 top=R<=8375604063  top/N^2=26.0006 top/q^2=6.4998
+compact_stage2.txt: marks=57 min=1 max=17946 pairs=1596 duplicate_differences=0  missing_in_[1,26]=0  first_uncovered_difference=27  exact_R(26)=17946  R/M^2=26.54734
+compact_stage3.txt: marks=35954 min=1 max=8375604063 pairs=646327081 duplicate_differences=0  missing_in_[1,17948]=0  first_uncovered_difference=17949  exact_R(17948)=8375604063  R/M^2=26.00064
+max_{2<=n<=17948} a_n/n^2 = 8675458.069 at n=27 (a_n=6324408932)
+max_{2<=n<=17948} a_n/n^3 = 321313.262 at n=27 (a_n=6324408932)
+max_{2<=n<=17948} a_n/n^4 = 11900.491 at n=27 (a_n=6324408932)
+R(26)=17946  R/N^2=26.547  log R/log N=3.006
+R(27)=6324408932  R/N^2=8675458.069  log R/log N=6.847
+R(100)=6853592336  R/N^2=685359.234  log R/log N=4.918
+R(1000)=8365778434  R/N^2=8365.778  log R/log N=3.308
+R(5000)=8374879095  R/N^2=334.995  log R/log N=2.683
+R(17948)=8375604063  R/N^2=26.001  log R/log N=2.333

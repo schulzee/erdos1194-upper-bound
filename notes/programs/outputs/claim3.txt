@@ -1,0 +1,12 @@
+Identities on the archived witnesses:
+ T(3)=12: k=6 s=3 T=12 h=3: C1==W^2 True; C0-W^2==(k-2s+1)K(0)+2sum(K(0)-K(t)) True; telescoping True; sumC=128 <= k^2 K(0)=288 True; K(0)-K(t)<=2t^2(h+1) (scaled) True
+ T(4)=18: k=8 s=4 T=18 h=4: C1==W^2 True; C0-W^2==(k-2s+1)K(0)+2sum(K(0)-K(t)) True; telescoping True; sumC=624 <= k^2 K(0)=1536 True; K(0)-K(t)<=2t^2(h+1) (scaled) True
+ T(5)=23: k=10 s=5 T=23 h=5: C1==W^2 True; C0-W^2==(k-2s+1)K(0)+2sum(K(0)-K(t)) True; telescoping True; sumC=1712 <= k^2 K(0)=4000 True; K(0)-K(t)<=2t^2(h+1) (scaled) True
+Explicit finite bound of the method (largest T not excluded; T(s) <= this):
+   s | Astra's parameters (h=floor(T/4), d=2h) | ratio/s^1.4 | wide tent (all h, 3 steps d) | ratio/s^1.4
+    3 |     47 | 10.096 | 23 |  4.940
+    4 |     75 | 10.769 | 38 |  5.456
+    5 |    103 | 10.821 | 53 |  5.568
+    6 |    131 | 10.663 | 68 |  5.535
+    8 |    203 | 11.045 | 106 |  5.767
+   10 |    275 | 10.948 | 144 |  5.733

@@ -1,0 +1,8 @@
+s=3 T=12 marks<=6 unrestricted: FEASIBLE  (nodes 852)  witness components: | 0 5 8 14 18 25
+s=3 T=13 marks<=6 unrestricted: INFEASIBLE (exhaustive)  (nodes 3513)
+s=4 T=18 marks<=8 unrestricted: FEASIBLE  (nodes 75171)  witness components: | 0 6 14 23 27 34 39 49
+s=4 T=19 marks<=8 unrestricted: INFEASIBLE (exhaustive)  (nodes 334264)
+s=5 T=23 marks<=10 unrestricted: FEASIBLE  (nodes 11752374)  witness components: | 0 10 16 21 28 36 45 58 77 91
+s=5 T=24 marks<=10 unrestricted: INFEASIBLE (exhaustive)  (nodes 31441140)
+s=6 T=28 marks<=12 unrestricted: FEASIBLE  (nodes 1348682216)  witness components: | 0 12 20 30 39 46 52 63 77 100 121 136
+s=6 T=29 marks<=12 unrestricted: INFEASIBLE (exhaustive)  (nodes 3530269239)   [recorded run of the referee; not repeated for this note]

@@ -1,0 +1,14 @@
+# ./shift mod 1 2 3 8 4096 4096   (modified scheme; selected columns of results_mod.tsv)
+N	K	targets	degeneracy	colours	marks	max	sidon	covers
+2	2	2	0	1	5	344	yes	yes
+4	2	2	0	1	9	1259	yes	yes
+8	3	4	0	1	17	7926	yes	yes
+16	3	8	0	1	33	50925	yes	yes
+32	4	16	1	2	65	393186	yes	yes
+64	5	32	1	2	129	2577505	yes	yes
+128	7	56	1	2	241	15222236	yes	yes
+256	8	122	2	3	485	97289011	yes	yes
+512	11	254	2	3	993	672991932	yes	yes
+1024	14	492	3	3	1977	3903528913	yes	yes
+2048	18	976	3	4	3929	28394425984	yes	yes
+4096	23	2001	5	5	7931	200836507135	yes	yes

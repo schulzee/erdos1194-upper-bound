@@ -1,0 +1,35 @@
+Identities (C0=h^2+(k-1)h, C1=h^2, sum_j C_j=hk^2, telescoping) on rulers:
+ Astra example {0,1,3,7,12}: k=5 N=7 h=4 C0=32 C1=16 sumC=100 hk^2=100 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=1: k=2 N=1 h=1 C0=2 C1=1 sumC=4 hk^2=4 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=3: k=3 N=3 h=2 C0=8 C1=4 sumC=18 hk^2=18 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=6: k=4 N=6 h=3 C0=18 C1=9 sumC=48 hk^2=48 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=9: k=5 N=9 h=5 C0=45 C1=25 sumC=125 hk^2=125 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=13: k=6 N=13 h=7 C0=84 C1=49 sumC=252 hk^2=252 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=15: k=7 N=15 h=8 C0=112 C1=64 sumC=392 hk^2=392 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=18: k=7 N=18 h=9 C0=135 C1=81 sumC=441 hk^2=441 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ briefing table N=21: k=8 N=21 h=11 C0=198 C1=121 sumC=704 hk^2=704 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=2 v=7 (largest gap 4): k=3 N=3 h=2 C0=8 C1=4 sumC=18 hk^2=18 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=3 v=13 (largest gap 6): k=4 N=5 h=3 C0=18 C1=9 sumC=48 hk^2=48 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=5 v=31 (largest gap 13): k=6 N=12 h=6 C0=66 C1=36 sumC=216 hk^2=216 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=7 v=57 (largest gap 19): k=8 N=18 h=9 C0=144 C1=81 sumC=576 hk^2=576 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=11 v=133 (largest gap 37): k=12 N=36 h=18 C0=522 C1=324 sumC=2592 hk^2=2592 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=13 v=183 (largest gap 48): k=14 N=47 h=24 C0=888 C1=576 sumC=4704 hk^2=4704 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=17 v=307 (largest gap 71): k=18 N=70 h=35 C0=1820 C1=1225 sumC=11340 hk^2=11340 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=19 v=381 (largest gap 77): k=20 N=76 h=38 C0=2166 C1=1444 sumC=15200 hk^2=15200 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+ Singer lift q=23 v=553 (largest gap 87): k=24 N=86 h=43 C0=2838 C1=1849 sumC=24768 hk^2=24768 | C0 ok True, C1 ok True, sum ok True, C_j=sum r K ok True, telescoping ok True, necessary ineq ok True
+Explicit bound: least k allowed by the inequality, and length bound C(k,2):
+  N=1: k_min(method)=2  ratio k/N^0.6=2.0000  C(k,2)=1  trivial sqrt(2N)~1.4  L_N(table)=1  0.740*N^0.6=0.7
+  N=3: k_min(method)=3  ratio k/N^0.6=1.5518  C(k,2)=3  trivial sqrt(2N)~2.4  L_N(table)=3  0.740*N^0.6=1.4
+  N=6: k_min(method)=4  ratio k/N^0.6=1.3651  C(k,2)=6  trivial sqrt(2N)~3.5  L_N(table)=6  0.740*N^0.6=2.2
+  N=9: k_min(method)=5  ratio k/N^0.6=1.3379  C(k,2)=10  trivial sqrt(2N)~4.2  L_N(table)=11  0.740*N^0.6=2.8
+  N=13: k_min(method)=5  ratio k/N^0.6=1.0730  C(k,2)=10  trivial sqrt(2N)~5.1  L_N(table)=17  0.740*N^0.6=3.4
+  N=15: k_min(method)=6  ratio k/N^0.6=1.1817  C(k,2)=15  trivial sqrt(2N)~5.5  L_N(table)=26  0.740*N^0.6=3.8
+  N=18: k_min(method)=6  ratio k/N^0.6=1.0592  C(k,2)=15  trivial sqrt(2N)~6.0  L_N(table)=31  0.740*N^0.6=4.2
+  N=21: k_min(method)=7  ratio k/N^0.6=1.1266  C(k,2)=21  trivial sqrt(2N)~6.5  L_N(table)=35  0.740*N^0.6=4.6
+  N=45: k_min(method)=9  ratio k/N^0.6=0.9169  C(k,2)=36  trivial sqrt(2N)~9.5  L_N(table)=85  0.740*N^0.6=7.3
+  N=100: k_min(method)=14  ratio k/N^0.6=0.8833  C(k,2)=91  trivial sqrt(2N)~14.1  L_N(table)=-  0.740*N^0.6=11.7
+  N=1000: k_min(method)=50  ratio k/N^0.6=0.7924  C(k,2)=1225  trivial sqrt(2N)~44.7  L_N(table)=-  0.740*N^0.6=46.7
+  N=10000: k_min(method)=191  ratio k/N^0.6=0.7604  C(k,2)=18145  trivial sqrt(2N)~141.4  L_N(table)=-  0.740*N^0.6=185.9
+  N=100000: k_min(method)=748  ratio k/N^0.6=0.7480  C(k,2)=279378  trivial sqrt(2N)~447.2  L_N(table)=-  0.740*N^0.6=740.2
+  N=1000000: k_min(method)=2957  ratio k/N^0.6=0.7428  C(k,2)=4370446  trivial sqrt(2N)~1414.2  L_N(table)=-  0.740*N^0.6=2946.8
+  N=100000000: k_min(method)=46732  ratio k/N^0.6=0.7407  C(k,2)=1091916546  trivial sqrt(2N)~14142.1  L_N(table)=-  0.740*N^0.6=46703.5

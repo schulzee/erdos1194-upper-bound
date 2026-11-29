@@ -1,0 +1,3 @@
+level 3 (r=1): checkpoint D_k=6, new labels 5, largest prime 17, (C1) True; marks 12, positive differences 66, distinct 66, [1,6] covered True, max < B_(k+1)/4 True
+level 4 (r=2): checkpoint D_k=480, new labels 474, largest prime 3449, (C1) True; marks 960, positive differences 460320, distinct 460320, [1,480] covered True, max < B_(k+1)/4 True
+(C2) at level 4, k'=3: first arm False ; second arm True
