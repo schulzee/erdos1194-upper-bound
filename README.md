@@ -207,7 +207,7 @@ The full reference list is at the end of the paper.
 
 ## Notes on the exponent gap: partial results and dead ends
 
-The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (41 pages; reference text
+The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (45 pages; reference text
 `notes/exponent-gap.md`). It is a record of the work on the gap between the exponents 2 and 3 after the proof
 of Theorem 1.
 
@@ -215,14 +215,15 @@ of Theorem 1.
 Examples: one perfect difference set with `R(N_j) = O(N_j²)` along a sequence of checkpoints (`R(N)` is the
 largest `a_n` with `n ≤ N`), and exponent exactly 4 between the checkpoints; the lower bound
 `R(N) ≥ (0.5479 − o(1))·N^{6/5}` for every perfect difference set and every `N`; one set with checkpoint
-exponent 2.9 and exponent 3.48 for all `n`; barriers for several kinds of designed construction. Each item
+exponent 2.9 and exponent 3.48 for all `n`; for each `c > 8` a set with `a_n ≤ C·n^c` that is sparse at
+some heights; barriers for several kinds of designed construction. Each item
 has a status mark and says which model family proposed it and which family checked it
 ([status table](notes/README.md)).
 
 **What it is not.** It is **not part of the machine-checked theorem**: no result of the notes is formalized,
 and Theorem 1 does not use the notes. It is **AI-refereed only**. A referee of another model family found
-several false statements in the first draft; they are repaired, and the text after that revision was not
-refereed again. The notes do **not** change the bounds for the problem: the exponent for all `n` is between
+several false statements in the first draft and three more in the first revision; they are repaired. The
+fixes of the last round and one section (8.4) have no referee pass. The notes do **not** change the bounds for the problem: the exponent for all `n` is between
 2 and 3 before and after them. Erdős Problem 1194 is open.
 
 ## How to run the tests

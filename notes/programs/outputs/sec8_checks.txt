@@ -12,7 +12,8 @@ Lemma 8.2 (iii): deletion of rows
 Lemma 8.3: one round of repair (all bad events are found by enumeration)
   120 trials: the kept rows are a Sidon set that avoids Phi: True
   mean number of deleted rows 0.908 <= mean of the bound 4.541: True
-Theorem 8.4: a small tower by the rule of the proof (rows are kept greedily in the repair)
+Theorem 8.4: a small tower as an illustration (sampled multipliers; rows are kept greedily in the repair;
+  the holes after Step 1 are counted directly and are equal to the labels of the deleted rows)
   stage 1: s = 12, marks 25 (<= 4s: True), holes after Step 1: 0, rounds of repair: 0, max = 19570, max / s^2.9 = 14.5, Sidon: True, [1,s] measured: True
   stage 2: s = 20, marks 41 (<= 4s: True), holes after Step 1: 0, rounds of repair: 0, max = 68059, max / s^2.9 = 11.5, Sidon: True, [1,s] measured: True
   stage 3: s = 37, marks 75 (<= 4s: True), holes after Step 1: 1, rounds of repair: 1, max = 718988, max / s^2.9 = 20.4, Sidon: True, [1,s] measured: True
@@ -23,6 +24,10 @@ Proposition 8.6: clusters from a Singer set (the program uses a prime q in the r
   N = 100, m = 21, q = 89: holes before the pairs 73 (<= 4q), shapes 96, marks 194, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 396 >= 343 and M >= N/(4 m^(2/3)) = 3.3: True
   N = 40, m = 4, q = 83: holes before the pairs 40 (<= 4q), shapes 40, marks 80, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 160 >= 139 and M >= N/(4 m^(2/3)) = 4.0: True
   N = 1000, m = 100, q = 401: holes before the pairs 164 (<= 4q), shapes 228, marks 730, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 3610 >= 2229 and M >= N/(4 m^(2/3)) = 11.6: True
+  all: True
+Lemma 8.14: a ruler for [1, T] that avoids a set Phi (T = 300, q = 47)
+  f = 0: labels lost in Step A 2 (<= 20q = 940), deletions 0, holes 2 (<= J = 940), marks 52 (<= K_0 = 1928), max 4573 (<= H = 1.43e+10); steps A, B, C: True True True
+  f = 15: labels lost in Step A 2 (<= 20q = 940), deletions 4, holes 48 (<= J = 2089), marks 140 (<= K_0 = 4226), max 94265 (<= H = 1.51e+11); steps A, B, C: True True True
   all: True
 Proposition 8.8 (i): E <= ceil(2N/r) (M + 2 h(r)) on random Sidon sets
   1740 cases: True

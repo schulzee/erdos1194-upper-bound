@@ -192,7 +192,8 @@ print("  mean number of deleted rows %.3f <= mean of the bound %.3f: %s"
       % (tot_del / trials, tot_bound / trials, tot_del <= tot_bound))
 
 # ---------------------------------------------------------------- a small tower
-print("Theorem 8.4: a small tower by the rule of the proof (rows are kept greedily in the repair)")
+print("Theorem 8.4: a small tower as an illustration (sampled multipliers; rows are kept greedily in the repair;")
+print("  the holes after Step 1 are counted directly and are equal to the labels of the deleted rows)")
 
 
 def stage(B, s):
@@ -214,7 +215,11 @@ def stage(B, s):
     C = [v for d, pr in rows(p, I, M).items() if d not in dele for v in pr]
     P = X + max(X, M * p) + 1
     B = sorted(set(B) | {P + c for c in C})
-    holes1 = len(dele)
+    # the holes after Step 1, counted directly; they must be the labels of the deleted rows
+    Phi1 = set(D(B))
+    missing = {d for d in range(1, s + 1) if d not in Phi1}
+    assert missing == dele, (missing, dele)
+    holes1 = len(missing)
     rounds = 0
     L = math.ceil(s ** 2.9)
     while True:
@@ -323,6 +328,82 @@ for N, m in ((30, 9), (60, 15), (100, 21), (40, 4), (1000, 100)):
     ok &= c1 and c2 and c3 and c4 and c5 and c7 and first_holes <= 4 * q
     print("  N = %d, m = %d, q = %d: holes before the pairs %d (<= 4q), shapes %d, marks %d, (i) %s (ii) %s (iii) %s (iv) %s (v) %s; Prop. 8.7: S_2 = %d >= %d and M >= N/(4 m^(2/3)) = %.1f: %s"
           % (N, m, q, first_holes, len(shapes), tot, c1, c2, c3, c4, c5, S2, rhs, N / (4 * m ** (2 / 3)), c7))
+print("  all:", ok)
+
+# ---------------------------------------------------------------- Lemma 8.14
+print("Lemma 8.14: a ruler for [1, T] that avoids a set Phi (T = 300, q = 47)")
+
+
+def lemma_814(T, q, Phi):
+    f = len(Phi)
+    J = 20 * q + 12 * f * T / q
+    K0 = q + 1 + 2 * J
+    H = 2 * K0 ** 3 + 4 * K0 ** 2 + 4 * K0 * f + 6 * K0 + T
+    v, S = singer(q)
+    nb = v // T
+    lens = [T] * (nb - 1) + [v - (nb - 1) * T]
+    best = None
+    for theta in random.sample(range(v), 60):
+        pos = sorted((x - theta) % v for x in S)
+        S1, start = [], 0
+        for w in lens:
+            inbin = [x for x in pos if start <= x < start + w]
+            if len(inbin) <= 2 * (q + 1) * w / v:
+                S1 += inbin
+            start += w
+        d1 = set(D(S1))
+        lost = sum(1 for d in range(1, T + 1) if d not in d1)
+        if best is None or lost < best[0]:
+            best = (lost, S1)
+    lostA, S1 = best
+    okA = lostA <= 20 * q and is_sidon(S1)
+    deg = max(sum(1 for y in S1 if y != x and abs(y - x) <= T) for x in S1)
+    okA &= deg < 12 * T / q
+    S2 = list(S1)
+    dels = 0
+    while True:
+        hit = None
+        for a, b in combinations(sorted(S2), 2):
+            if b - a in Phi:
+                hit = b
+                break
+        if hit is None:
+            break
+        S2.remove(hit)
+        dels += 1
+    d2 = set(D(S2))
+    U = [d for d in range(1, T + 1) if d not in Phi and d not in d2]
+    okB = dels <= f and len(U) <= J and not (d2 & Phi)
+    S = sorted(S2)
+    cur = set(D(S))
+    largest_t = 0
+    for d in U:
+        if d in cur:
+            continue
+        Sset = set(S)
+        t = 0
+        while True:
+            if t not in Sset and t + d not in Sset:
+                new = [abs(t + e - a) for e in (0, d) for a in S]
+                if len(set(new)) == len(new) and not any(x in Phi or x in cur or x == d for x in new):
+                    break
+            t += 1
+        largest_t = max(largest_t, t)
+        cur |= set(new) | {d}
+        S = sorted(S + [t, t + d])
+    dd = D(S)
+    okC = (len(set(dd)) == len(dd) and not (set(dd) & Phi) and all(d in set(dd) or d in Phi for d in range(1, T + 1))
+           and len(S) <= K0 and max(S) <= H and largest_t <= H - T)
+    return okA, okB, okC, lostA, dels, len(U), len(S), max(S), J, K0, H
+
+
+ok = True
+for npts in (0, 6):
+    Phi = set(D(random_sidon(npts, 4000))) if npts else set()
+    okA, okB, okC, lostA, dels, holes, marks, top, J, K0, H = lemma_814(300, 47, Phi)
+    ok &= okA and okB and okC
+    print("  f = %d: labels lost in Step A %d (<= 20q = 940), deletions %d, holes %d (<= J = %.0f), marks %d (<= K_0 = %.0f), max %d (<= H = %.3g); steps A, B, C: %s %s %s"
+          % (len(Phi), lostA, dels, holes, J, marks, K0, top, H, okA, okB, okC))
 print("  all:", ok)
 
 # ---------------------------------------------------------------- Proposition 8.8 (i)
