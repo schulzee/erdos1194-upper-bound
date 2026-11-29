@@ -27,7 +27,7 @@ In particular `a_n = o(n³)`. This answers Problem 1 of Cilleruelo and Nathanson
 difference set such that `t_n = o(n³)`?", where `t_n = a_n − n`.
 
 The proof is in [`paper/erdos1194_upper_bound.md`](paper/erdos1194_upper_bound.md) (reference text) and
-[`paper/erdos1194_upper_bound.tex`](paper/erdos1194_upper_bound.tex) (LaTeX version of the same text).
+[`paper/erdos1194_upper_bound.tex`](paper/erdos1194_upper_bound.tex) (LaTeX version of the same text, with a compiled [PDF](paper/erdos1194_upper_bound.pdf)).
 
 ## What is not claimed
 
@@ -53,7 +53,7 @@ The proof is in [`paper/erdos1194_upper_bound.md`](paper/erdos1194_upper_bound.m
 | Derivation of Theorem 1 from [DP, Theorem 1.16] (paper §2–§7) | Two independent AI referee passes (Claude agents). The first pass checked the argument in its first write-up; the second pass checked the present text as a whole. Both verdicts: "correct after the listed fixes"; all fixes are applied. The edits made after the last pass are not refereed. **Not peer reviewed by a human.** |
 | The cited theorem [DP, Theorem 1.16] | Published in a refereed journal. An AI referee read arXiv v4 and checked it **in part**: the reduction of Theorem 1.16 to the main theorems of that paper and the expectation computations. **The concentration steps of that paper are not verified by us.** The journal PDF was not compared with arXiv v4. See paper §8, item 1. |
 | Fit of our application to the cited theorem | Each hypothesis is checked in paper §5, with a list of implicit assumptions. Our use has size-2 and size-4 conflicts at the largest density that the theorem permits. We know no earlier application in this regime (paper §8, item 3). |
-| Novelty | Literature search on 2026-11-29 by an AI agent: **we found no prior work**. Three key papers were then read in full text (Chen–Fang 2027, Fang 2021, Ruzsa 2026); none has a statement on `a_n`. Limits of the search: paper §8, item 5. |
+| Novelty | Literature search on 2026-11-29 by an AI agent: **we found no prior work**. Four papers were then read in full text (Chen–Fang 2027, Fang 2021, Chen–Fang 2022 part II, Ruzsa 2026); none has a statement on `a_n`. Limits of the search: paper §8, item 5. |
 | Human peer review | **None.** |
 | Lean proof of Theorem 1 | **None yet.** A formalization is in progress. `lean/Erdos1194Greedy.lean` proves the classical bound `a_n ≤ 16·n³` only. |
 | Numerical tests | The construction was run end to end with a SAT solver in place of the cited theorem (up to `N = 512`, `\|A\| = 1698`); the counting lemmas were tested by brute force. The tests are not a proof and do not test the cited theorem. See `tests/`. |
@@ -100,11 +100,11 @@ The full reference list is at the end of the paper.
 | Path | Content |
 |---|---|
 | `paper/erdos1194_upper_bound.md` | The proof (reference text). |
-| `paper/erdos1194_upper_bound.tex` | LaTeX version (amsart). No PDF is included; see `REVIEW_ME.md`. |
+| `paper/erdos1194_upper_bound.tex` | LaTeX version (amsart). |
+| `paper/erdos1194_upper_bound.pdf` | PDF of the LaTeX version (compiled with tectonic). |
 | `lean/Erdos1194Greedy.lean` | Lean 4 proof of the **classical** bound `a_n ≤ 16·n³`. It does not prove Theorem 1. |
 | `tests/` | Test programs of the AI referees, recorded outputs, and four of the sets that they constructed. |
 | `STATUS.md` | Open risks. |
-| `REVIEW_ME.md` | Notes for the owner of the repository before publication. |
 
 ## How to run the tests
 

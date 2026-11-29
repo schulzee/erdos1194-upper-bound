@@ -504,8 +504,10 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
    After that report, [CF], [Fang] and [Ruz] were read in full text: [CF] and [Fang] are theorems on
    the counting function, [Ruz] is a survey of Sidon sets; none has a statement on a_n or t_n. Limits of
    the search: Google Scholar and MathSciNet were not available; arXiv full text is not searchable;
-   three further items were not read in full text (J.-H. Fang, J. Number Theory 260 (2024), 223–231:
-   abstract only; Chen–Fang, "On a problem of Cilleruelo and Nathanson, II", 2022: title only; a survey of
+   Chen–Fang, "On a problem of Cilleruelo and Nathanson, II" (2022) was also read in full text: it
+   concerns Problem 4.3 of [CN] (prescribed difference and sum functions) and has no statement on a_n.
+   Two further items were not read in full text (J.-H. Fang, J. Number Theory 260 (2024), 223–231:
+   abstract, introduction and main theorem only, on representation functions for sums; a survey of
    Cilleruelo in Spanish, 2008: not obtained); unpublished or unindexed work cannot be excluded.
 6. **Context statements of §0** (the statements quoted from [Lev], [CN] and the forum lower bound) and
    the equivalence with the Lean predicate were not re-checked by the referee of this file. The

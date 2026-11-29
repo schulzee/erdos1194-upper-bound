@@ -38,13 +38,14 @@ Date: 2026-11-29. This file lists what can be wrong. Read it together with §8 o
    added in §0 and §8 (what the theorem is not, earlier work, novelty, no formal proof). No statement, constant
    or proof step was changed on purpose. A comparison of §2–§7 with the refereed text shows only the removal of
    file names and of two internal labels.
-6. **The LaTeX file was not compiled.** No TeX installation was available. The file passed automatic checks
-   (balanced braces and environments; the sequences of all numbers, relation symbols and Greek or special
-   symbols are equal to those of the markdown text in §0–§9). It can still have errors of LaTeX syntax or of
-   Latin letters in formulas. The markdown text is the reference.
+6. **The LaTeX file is a conversion of the markdown text.** It compiles (tectonic 0.17.0) and the PDF is
+   included. The file passed automatic checks (the sequences of all numbers, relation symbols and Greek or
+   special symbols are equal to those of the markdown text in §0–§9). It can still have conversion errors
+   of Latin letters in formulas; no referee read the PDF. The markdown text is the reference.
 7. **Novelty is checked by search only.** Limits: Google Scholar and MathSciNet were not available; arXiv full
-   text cannot be searched; three items were not read in full text (Fang 2024: abstract only; Chen–Fang 2022,
-   part II: title only; a 2008 survey of Cilleruelo in Spanish: not obtained); private, unpublished or very recent work cannot be found by a search. An earlier project of the same
+   text cannot be searched; Chen–Fang 2022, part II, was read in full text (a different problem); two items were
+   not read in full text (Fang 2024: abstract, introduction and main theorem only; a 2008 survey of
+   Cilleruelo in Spanish: not obtained); private, unpublished or very recent work cannot be found by a search. An earlier project of the same
    owner (Erdős 875) was a rediscovery that a first search did not find.
 8. **Prior idea.** Pollington (1986) combined the method of Ajtai–Komlós–Szemerédi with perfect difference sets,
    for the counting function. A reader can judge that a logarithmic gain for `a_n` is an expected result of
