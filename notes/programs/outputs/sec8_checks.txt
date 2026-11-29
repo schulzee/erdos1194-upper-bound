@@ -1,0 +1,32 @@
+Lemma 8.2 (i): the block is a Sidon set; form of the differences between rows
+  7 primes, 140 instances: True
+Lemma 8.2 (ii): number of multipliers M in [H, 2H] for which h is a difference between rows
+  p = 11, H = 103: largest count 8, bound 25p = 275
+  p = 13, H = 129: largest count 9, bound 25p = 325
+  p = 17, H = 144: largest count 12, bound 25p = 425
+  p = 19, H = 180: largest count 17, bound 25p = 475
+  p = 23, H = 198: largest count 23, bound 25p = 575
+  all below 25p: True
+Lemma 8.2 (iii): deletion of rows
+  3 instances: True
+Lemma 8.3: one round of repair (all bad events are found by enumeration)
+  120 trials: the kept rows are a Sidon set that avoids Phi: True
+  mean number of deleted rows 0.908 <= mean of the bound 4.541: True
+Theorem 8.4: a small tower by the rule of the proof (rows are kept greedily in the repair)
+  stage 1: s = 12, marks 25 (<= 4s: True), holes after Step 1: 0, rounds of repair: 0, max = 19570, max / s^2.9 = 14.5, Sidon: True, [1,s] measured: True
+  stage 2: s = 20, marks 41 (<= 4s: True), holes after Step 1: 0, rounds of repair: 0, max = 68059, max / s^2.9 = 11.5, Sidon: True, [1,s] measured: True
+  stage 3: s = 37, marks 75 (<= 4s: True), holes after Step 1: 1, rounds of repair: 1, max = 718988, max / s^2.9 = 20.4, Sidon: True, [1,s] measured: True
+  all stages: True
+Proposition 8.6: clusters from a Singer set (the program uses a prime q in the range)
+  N = 30, m = 9, q = 41: holes before the pairs 30 (<= 4q), shapes 30, marks 60, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 120 >= 104 and M >= N/(4 m^(2/3)) = 1.7: True
+  N = 60, m = 15, q = 67: holes before the pairs 59 (<= 4q), shapes 60, marks 120, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 240 >= 209 and M >= N/(4 m^(2/3)) = 2.5: True
+  N = 100, m = 21, q = 89: holes before the pairs 73 (<= 4q), shapes 96, marks 194, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 396 >= 343 and M >= N/(4 m^(2/3)) = 3.3: True
+  N = 40, m = 4, q = 83: holes before the pairs 40 (<= 4q), shapes 40, marks 80, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 160 >= 139 and M >= N/(4 m^(2/3)) = 4.0: True
+  N = 1000, m = 100, q = 401: holes before the pairs 164 (<= 4q), shapes 228, marks 730, (i) True (ii) True (iii) True (iv) True (v) True; Prop. 8.7: S_2 = 3610 >= 2229 and M >= N/(4 m^(2/3)) = 11.6: True
+  all: True
+Proposition 8.8 (i): E <= ceil(2N/r) (M + 2 h(r)) on random Sidon sets
+  1740 cases: True
+Propositions 8.10 and 8.11: exact enumeration for small sizes
+  n = 4, K = 3, m = 5: E Z = 32/3 = K^n (1 - 1/K)^m: True
+  Step 1 of Proposition 8.11, 50 random pairs of assignments: True
+  Step 3, I(p) >= A S for 10000 random vectors p: True

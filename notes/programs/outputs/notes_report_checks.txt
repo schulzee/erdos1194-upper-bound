@@ -1,0 +1,20 @@
+Note 3: counterexample to the form of Proposition 6.3 without the condition W >= N
+  67 marks, 2211 positive differences, all distinct: True
+  labels: 1122 distinct: True range 384 8757 N = 8373 True
+  false bound m^2/(2N+m) = 70.4547; true number of lower endpoints h = 33; bound fails: True
+  every two lower endpoints have 34 common upper endpoints (W = 1 < N): True
+Corollary 3.2: constants
+  2(3/4)^(2/3) = 1.650964; c_L = 0.5479172765; 0.5479 < c_L < 0.548: True
+  0.740^2 = 0.5476 is below c_L, and 0.548 is above c_L: True
+  max over 2<=k<=64 of (C(k,2)+1)/k^(5/3) = 1.9697265625 at k = 64; equal to 2017/1024 < 1.97: True
+  0.97^(3/2) - (3/16) 0.97 = 0.7735 > 3/4: True
+  1.97^(-3/5) = 0.6658 > 0.66 and 2^(-3/5) = 0.6598 < 0.66: True
+Theorem 2.4: first stage
+  Q_1 = 17 < 6 q_1 = 18 ; X_1 = 26 >= 3 q_1 (q_1 - 1) = 18 : True
+Corollary 4.4: positive roots of 2 - c = 1/K + 4 pi^2 / (3 K^2)
+  c = 1.50: root 6.2268 < 6.3: True
+  c = 1.75: root 9.5258 < 9.6: True
+  c = 1.90: root 17.5138 < 17.6: True
+Corollary 4.6: c_0 = 2 (256/3)^(1/5) = 4.866915 < 4.87: True
+Theorem 8.4: exponents of the holes
+   ['23/30', '19/30', '11/30', '-1/6'] True
