@@ -166,13 +166,17 @@ def convert(md):
             if t == "References":
                 in_refs = True
                 out.append("\\section*{References}\n\\begin{itemize}[leftmargin=4em,labelsep=0.6em]")
+            elif t.startswith("Appendix "):
+                out.append("\\appendix\n\\section{%s}\n" % inline(re.sub(r"^Appendix [A-Z]\. ", "", t)))
             else:
+                if t.startswith("0. "):
+                    out.append("\\setcounter{section}{-1}")
                 out.append("\\section{%s}\n" % inline(re.sub(r"^\d+\. ", "", t)))
             i += 1
             continue
         if l.startswith("### "):
             close_stmt()
-            out.append("\\subsection{%s}\n" % inline(re.sub(r"^\d+\.\d+ ", "", l[4:])))
+            out.append("\\subsection{%s}\n" % inline(re.sub(r"^(\d+|[A-Z])\.\d+ ", "", l[4:])))
             i += 1
             continue
         if l.startswith("```math"):

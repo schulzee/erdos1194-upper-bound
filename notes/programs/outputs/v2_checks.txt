@@ -1,0 +1,35 @@
+Theorem 9.1: the set with covering and separation, constant delta, labels up to 2^15
+  delta = 0.50: gaps 22618, (H1) for all n <= 2^15: True; test (9.2) for p <= 13: True; S(n)/n^2 at 2^15 = 0.315 <= 2 delta + U(n)/n = 1.190: True
+    proportion of U in [2^8,2^9), [2^11,2^12), [2^14,2^15): 0.258 0.210 0.180
+  delta = 0.25: gaps 22434, (H1) for all n <= 2^15: True; test (9.2) for p <= 13: True; S(n)/n^2 at 2^15 = 0.321 <= 2 delta + U(n)/n = 0.935: True
+    proportion of U in [2^8,2^9), [2^11,2^12), [2^14,2^15): 0.559 0.472 0.415
+Proposition 9.3: increasing gaps force a repeated block sum at 29
+  greedy gaps up to 29: [1, 2, 4, 5, 8, 10, 14, 15, 16, 21, 22, 25, 26, 28] ; the first eight are forced; first repeated sum: 29 ; no repeated sum below 29: True
+Lemma 9.6 (lattice of rows), 100 random instances: True
+Lemma 9.7 (triangular numbers), m <= 8: True
+Proposition 9.8 (Singer sets in intervals), q <= 31: True
+Propositions 10.2 and 10.3: lifts of the shell (N, 2N] from Singer sets, q <= 31
+  Proposition 10.2 (a rotation without wrap when the sum of the labels is below v): True
+  Proposition 10.3 (g > 2N: lift exists; g <= N: no lift): True
+Proposition 10.4: Sidon sets in [0, 22] with 3 or more marks whose difference set is an interval: [(0, 1, 3), (0, 1, 4, 6), (0, 2, 3), (0, 2, 5, 6)] ; none with 6 marks: True
+Lemma 10.5 (iii) (supply), d <= 1024: True
+  p = 3, k = 2: block 16 marks, greedy Sidon subset 8, bound 17.7
+  p = 3, k = 3: block 52 marks, greedy Sidon subset 21, bound 34.5
+  p = 5, k = 2: block 48 marks, greedy Sidon subset 21, bound 36.6
+  p = 5, k = 3: block 248 marks, greedy Sidon subset 57, bound 95.7
+  p = 7, k = 2: block 96 marks, greedy Sidon subset 33, bound 59.4
+Lemma 11.1 (multiplicities): True ; Proposition 11.2 (bound): True
+Theorem 13.2 (identities for C_0, C_1 and the inequality) on the witnesses of Section 4.1, 8 cases: True
+Section 14: sorted blocks
+  Proposition 14.4 (block with levels d^2 mod q), N <= 64: True
+    N = 6, q = 13: least max y_d/d over the level maps = 2.000 > 0.686
+    N = 10, q = 23: least max y_d/d over the level maps = 3.500 > 1.000
+    N = 16, q = 37: least max y_d/d over the level maps = 5.000 > 1.386
+    N = 24, q = 53: least max y_d/d over the level maps = 6.667 > 1.812
+    N = 32, q = 67: least max y_d/d over the level maps = 7.429 > 2.176
+  Proposition 14.5: True
+    stage 1: N = 1, marks 3, max = 22 <= K N^2 = 80, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 3.84e-04
+    stage 2: N = 22, marks 41, max = 14888 <= K N^2 = 38720, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 1.73e-03
+    stage 3: N = 14888, marks 28177, max = 7095805268 <= K N^2 = 17732203520, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = nan
+  Theorem 14.3 with a = 1/2, three stages: True
+  Proposition 14.8: e(0,0) = 3.732051 = 2 + sqrt 3: True; exponent falls for c = 2.414 and rises for c = 2.514: True

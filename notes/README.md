@@ -14,11 +14,29 @@ formalized. All checks are checks by AI referees and by small programs. The firs
 statements, and the first revision had three more false assertions; a referee of another model family found
 them (see "The referee reports" below). Read every result with that in mind.
 
+## Version 2 (2026-11-29)
+
+Version 1 is the text of the commit `906c8d1` (41 and then 45 pages; two referee reports). Version 2 adds a
+front section "Where the problem stands", Sections 9 to 16 and an appendix with tables:
+
+- Section 9: a set in which every positive integer is a difference and every pair with the difference `n` is
+  below `o(n^2)`; so covering and separation alone cannot give the lower bound `n^2`. No perfect difference
+  set has increasing gaps. A conditional lower bound of the order `n^2`.
+- Section 10: lifts of Singer sets, a fixed host, gap words, automatic sets; for every `c > 6` a perfect
+  difference set with `a_n << n^c` that is sparse at some heights.
+- Sections 11 and 12: tests of five routes of an outside report (all negative).
+- Section 13: separated blocks with few marks; the curve of exponents; the cost of patches.
+- Section 14: Question 4 in exact form, with a proof of its implication.
+- Sections 15 and 16: open questions; the list of the dead ends.
+
+**Most of version 2 has no referee.** Sections 11 to 14 come from reports of single agents; the writer of the
+notes derived their proofs again, and that is the only check. See "What needs the next referee" below.
+
 ## Files
 
 | File | Content |
 |---|---|
-| `exponent-gap.pdf` | the notes (45 pages) |
+| `exponent-gap.pdf` | the notes (69 pages) |
 | `exponent-gap.md` | the reference text in Markdown (mathematics in TeX notation) |
 | `exponent-gap.tex` | LaTeX source, made from the Markdown file by `tools/md2tex.py`; compile with `tectonic exponent-gap.tex` |
 | `tools/compare_md_tex.py` | compares the Markdown file and the LaTeX file (mathematics, and words outside mathematics) |
@@ -63,7 +81,24 @@ report and is not included. CONDITIONAL = proved from a hypothesis that is not p
 | Rem. 8.13 | a second proof of `n^3 / log n` under three hypotheses; four measured stages | CONDITIONAL; COMPUTED (reported; no program here) | GPT | GPT (second notes report) |
 | Thm. 8.15 | for each `eps > 0` a perfect difference set with `a_n << n^(8 + eps)`, `A(x) << x^(2 / (3 (8 + eps)))` infinitely often, and `O(T^(2/3))` marks at checkpoints; so a polynomial bound `n^c`, `c > 8`, does not force the density `x^(1/c)` at all heights | PROVED | Claude (exponent 24); GPT (improvement to `8 + eps`) | GPT checked the exponent 24; the text of the `8 + eps` proof: writer only |
 | Sec. 8.5 | four further statements of internal reports | REPORTED | GPT | as stated there |
-| Sec. 9 | open questions | OPEN | | |
+| Thm. 9.1 | a set with covering and separation and tops `o(n^2)` | PROVED | Claude; shorter proof by GPT | GPT (first proof); the text of the notes: writer only |
+| Prop. 9.3 | no perfect difference set has increasing gaps (a repeated sum at 29) | PROVED | Claude | GPT |
+| Prop. 9.4 | positive density of labels with at most `K` gaps gives `limsup a_n / n^2 >= rho / (2 H_K)` | PROVED | GPT | writer only |
+| Lem. 9.6, 9.7, Prop. 9.8 | three lemmas from designs that gave no power | PROVED | Claude | GPT |
+| Prop. 10.1 to 10.4 | lifts of Singer sets: winding criterion, rotation without wrap, the shell lifts only below the largest gap, no exact interval | PROVED | Claude; GPT (10.3(ii)) | Claude (10.3(ii)); the rest: writer only |
+| Sec. 10.2, 10.3 | a fixed host (Lemma 10.5 PROVED; feasibility tables COMPUTED, reported); bounded overtaking dead for `B <= 6` (COMPUTED, reported) | as stated | GPT | Claude |
+| Prop. 10.6 | no automatic Sidon set is a difference basis | PROVED | GPT | Claude |
+| Thm. 10.7 | for every `c > 6` a perfect difference set with `a_n << n^c` and `A(x) << x^(theta/c)`, `theta < 1`, infinitely often | PROVED | GPT | Claude (argument); the text of the notes: writer only |
+| Sec. 11.1 | largest gap of Singer sets over all multipliers, all prime powers `q <= 2999` | COMPUTED (reported) | outside report (route); Claude | none |
+| Prop. 11.2 | a Sidon subset of the parabola block over `Z/p^k` has `O(P^(2/3))` marks | PROVED | Claude | writer only |
+| Prop. 12.1 | the block form of the two-point relaxation is feasible at `N ~ k^(5/3)` | PROVED | Claude | writer only |
+| Sec. 12.2 | a joint program of the known counting inequalities gives no gain | COMPUTED (reported) | outside report (program); Claude | none |
+| Prop. 13.1, Thm. 13.2, Prop. 13.3 to 13.5 | Question Q: the finite test, a capacity inequality for every number of marks, the curve of exponents, the density of patches, sparse checkpoints | PROVED; computations COMPUTED (reported) | Claude | writer only |
+| Cor. 13.7 | forced reuse of witness pairs | PROVED | Claude (referee of round six) | writer only |
+| Thm. 14.3 | sorted blocks give `a_n <= C n^3` with quadratic checkpoints; sorting exponent `a` gives `3 + 2a` | PROVED | Claude | writer only |
+| Prop. 14.4 to 14.6 | the exponent `a = 1/2` holds; the parabola does not sort better; `(c_1 + 1) c_2 >= 4` | PROVED | Claude | writer only |
+| Thm. 14.7, Prop. 14.8 | clusters in the designed set; threshold `2 sqrt 3 - 1` | PROVED; CONDITIONAL | Claude | writer only |
+| Sec. 15, 16 | open questions; dead ends | OPEN; as marked | | |
 
 ## The referee reports
 
@@ -99,6 +134,23 @@ Sections 8.1 to 8.3. Verdict: "ready after the listed fixes". Its points, and wh
 
 **The fixes after the second report, and Section 8.4 with Lemma 8.14 and Theorem 8.15, have no referee pass.**
 
+## What needs the next referee
+
+Statements of version 2 with a proof in the notes and no referee of the present text:
+
+1. Theorem 9.1 (the text; the referee accepted an earlier proof) and Corollary 9.2.
+2. Proposition 9.4.
+3. Propositions 10.1, 10.2, 10.4; Lemma 10.5; Proposition 10.6 (the texts).
+4. Theorem 10.7 and Remark 10.8, with Lemma 8.14 and Theorem 8.15 on which they depend.
+5. Lemma 11.1 and Proposition 11.2.
+6. Proposition 12.1.
+7. Proposition 13.1, Theorem 13.2, Propositions 13.3, 13.4, 13.5, Corollary 13.7.
+8. Lemmas 14.1, 14.2, Theorem 14.3, Propositions 14.4, 14.5, 14.6, Theorem 14.7, Proposition 14.8.
+9. The fixes of version 1 after the second report (Remark 8.5, Lemmas 8.2 and 8.3).
+
+All statements with the marks REPORTED and COMPUTED (reported) rest on internal reports; their programs are
+not in this repository.
+
 ## Programs
 
 Python 3 without packages; C programs with `cc -O3` (`shift.c` also needs `-lpthread -lm`). Examples:
@@ -114,6 +166,7 @@ python3 design_check_small.py
 cc -O2 -o shift shift.c -lpthread -lm && ./shift mod 1 2 3 8 4096 4096
 python3 notes_report_checks.py           # the corrections after the referee report
 python3 sec8_checks.py                   # Section 8, small sizes (about 30 seconds)
+python3 v2_checks.py                     # Sections 9 to 14, small sizes (about 1 minute)
 ```
 
 `shift_results_modified.tsv` and `shift_results_original.tsv` are the recorded runs of the row-shift scheme up to

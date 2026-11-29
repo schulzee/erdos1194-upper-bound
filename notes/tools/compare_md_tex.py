@@ -12,7 +12,7 @@ md = open("exponent-gap.md", encoding="utf8").read()
 tex = open("exponent-gap.tex", encoding="utf8").read()
 
 # ---- Markdown side
-md = md[md.index("## 1."):]
+md = md[md.index("## 0."):]
 md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
 md_math = []
 
@@ -32,7 +32,7 @@ def md_inl(m):
 
 md = re.sub(r"\$([^$]*)\$", md_inl, md)
 md = re.sub(r"^\|[-:| ]+\|\s*$", "", md, flags=re.M)
-md = re.sub(r"^(#+) (\d+\.\d+ |\d+\. )?", "", md, flags=re.M)
+md = re.sub(r"^(#+) (\d+\.\d+ |\d+\. |[A-Z]\.\d+ |Appendix [A-Z]\. )?", "", md, flags=re.M)
 md = re.sub(r"^\d+\. ", "", md, flags=re.M)
 md = md.replace("∎", " ")
 md = re.sub(r"^\*Proof\.\*", "", md, flags=re.M)  # the LaTeX file has a proof environment
@@ -60,13 +60,14 @@ def t_inl(m):
 
 tex = re.sub(r"(?<!\\)\$([^$]*)(?<!\\)\$", t_inl, tex)
 tex = re.sub(r"\\begin\{longtable\}\{.*\}", " ", tex)
+tex = re.sub(r"\\setcounter\{section\}\{-1\}", " ", tex)
 tex = re.sub(r"\\begin\{itemize\}\[[^\]]*\]", " ", tex)
 tex = re.sub(r"\\(begin|end)\{[a-z*]+\}", " ", tex)
 tex = re.sub(r"\\H\{o\}", "o", tex)
 tex = re.sub(r"\\['\"]([a-zA-Z])", r"\1", tex)
 tex = tex.replace("\\textbackslash{}", " ").replace("\\textasteriskcentered{}", " ")
 tex = tex.replace("\\textless{}", " ").replace("\\textgreater{}", " ").replace("-{}", "-")
-tex = re.sub(r"\\(textbf|emph|texttt|item|section\*?|subsection|hline|endhead|par|medskip|smallskip|noindent|small|url|dots|S|maketitle|raggedright|arraybackslash)\b", " ", tex)
+tex = re.sub(r"\\(textbf|emph|texttt|item|section\*?|subsection|hline|endhead|par|medskip|smallskip|noindent|small|url|dots|S|maketitle|raggedright|arraybackslash|appendix)\b", " ", tex)
 tex = re.sub(r"\\([%&#_{}$])", r"\1", tex)
 
 tok = lambda s: re.findall(r"[A-Za-z0-9]+", s.replace("\x00", " MATH "))
