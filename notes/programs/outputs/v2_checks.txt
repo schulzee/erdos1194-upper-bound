@@ -28,8 +28,9 @@ Section 14: sorted blocks
     N = 24, q = 53: least max y_d/d over the level maps = 6.667 > 1.812
     N = 32, q = 67: least max y_d/d over the level maps = 7.429 > 2.176
   Proposition 14.5: True
-    stage 1: N = 1, marks 3, max = 22 <= K N^2 = 80, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 3.84e-04
-    stage 2: N = 22, marks 41, max = 14888 <= K N^2 = 38720, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 1.73e-03
-    stage 3: N = 14888, marks 28177, max = 7095805268 <= K N^2 = 17732203520, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = nan
+    stage 1: N = 1, marks 3, max = 22 <= K N^2 = 80, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 3.84e-04 (<= 1)
+    stage 2: N = 22, marks 41, max = 14888 <= K N^2 = 38720, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 1.73e-03 (<= 1)
+    stage 3: N = 14888, marks 28177, max = 7095805268 <= K N^2 = 17732203520, Sidon: True, [1,N] measured: True, max a_n / (K^2.5 n^4) = 7.87e-03 (<= 1)
   Theorem 14.3 with a = 1/2, three stages: True
-  Proposition 14.8: e(0,0) = 3.732051 = 2 + sqrt 3: True; exponent falls for c = 2.414 and rises for c = 2.514: True
+  Proposition 14.8: e(0,0) = 3.732051 = 2 + sqrt 3: True; for small mu the exponent is below 2 + sqrt 3 for c = 2.414 and at c = 2 sqrt 3 - 1, and above for c = 2.514: True
+    at the threshold: e - (2 + sqrt 3) = -2.882e-05 (mu = 0.01), -2.886e-07 (mu = 0.001): second order in mu

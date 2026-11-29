@@ -318,23 +318,26 @@ for j in range(1, 4):
     dd = D(B)
     sid = len(set(dd)) == len(dd)
     cov = set(range(1, N + 1)) <= set(dd)
+    # the top of the pair of each label n <= N, by a scan of the sorted set (every stage, also the third)
     tops = {}
     Bs = sorted(B)
-    if len(B) < 3000:
-        for a_, b_ in combinations(Bs, 2):
-            if b_ - a_ <= N:
-                tops[b_ - a_] = b_
-        worst = max(t / (K ** 2.5 * n ** 4) for n, t in tops.items())
-    else:
-        worst = float("nan")
+    for i_, lo in enumerate(Bs):
+        j_ = i_ + 1
+        while j_ < len(Bs) and Bs[j_] - lo <= N:
+            tops[Bs[j_] - lo] = Bs[j_]
+            j_ += 1
+    worst = max(t_ / (K ** 2.5 * n ** 4) for n, t_ in tops.items())
+    ok &= len(tops) == N and worst <= 1
     ok &= sid and cov and max(B) <= K * N * N
-    print("    stage %d: N = %d, marks %d, max = %d <= K N^2 = %d, Sidon: %s, [1,N] measured: %s, max a_n / (K^2.5 n^4) = %.2e"
+    print("    stage %d: N = %d, marks %d, max = %d <= K N^2 = %d, Sidon: %s, [1,N] measured: %s, max a_n / (K^2.5 n^4) = %.2e (<= 1)"
           % (j, N, len(B), max(B), K * N * N, sid, cov, worst))
 print("  Theorem 14.3 with a = 1/2, three stages:", ok)
 rho = lambda kap: (1 + 3 * kap - math.sqrt((1 + 3 * kap) ** 2 - 4 * kap ** 2)) / (2 * kap ** 2)
 e = lambda mu, eta: (1 + eta) / rho((1 - mu) / (1 + eta))
 c0 = 2 * math.sqrt(3) - 1
 mu = 1e-4
-print("  Proposition 14.8: e(0,0) = %.6f = 2 + sqrt 3: %s; exponent falls for c = %.3f and rises for c = %.3f: %s"
+zs = [e(m_, c0 * m_) for m_ in (1e-2, 1e-3)]
+print("  Proposition 14.8: e(0,0) = %.6f = 2 + sqrt 3: %s; for small mu the exponent is below 2 + sqrt 3 for c = %.3f and at c = 2 sqrt 3 - 1, and above for c = %.3f: %s"
       % (e(0, 0), abs(e(0, 0) - 2 - math.sqrt(3)) < 1e-9, c0 - 0.05, c0 + 0.05,
-         e(mu, (c0 - 0.05) * mu) < e(0, 0) < e(mu, (c0 + 0.05) * mu)))
+         e(mu, (c0 - 0.05) * mu) < e(0, 0) < e(mu, (c0 + 0.05) * mu) and all(z < e(0, 0) for z in zs)))
+print("    at the threshold: e - (2 + sqrt 3) = %.3e (mu = 0.01), %.3e (mu = 0.001): second order in mu" % (zs[0] - e(0, 0), zs[1] - e(0, 0)))

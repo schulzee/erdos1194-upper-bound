@@ -207,7 +207,7 @@ The full reference list is at the end of the paper.
 
 ## Notes on the exponent gap: partial results and dead ends
 
-The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (version 2, 69 pages; reference text
+The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (version 2, 71 pages; reference text
 `notes/exponent-gap.md`). It is a record of the work on the gap between the exponents 2 and 3 after the proof
 of Theorem 1.
 
@@ -224,7 +224,8 @@ has a status mark and says which model family proposed it and which family check
 and Theorem 1 does not use the notes. It is **AI-refereed only**. A referee of another model family found
 several false statements in the first draft and three more in the first revision; they are repaired.
 Version 2 adds a one-page summary ("Where the problem stands"), Sections 9 to 16 and a list of dead ends;
-most of the text of version 2 has no referee pass (the notes say where). The notes do **not** change the bounds for the problem: the exponent for all `n` is between
+a referee of another model family read version 2 and found more errors, which are repaired; the
+repairs of that last round have no referee pass, and the reported computations have no outside check. The notes do **not** change the bounds for the problem: the exponent for all `n` is between
 2 and 3 before and after them. Erdős Problem 1194 is open.
 
 ## How to run the tests

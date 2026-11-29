@@ -29,14 +29,18 @@ front section "Where the problem stands", Sections 9 to 16 and an appendix with 
 - Section 14: Question 4 in exact form, with a proof of its implication.
 - Sections 15 and 16: open questions; the list of the dead ends.
 
-**Most of version 2 has no referee.** Sections 11 to 14 come from reports of single agents; the writer of the
-notes derived their proofs again, and that is the only check. See "What needs the next referee" below.
+**Referee of version 2.** GPT-6.2 Astra refereed the commit `258c156` on 2026-11-29 ("the third notes
+report"; verdict: ready after the listed fixes). It derived the proofs of Sections 8.1, 8.4 and 9 to 14 again.
+It found two false statements (the last claim of Proposition 14.8; a part of Proposition 13.3), one statement
+that was false for small `N` (Proposition 14.5), and several statements that were too wide (Section 0,
+Remark 10.8, Sections 11, 12.1, 13.4). All are repaired. **The repairs have no referee pass**; see "What needs
+the next referee" below. The computations that are marked "reported" have no check outside their source.
 
 ## Files
 
 | File | Content |
 |---|---|
-| `exponent-gap.pdf` | the notes (69 pages) |
+| `exponent-gap.pdf` | the notes (71 pages) |
 | `exponent-gap.md` | the reference text in Markdown (mathematics in TeX notation) |
 | `exponent-gap.tex` | LaTeX source, made from the Markdown file by `tools/md2tex.py`; compile with `tectonic exponent-gap.tex` |
 | `tools/compare_md_tex.py` | compares the Markdown file and the LaTeX file (mathematics, and words outside mathematics) |
@@ -81,23 +85,23 @@ report and is not included. CONDITIONAL = proved from a hypothesis that is not p
 | Rem. 8.13 | a second proof of `n^3 / log n` under three hypotheses; four measured stages | CONDITIONAL; COMPUTED (reported; no program here) | GPT | GPT (second notes report) |
 | Thm. 8.15 | for each `eps > 0` a perfect difference set with `a_n << n^(8 + eps)`, `A(x) << x^(2 / (3 (8 + eps)))` infinitely often, and `O(T^(2/3))` marks at checkpoints; so a polynomial bound `n^c`, `c > 8`, does not force the density `x^(1/c)` at all heights | PROVED | Claude (exponent 24); GPT (improvement to `8 + eps`) | GPT checked the exponent 24; the text of the `8 + eps` proof: writer only |
 | Sec. 8.5 | four further statements of internal reports | REPORTED | GPT | as stated there |
-| Thm. 9.1 | a set with covering and separation and tops `o(n^2)` | PROVED | Claude; shorter proof by GPT | GPT (first proof); the text of the notes: writer only |
+| Thm. 9.1 | a set with covering and separation and tops `o(n^2)` | PROVED | Claude; shorter proof and part (d) by GPT | GPT (first proof; third notes report for the text) |
 | Prop. 9.3 | no perfect difference set has increasing gaps (a repeated sum at 29) | PROVED | Claude | GPT |
-| Prop. 9.4 | positive density of labels with at most `K` gaps gives `limsup a_n / n^2 >= rho / (2 H_K)` | PROVED | GPT | writer only |
+| Prop. 9.4 | positive density `rho` of labels with at most `K` gaps gives `limsup a_n / n^2 >= rho / (2 H_K)` | PROVED | GPT | Claude (writer); GPT (third notes report) |
 | Lem. 9.6, 9.7, Prop. 9.8 | three lemmas from designs that gave no power | PROVED | Claude | GPT |
-| Prop. 10.1 to 10.4 | lifts of Singer sets: winding criterion, rotation without wrap, the shell lifts only below the largest gap, no exact interval | PROVED | Claude; GPT (10.3(ii)) | Claude (10.3(ii)); the rest: writer only |
-| Sec. 10.2, 10.3 | a fixed host (Lemma 10.5 PROVED; feasibility tables COMPUTED, reported); bounded overtaking dead for `B <= 6` (COMPUTED, reported) | as stated | GPT | Claude |
-| Prop. 10.6 | no automatic Sidon set is a difference basis | PROVED | GPT | Claude |
-| Thm. 10.7 | for every `c > 6` a perfect difference set with `a_n << n^c` and `A(x) << x^(theta/c)`, `theta < 1`, infinitely often | PROVED | GPT | Claude (argument); the text of the notes: writer only |
-| Sec. 11.1 | largest gap of Singer sets over all multipliers, all prime powers `q <= 2999` | COMPUTED (reported) | outside report (route); Claude | none |
-| Prop. 11.2 | a Sidon subset of the parabola block over `Z/p^k` has `O(P^(2/3))` marks | PROVED | Claude | writer only |
-| Prop. 12.1 | the block form of the two-point relaxation is feasible at `N ~ k^(5/3)` | PROVED | Claude | writer only |
-| Sec. 12.2 | a joint program of the known counting inequalities gives no gain | COMPUTED (reported) | outside report (program); Claude | none |
-| Prop. 13.1, Thm. 13.2, Prop. 13.3 to 13.5 | Question Q: the finite test, a capacity inequality for every number of marks, the curve of exponents, the density of patches, sparse checkpoints | PROVED; computations COMPUTED (reported) | Claude | writer only |
-| Cor. 13.7 | forced reuse of witness pairs | PROVED | Claude (referee of round six) | writer only |
-| Thm. 14.3 | sorted blocks give `a_n <= C n^3` with quadratic checkpoints; sorting exponent `a` gives `3 + 2a` | PROVED | Claude | writer only |
-| Prop. 14.4 to 14.6 | the exponent `a = 1/2` holds; the parabola does not sort better; `(c_1 + 1) c_2 >= 4` | PROVED | Claude | writer only |
-| Thm. 14.7, Prop. 14.8 | clusters in the designed set; threshold `2 sqrt 3 - 1` | PROVED; CONDITIONAL | Claude | writer only |
+| Prop. 10.1 to 10.4 | lifts of Singer sets: winding criterion, rotation without wrap, the shell lifts only below the largest gap, no exact interval | PROVED | Claude; GPT (10.3(ii)) | Claude (10.3(ii)); GPT (third notes report) |
+| Sec. 10.2, 10.3 | a fixed host (Lemma 10.5 PROVED; feasibility tables COMPUTED, reported); bounded overtaking: finite trees for `B <= 6` (COMPUTED, reported) | as stated | GPT | Claude; GPT (Lemma 10.5, third notes report) |
+| Prop. 10.6 | no automatic Sidon set is a difference basis | PROVED | GPT | Claude; GPT (third notes report) |
+| Thm. 10.7 | for every `c > 6` a perfect difference set with `a_n << n^c` and `A(x) << x^(theta/c)`, `theta < 1`, infinitely often | PROVED | GPT | Claude (argument); GPT (text, third notes report) |
+| Sec. 11.1 | largest gap of Singer sets over all multipliers, all prime powers `q <= 2999`; the logarithmic law is a heuristic model | COMPUTED (reported); HEURISTIC | outside report (route); Claude | none |
+| Prop. 11.2 | a Sidon subset of the parabola block over `Z/p^k` has `O(P^(2/3))` marks, for a fixed `p` | PROVED | Claude | GPT (third notes report) |
+| Prop. 12.1 | the matrix relaxation (1) to (5) is feasible at `N ~ k^(5/3)` | PROVED | Claude | GPT (third notes report) |
+| Sec. 12.2 | a joint program of the known counting inequalities has the same threshold as its first group alone | COMPUTED (reported) | outside report (program); Claude | none |
+| Prop. 13.1, Thm. 13.2, Prop. 13.5, Cor. 13.7 | Question Q: the finite test, a capacity inequality for every number of marks, sparse checkpoints, forced reuse of pairs | PROVED; computations COMPUTED (reported) | Claude | GPT (third notes report) |
+| Prop. 13.3, 13.4 | the curve of exponents (with `O(.)` mark budgets); the density of patches | PROVED | Claude; corrections by GPT | the corrected texts: writer only |
+| Thm. 14.3, Prop. 14.4, 14.6, Thm. 14.7 | sorted blocks give `a_n <= C n^3` with quadratic checkpoints; sorting exponent `a` gives `3 + 2a`; `a = 1/2` holds; `(c_1 + 1) c_2 >= 4`; clusters in the designed set | PROVED | Claude | GPT (third notes report) |
+| Prop. 14.5 | the level maps of the parabola do not sort better (for `N >= 10`) | PROVED | Claude; correction by GPT | the corrected text: writer only |
+| Prop. 14.8 | exponent of a tower with clusters; the exponent `2 + sqrt 3` goes down for `c <= 2 sqrt 3 - 1` | CONDITIONAL | Claude; correction by GPT | the corrected text: writer only |
 | Sec. 15, 16 | open questions; dead ends | OPEN; as marked | | |
 
 ## The referee reports
@@ -136,20 +140,22 @@ Sections 8.1 to 8.3. Verdict: "ready after the listed fixes". Its points, and wh
 
 ## What needs the next referee
 
-Statements of version 2 with a proof in the notes and no referee of the present text:
+Only the edits after the third notes report have no referee pass:
 
-1. Theorem 9.1 (the text; the referee accepted an earlier proof) and Corollary 9.2.
-2. Proposition 9.4.
-3. Propositions 10.1, 10.2, 10.4; Lemma 10.5; Proposition 10.6 (the texts).
-4. Theorem 10.7 and Remark 10.8, with Lemma 8.14 and Theorem 8.15 on which they depend.
-5. Lemma 11.1 and Proposition 11.2.
-6. Proposition 12.1.
-7. Proposition 13.1, Theorem 13.2, Propositions 13.3, 13.4, 13.5, Corollary 13.7.
-8. Lemmas 14.1, 14.2, Theorem 14.3, Propositions 14.4, 14.5, 14.6, Theorem 14.7, Proposition 14.8.
-9. The fixes of version 1 after the second report (Remark 8.5, Lemmas 8.2 and 8.3).
+1. Section 0: the paragraph on the estimate that returns, and the paragraph on the finite question.
+2. Remark 10.8 (new wording); the changed readings in Sections 10.1, 11.1, 11.2, 11.3, 12.1, 13.1, 13.4.
+3. Proposition 13.3 with the `O(.)` definitions, with the new proofs of (i) and of `c_P(1) <= 3`.
+4. Proposition 13.4(ii) with the anchored cells.
+5. Proposition 14.5 (statement for `N >= 10`), Proposition 14.6 (choice of the windows).
+6. The paragraph "Two more forms" in Section 14.1 (now with proofs).
+7. Proposition 14.8: hypotheses, the supply of primes, and the criterion `c <= 2 sqrt 3 - 1`.
+8. The revised questions 4, 5, 6, 8, 10, 12, 13, 15 and the revised list of dead ends.
 
-All statements with the marks REPORTED and COMPUTED (reported) rest on internal reports; their programs are
-not in this repository.
+All statements with the marks REPORTED and COMPUTED (reported) rest on internal reports. Their programs and
+data are not in this repository. This includes: the host tables and the gap-word search (Section 10), the
+Singer lift table (10.1), the scan of the multipliers and the ring-block data (Section 11), the relaxation
+and joint-program tables (Section 12), the minima, the patch experiment and the hit counts (Section 13), the
+sorted-block search (Section 14), the row-cover experiment (Remark 8.5) and the measurements of Remark 8.13.
 
 ## Programs
 
@@ -172,9 +178,8 @@ python3 v2_checks.py                     # Sections 9 to 14, small sizes (about 
 `shift_results_modified.tsv` and `shift_results_original.tsv` are the recorded runs of the row-shift scheme up to
 `N = 2^20` and `N = 65536`. `outputs/shift_modified_to_4096.txt` is a short run made again for these notes; it
 agrees with the recorded file. `./capfree 6 29` (the certificate for `T(6) = 28`) needs about `3.5 * 10^9` search
-nodes; its recorded result is in `outputs/capfree.txt` and was not run again. The programs of two experiments
-that the notes describe (the row-cover experiment of Remark 8.5 and the measurement of Remark 8.13) are not in
-this repository.
+nodes; its recorded result is in `outputs/capfree.txt` and was not run again. The programs of the experiments
+that the notes mark as "reported" are not in this repository (list in the section above).
 
 To make the LaTeX file and the PDF again, in this directory:
 
