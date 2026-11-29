@@ -28,7 +28,7 @@ PREAMBLE = r"""% Notes on the exponent gap in Erdos problem 1194.
 \begin{document}
 """
 
-ACC = {"é": r"\'e", "ő": r"\H{o}", "ó": r"\'o", "ö": r'\"o', "á": r"\'a", "ü": r'\"u',
+ACC = {"é": r"\'e", "ő": r"\H{o}", "ó": r"\'o", "ö": r'\"o', "á": r"\'a", "ý": r"\'y", "Š": r"\v{S}", "ü": r'\"u',
        "–": "--", "“": "``", "”": "''", "’": "'", "…": r"\dots{}", "§": r"\S{}"}
 ITALIC = ("Theorem", "Lemma", "Proposition", "Corollary")
 UPRIGHT = ("Remark", "Definition", "Hypothesis")

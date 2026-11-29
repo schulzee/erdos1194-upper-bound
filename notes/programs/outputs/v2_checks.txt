@@ -3,7 +3,7 @@ Theorem 9.1: the set with covering and separation, constant delta, labels up to 
     proportion of U in [2^8,2^9), [2^11,2^12), [2^14,2^15): 0.258 0.210 0.180
   delta = 0.25: gaps 22434, (H1) for all n <= 2^15: True; test (9.2) for p <= 13: True; S(n)/n^2 at 2^15 = 0.321 <= 2 delta + U(n)/n = 0.935: True
     proportion of U in [2^8,2^9), [2^11,2^12), [2^14,2^15): 0.559 0.472 0.415
-Proposition 9.3: increasing gaps force a repeated block sum at 29
+Remark 9.3 (MacMahon 1923): increasing gaps force a repeated block sum at 29
   greedy gaps up to 29: [1, 2, 4, 5, 8, 10, 14, 15, 16, 21, 22, 25, 26, 28] ; the first eight are forced; first repeated sum: 29 ; no repeated sum below 29: True
 Lemma 9.6 (lattice of rows), 100 random instances: True
 Lemma 9.7 (triangular numbers), m <= 8: True

@@ -83,8 +83,8 @@ for delta in (0.5, 0.25):
           % (delta, len(G), h1, ok92, S / LIM ** 2, 2 * delta + len(U) / LIM, S / LIM ** 2 <= 2 * delta + len(U) / LIM))
     print("    proportion of U in [2^8,2^9), [2^11,2^12), [2^14,2^15): %.3f %.3f %.3f" % tuple(dens))
 
-# ---------------------------------------------------------------- Proposition 9.3
-print("Proposition 9.3: increasing gaps force a repeated block sum at 29")
+# ---------------------------------------------------------------- Remark 9.3 (MacMahon 1923)
+print("Remark 9.3 (MacMahon 1923): increasing gaps force a repeated block sum at 29")
 g = []
 sums = {}
 forced = []

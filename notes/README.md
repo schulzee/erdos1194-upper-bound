@@ -20,8 +20,10 @@ Version 1 is the text of the commit `906c8d1` (41 and then 45 pages; two referee
 front section "Where the problem stands", Sections 9 to 16 and an appendix with tables:
 
 - Section 9: a set in which every positive integer is a difference and every pair with the difference `n` is
-  below `o(n^2)`; so covering and separation alone cannot give the lower bound `n^2`. No perfect difference
-  set has increasing gaps. A conditional lower bound of the order `n^2`.
+  below `o(n^2)`; so covering and separation alone cannot give the lower bound `n^2`. We did not find this
+  in the literature; the problem is MacMahon's (1923), three related papers were not consulted, and we make
+  no priority claim. A remark on MacMahon's observation at 29 (no perfect difference set has increasing
+  gaps). A conditional lower bound of the order `n^2`.
 - Section 10: lifts of Singer sets, a fixed host, gap words, automatic sets; for every `c > 6` a perfect
   difference set with `a_n << n^c` that is sparse at some heights.
 - Sections 11 and 12: tests of five routes of an outside report (all negative).
@@ -40,7 +42,7 @@ the next referee" below. The computations that are marked "reported" have no che
 
 | File | Content |
 |---|---|
-| `exponent-gap.pdf` | the notes (71 pages) |
+| `exponent-gap.pdf` | the notes (72 pages) |
 | `exponent-gap.md` | the reference text in Markdown (mathematics in TeX notation) |
 | `exponent-gap.tex` | LaTeX source, made from the Markdown file by `tools/md2tex.py`; compile with `tectonic exponent-gap.tex` |
 | `tools/compare_md_tex.py` | compares the Markdown file and the LaTeX file (mathematics, and words outside mathematics) |
@@ -86,7 +88,7 @@ report and is not included. CONDITIONAL = proved from a hypothesis that is not p
 | Thm. 8.15 | for each `eps > 0` a perfect difference set with `a_n << n^(8 + eps)`, `A(x) << x^(2 / (3 (8 + eps)))` infinitely often, and `O(T^(2/3))` marks at checkpoints; so a polynomial bound `n^c`, `c > 8`, does not force the density `x^(1/c)` at all heights | PROVED | Claude (exponent 24); GPT (improvement to `8 + eps`) | GPT checked the exponent 24; the text of the `8 + eps` proof: writer only |
 | Sec. 8.5 | four further statements of internal reports | REPORTED | GPT | as stated there |
 | Thm. 9.1 | a set with covering and separation and tops `o(n^2)` | PROVED | Claude; shorter proof and part (d) by GPT | GPT (first proof; third notes report for the text) |
-| Prop. 9.3 | no perfect difference set has increasing gaps (a repeated sum at 29) | PROVED | Claude | GPT |
+| Rem. 9.3 | no perfect difference set has increasing gaps: the repeated sum `29 = 2+4+5+8+10 = 14+15` is an observation of MacMahon (1923, p. 653); our addition is one line (uniqueness forces the greedy choice) | CITED; one line PROVED | MacMahon; Claude (the line) | the writer read the source; GPT (the line) |
 | Prop. 9.4 | positive density `rho` of labels with at most `K` gaps gives `limsup a_n / n^2 >= rho / (2 H_K)` | PROVED | GPT | Claude (writer); GPT (third notes report) |
 | Lem. 9.6, 9.7, Prop. 9.8 | three lemmas from designs that gave no power | PROVED | Claude | GPT |
 | Prop. 10.1 to 10.4 | lifts of Singer sets: winding criterion, rotation without wrap, the shell lifts only below the largest gap, no exact interval | PROVED | Claude; GPT (10.3(ii)) | Claude (10.3(ii)); GPT (third notes report) |
@@ -150,6 +152,7 @@ Only the edits after the third notes report have no referee pass:
 6. The paragraph "Two more forms" in Section 14.1 (now with proofs).
 7. Proposition 14.8: hypotheses, the supply of primes, and the criterion `c <= 2 sqrt 3 - 1`.
 8. The revised questions 4, 5, 6, 8, 10, 12, 13, 15 and the revised list of dead ends.
+9. The literature paragraph of Theorem 9.1 and the new form of Remark 9.3 (attribution to MacMahon 1923).
 
 All statements with the marks REPORTED and COMPUTED (reported) rest on internal reports. Their programs and
 data are not in this repository. This includes: the host tables and the gap-word search (Section 10), the

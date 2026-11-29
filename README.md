@@ -207,7 +207,7 @@ The full reference list is at the end of the paper.
 
 ## Notes on the exponent gap: partial results and dead ends
 
-The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (version 2, 71 pages; reference text
+The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (version 2, 72 pages; reference text
 `notes/exponent-gap.md`). It is a record of the work on the gap between the exponents 2 and 3 after the proof
 of Theorem 1.
 
