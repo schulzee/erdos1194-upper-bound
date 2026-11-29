@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. It is not peer reviewed."
 title: "A perfect difference set with a_n <= C n^3 / log n (upper side of Erdős Problem 1194)"
-version: "2"
+version: "2.1"
 authors:
   - alias: schulzee
     name: "schulzee"
@@ -15,10 +15,13 @@ keywords:
   - conflict-free hypergraph matching
 abstract: >-
   A written proof, produced by AI agents and checked by AI referees only, that there is a perfect difference
-  set A of positive integers with a_n <= C n^3 / log n for all n >= 2. Version 2 uses no cited result as a
-  black box: its one tool, a transversal theorem for star systems, is a special case of Theorem 1.16 of
-  Delcourt and Postle, with a direct elementary proof in the paper. Version 1 used that theorem as a cited
-  theorem. It is not a solution of Erdős Problem 1194. Not peer reviewed by a human.
+  set A of positive integers with a_n <= C n^3 / log n for all n >= 2. The proof uses no cited result as a
+  black box. Its one tool is a transversal theorem for star systems. This tool is not a new matching
+  theorem: up to the value of one constant it is a special case of Theorem 1.16 of M. Delcourt and L. Postle
+  on conflict-free matchings (their theorem gives it with a smaller, unspecified constant and needs one
+  hypothesis less), and we give a direct elementary proof of this case. The proof is their semi-random
+  nibble specialised to a disjoint union of stars. Version 1 used their theorem as a cited theorem. It is
+  not a solution of Erdős Problem 1194. Not peer reviewed by a human.
 references:
   - type: article
     title: "Finding an almost perfect matching in a hypergraph avoiding forbidden submatchings"
@@ -32,7 +35,7 @@ references:
     issue: 2
     year: 2026
     doi: 10.1112/jlms.70660
-    notes: "Article e70660. Source of the method. Theorem 1.16 (arXiv:2204.08981v4) was the cited theorem of version 1; version 2 proves the special case that is necessary and does not use it."
+    notes: "Article e70660. Source of the method. Up to the value of one constant, the transversal theorem of the paper is a special case of Theorem 1.16 (arXiv:2204.08981v4); version 1 used that theorem as a cited theorem."
   - type: article
     title: "On the density of B2-bases"
     authors:

@@ -116,7 +116,7 @@ Outputs of the agents (`reference/`, copied without change except where noted):
 
 | File | Content |
 |---|---|
-| `reference/stt_sim_runs_C.txt`, `reference/stt_sim_runs_B_partial.txt` | Raw outputs of six runs of `stt_sim` by the author of the proof (the line `== …` gives the arguments). The author made 24 runs in total; the other outputs were not saved. Summary in paper §9. |
+| `reference/stt_sim_runs_C.txt`, `reference/stt_sim_runs_B_partial.txt` | Raw outputs of five complete runs of `stt_sim` by the author of the proof, and of one run that was cut (the line `== …` gives the arguments). The author reports 24 runs in total; the other outputs, among them the three runs in which the completion got stuck, were not saved. Summary in paper §9. |
 | `reference/ref_sim_seed2.txt` | Run 2 of the referee (40 classes, lists of 48, 300 samples; initial state and state after 6 rounds). |
 | `reference/ref_sim_seed1.txt` | Run 1 of the referee (50 classes, lists of 24, 800 samples). Its second phase did not run: the lists had fallen to size 3 and the program stopped with an error. The error message of the interpreter is removed from the copy. |
 | `reference/lemc_runs.txt`, `reference/thin_runs.txt` | Outputs of the referee's runs of `lemc` and `thin`. |

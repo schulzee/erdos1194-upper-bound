@@ -1,34 +1,42 @@
 # A perfect difference set with a_n ≤ C·n³/log n (upper side of Erdős Problem 1194)
 
-> **Update (version 2, 2026-11-29).**
+> **Update (version 2.1, 2026-11-29).**
 >
-> **What changed.** Version 1 proved Theorem 1 modulo one cited theorem (Delcourt–Postle, Theorem 1.16), which
-> we used as a black box. Version 2 contains a direct proof of the special case of that theorem that we use
-> (the "Star Transversal Theorem", paper §1 and Appendix A) and of its application (paper §5). **Theorem 1 is
-> now proved in the paper without the cited theorem.** The cited theorem remains an independent second route;
-> version 1 is kept in [`paper/v1/`](paper/v1/).
+> **Version 1.** Theorem 1 was proved modulo one cited theorem (Delcourt–Postle, Theorem 1.16), used as a black
+> box. Two AI referee passes on the derivation; one AI referee read the cited paper in part.
+> Kept in [`paper/v1/`](paper/v1/).
 >
-> **What did not change.** The statement of Theorem 1 is the same. It is **not** a solution of Erdős Problem
-> 1194. The improvement over the known bound is one logarithm only.
+> **Version 2.** A direct proof of the special case that is necessary (the "Star Transversal Theorem", paper §1
+> and Appendix A) and of its application (paper §5). Theorem 1 is proved in the paper without the cited theorem.
+> One AI referee pass on the new part before the assembly.
 >
-> **Verification status of version 2.**
-> * Derivation of Theorem 1 from the transversal theorem (paper §2–§4, §6, §7): two AI referee passes, as in
->   version 1.
-> * Proof of the Star Transversal Theorem (Appendix A) and its application (§5): **one** AI referee pass.
->   Verdict of that referee: "correct after the listed fixes; all fixes are minor". Its estimates: 93 % that the
->   proof is correct up to local repairs of constants, 93 % for the application. Simulations of the rounds exist;
->   they cannot reach the sizes at which the proof operates.
-> * The assembled text of version 2 as a whole: **not refereed after the assembly.**
+> **Version 2.1 (this version).** Fixes from three AI reports on version 2: a referee of the assembled text
+> (verdict: "Correct after the listed fixes. No fix changes a statement, a constant or a proof step."), a referee
+> of the relation to Delcourt–Postle, and a second reading of the literature. Letters are renamed, the
+> attribution to Delcourt–Postle and the history (Hall 1947, Erdős 1980) are made exact, Appendix B is new.
+>
+> **What did not change.** The statement of Theorem 1 is the same in all versions. It is **not** a solution of
+> Erdős Problem 1194. The improvement over the known bound is one logarithm only.
+>
+> **Verification status of version 2.1.**
+> * Derivation of Theorem 1 from the transversal theorem (paper §2–§4, §6, §7): two AI referee passes (version 1).
+> * Proof of the Star Transversal Theorem (Appendix A) and its application (§5): one AI referee pass before the
+>   assembly (its estimates: 93 % for the proof, 93 % for the application given the lemmas of §3 and §4).
+> * The assembled version 2: **refereed once as a whole** by a further AI referee, which also read all 28 pages of
+>   its PDF. It found no error of the assembly. Its estimate that Theorem 1 is proved by the text, up to local
+>   repairs of constants: **85 %**; it puts the remaining risk in §A.6 of Appendix A and in Lemma 3 and Lemma 5.
+> * Version 2.1 itself (renamed letters, new Appendix B, new wording): **not refereed**; checked by the editing
+>   agent with program comparisons only.
 > * Human review: **none.**
-> * Lean proof of Theorem 1: **none yet.** A formalization is in progress: Layer 1 of the proof (the reduction
->   of Theorem 1 to the Stage Lemma) and the deterministic counting lemmas are formalized in Lean in a working
->   tree that is not yet in this repository. Nothing more is formalized.
+> * Lean proof of Theorem 1: **none yet.** A formalization is in progress: the reduction to the Stage Lemma, the deterministic counting lemmas, the probability tools (Bernstein tails, the disjoint-family lemma) and the skeleton of the Star Transversal Theorem are formalized in Lean in a working tree that is not yet in this repository; the theorem itself is not.
 
 **Status in one paragraph.** This repository contains a written proof, produced by AI agents, that there is a
 perfect difference set `A` of positive integers with `a_n ≤ C·n³/log n` for all `n ≥ 2`.
 The proof uses no cited result as a black box. Its one tool is a theorem on transversals of "star systems"
-without conflicts. This tool is **not a new matching theorem**: it is a special case of a published theorem of
-M. Delcourt and L. Postle on conflict-free matchings, for which we give a direct elementary proof.
+without conflicts. This tool is **not a new matching theorem**: up to the value of one constant it is a special case
+of Theorem 1.16 of M. Delcourt and L. Postle on conflict-free matchings (their theorem gives it with
+a smaller, unspecified constant and needs one hypothesis less), and we give a direct elementary
+proof of this case.
 **All proofs were checked by AI referees only. No human mathematician has reviewed them. There is no Lean proof
 of the bound.** It is **not** a solution of Erdős Problem 1194. We found no prior work with this bound (search of
 2026-11-29); we do not state novelty as a fact.
@@ -55,18 +63,22 @@ compiled [PDF](paper/erdos1194_upper_bound.pdf)).
 
 ## What is not claimed
 
-* **Not a solution of Erdős Problem 1194.** The problem asks how fast `a_n/n` must grow. For every perfect
-  difference set, `a_n > n²/(2·log 2·(log n − log log n + B))` for infinitely many `n`. This lower bound has a Lean
-  proof in the public repository [lechmazur/erdos_1194](https://github.com/lechmazur/erdos_1194) (April–May 2026);
-  it is Lean-verified by its author and was not re-checked by us. The gap between `n²/log n` and `n³/log n`
-  remains. It is a full power of `n`.
-* **Only a logarithmic improvement.** The greedy construction gives `a_n ≪ n³` (Lev 2004; cubic growth of a
-  perfect difference set is already in Pollington and Vanden Eynden 1981, for the k-th element). Theorem 1
-  improves this by one factor `log n`. The exponent 3 is not improved.
-* **Not a new matching theorem.** The Star Transversal Theorem is a special case of Theorem 1.16 of Delcourt and
-  Postle. The method (conflict-free matchings by a semi-random "nibble") is that of Delcourt–Postle and of Glock,
-  Joos, Kim, Kühn and Lichev. We give a direct proof of the special case with elementary tools (tail bounds of
-  Bernstein type, union bounds, counting). We claim no novelty for it.
+* **Not a solution of Erdős Problem 1194.** The problem (Erdős 1980) asks how fast `a_n/n` must grow. For every
+  perfect difference set and for each fixed constant `B > 1/2 + γ − log log 2` (`γ` is Euler's constant; the
+  bound is about 1.44), `a_n > n²/(2·log 2·(log n − log log n + B))` for infinitely many `n`. This lower bound
+  has a Lean proof in the public repository [lechmazur/erdos_1194](https://github.com/lechmazur/erdos_1194) of
+  the GitHub user `lechmazur` (29–30 April 2026); it is Lean-verified by its author and was not re-checked by us.
+  The gap between `n²/log n` and `n³/log n` remains. It is a full power of `n`.
+* **Only a logarithmic improvement.** A greedy construction gives `a_n ≪ n³`. The greedy step is in Hall (1947),
+  without a growth bound; a greedy sequence with cubic growth is due to Erdős (reported by Pollington and Vanden
+  Eynden 1981), and Lev (2004) wrote the greedy construction out with the bound. Theorem 1 improves the cubic
+  bound by one factor `log n`. The exponent 3 is not improved.
+* This tool is **not a new matching theorem**: up to the value of one constant it is a special case
+  of Theorem 1.16 of M. Delcourt and L. Postle on conflict-free matchings (their theorem gives it with
+  a smaller, unspecified constant and needs one hypothesis less), and we give a direct elementary
+  proof of this case.
+  The proof of the paper is the semi-random nibble of Delcourt and Postle, specialised to a disjoint union of
+  stars, with three technical changes that the special case permits (paper §1). We claim no novelty for it.
 * **Not a density record.** The set has `O((x·log x)^{1/3})` elements below `x`. Pollington (1986) has the same
   order for the counting function, and Cilleruelo–Nathanson (2008) have more.
 * **Not explicit.** The proof is an existence proof. The constant `C` is not computed and is very large.
@@ -79,12 +91,13 @@ compiled [PDF](paper/erdos1194_upper_bound.pdf)).
 |---|---|
 | Derivation of Theorem 1 from the transversal theorem (paper §2–§4, §6, §7) | Two independent AI referee passes (Claude agents), made for version 1. Both verdicts: "correct after the listed fixes"; all fixes are applied. For version 2 the constants `α`, `C₁` have new values; the referee of the new part checked the places that these values touch. **Not peer reviewed by a human.** |
 | Star Transversal Theorem (paper §1, proof in Appendix A) | **One** AI referee pass. Verdict: "correct"; the referee derived each step again and found "no gap and no false step". Its estimate that the proof is correct up to local repairs of constants: 93 %. The tail bounds were checked by hand only. |
-| Application of the transversal theorem (paper §5: Lemma C, Lemma 4⁺, Lemma APP) | The same referee pass. Verdict: "correct after two minor fixes"; both are applied. Its estimate: 93 %, conditional on the lemmas of §3 and §4. |
-| The assembled text of version 2 | **Not refereed after the assembly.** An editing agent joined the two refereed texts. The change log at the end of the paper lists every change. |
+| Application of the transversal theorem (paper §5: Lemma C, Lemma 4⁺, Lemma APP) | The same referee pass. Verdict: "correct after two minor fixes"; the fix that concerns the paper is applied, the other concerns a draft Lean statement. Its estimate: 93 %, conditional on the lemmas of §3 and §4. The referee of version 2 derived §5 again completely (its estimate: 96 %). |
+| The assembled text | **Version 2 was refereed once as a whole** (one AI referee; program comparison with the two source texts; all 28 PDF pages read). Verdict: "Correct after the listed fixes. No fix changes a statement, a constant or a proof step." Its estimate that Theorem 1 is proved by the text, up to local repairs of constants: 85 %; remaining risk in §A.6, Lemma 3 and Lemma 5. **Version 2.1 (the fixes of that report: renamed letters, Appendix B, wording) was not refereed.** |
+| Relation to Delcourt–Postle (paper §1, Appendix B) | Written out and checked by one AI referee: the transversal theorem follows from their Theorem 1.16 with a smaller, unspecified constant and without one hypothesis; the constant 1/200 of the paper does not follow. The proof of their theorem was not checked. |
 | Second route: the cited theorem [Delcourt–Postle, Theorem 1.16] | Published in a refereed journal. Not used by the proof of version 2. Version 1 (`paper/v1/`) derives the result from it; an AI referee checked the cited paper in part only, and the concentration steps of that paper are not verified by us. |
-| Novelty | Literature search on 2026-11-29 by an AI agent: **we found no prior work** for Theorem 1. Four papers were then read in full text (Chen–Fang 2027, Fang 2021, Chen–Fang 2022 part II, Ruzsa 2026); none has a statement on `a_n`. Limits of the search: paper §8, item 5. No novelty is claimed for the transversal theorem. |
+| Novelty | Literature search on 2026-11-29 by an AI agent: **we found no prior work** for Theorem 1. Six papers were then read in full text (Chen–Fang 2027, Fang 2021, Chen–Fang 2022 part II, Ruzsa 2026, Chen–Fang 2011, Fang 2020); none has a statement on `a_n`. Two items were read in part only (Fang 2024; a 2008 survey of Cilleruelo, from a poor copy); they also have no statement on `a_n` in the parts that were read. A second reading of the sources of the search by a further AI agent did not change the result. Limits of the search: paper §8, item 5. No novelty is claimed for the transversal theorem. |
 | Human peer review | **None.** |
-| Lean proof of Theorem 1 | **None yet.** A formalization is in progress: Layer 1 of the proof (the reduction of Theorem 1 to the Stage Lemma) and the deterministic counting lemmas are formalized in a working tree that is not yet in this repository. Nothing more. `lean/Erdos1194Greedy.lean` proves the classical bound `a_n ≤ 16·n³` only. |
+| Lean proof of Theorem 1 | **None yet.** A formalization is in progress: the reduction to the Stage Lemma, the deterministic counting lemmas, the probability tools (Bernstein tails, the disjoint-family lemma) and the skeleton of the Star Transversal Theorem are formalized in Lean in a working tree that is not yet in this repository; the theorem itself is not. `lean/Erdos1194Greedy.lean` proves the classical bound `a_n ≤ 16·n³` only. |
 | Numerical tests | The construction was run end to end with a SAT solver in place of the transversal theorem (up to `N = 512`, `\|A\| = 1698`). The counting lemmas were tested by brute force. The rounds of Appendix A were simulated by two independent programs. The tests are not a proof; no computation reaches the sizes at which the constants of the proof operate. See `tests/`. |
 
 [`STATUS.md`](STATUS.md) has the list of open risks.
@@ -98,9 +111,9 @@ problem with conflicts: one "candidate" pair for each missing difference, where 
 candidates are forbidden. After a random thinning of the candidates, the Star Transversal Theorem gives a
 conflict-free choice. An interval of length `c·N³` is sufficient for a greedy choice; the transversal theorem
 permits the length `C₁·N³/log N`. A codegree condition on the differences of the set is carried from stage to
-stage; this follows the method of Ajtai, Komlós and Szemerédi.
+stage; this follows the method of Ajtai, Komlós and Szemerédi (whose blocks are at geometric scales `10^i`).
 
-The Star Transversal Theorem is proved by rounds. In each round every candidate is selected with a small
+The Star Transversal Theorem is proved by rounds; this is the nibble of Delcourt and Postle in the special case of stars. In each round every candidate is selected with a small
 probability; a class with exactly one selected, unblocked candidate is served; candidates in conflict with the
 selection are removed; additional coin flips make the loss equal for all candidates. A weight of each candidate
 (its normalized numbers of conflicts) decreases by a fixed factor in each round. When the weights are small, a
@@ -111,24 +124,45 @@ sufficient.
 ## Credit to prior work
 
 * **M. Delcourt, L. Postle**, *Finding an almost perfect matching in a hypergraph avoiding forbidden
-  submatchings*, J. London Math. Soc. 114(2) (2026), e70660; arXiv:2204.08981. **S. Glock, F. Joos, J. Kim,
-  M. Kühn, L. Lichev**, *Conflict-free hypergraph matchings*, J. London Math. Soc. 109(5) (2024), e12899.
-  **The source of the method.** The theorem that we prove directly is a special case of Theorem 1.16 of
-  Delcourt and Postle. Version 1 used that theorem as a cited theorem.
+  submatchings*, J. London Math. Soc. 114(2) (2026), e70660; arXiv:2204.08981. **The source of the method.**
+  This tool is **not a new matching theorem**: up to the value of one constant it is a special case
+  of Theorem 1.16 of M. Delcourt and L. Postle on conflict-free matchings (their theorem gives it with
+  a smaller, unspecified constant and needs one hypothesis less), and we give a direct elementary
+  proof of this case.
+  The proof of the paper is their semi-random nibble specialised to a disjoint union of stars: the random step,
+  the wasteful deletion, the equalising coin flip, the weighted degree and its recursion, and the scheme
+  "rounds, then a finishing lemma" are theirs. Version 1 used their theorem as a cited theorem.
+* **S. Glock, F. Joos, J. Kim, M. Kühn, L. Lichev**, *Conflict-free hypergraph matchings*, J. London Math. Soc.
+  109(5) (2024), e12899: the independent origin of conflict-free matchings, with a random greedy process; their
+  theorem gives almost perfect matchings only. **P. Bennett, M. Delcourt, L. Li, L. Postle**, Electron. J.
+  Combin. 33(2) (2026), #P2.18: an earlier application of Theorem 1.16 of Delcourt–Postle to a disjoint union
+  of stars.
+* **P. Erdős**, *A survey of problems in combinatorial number theory*, Ann. Discrete Math. 6 (1980), 89–115,
+  p. 100: the source of the problem.
+* **M. Hall, Jr.**, *Cyclic projective planes*, Duke Math. J. 14 (1947), 1079–1090, Theorem 3.1 and Lemma 3.1:
+  the existence of an infinite perfect difference set and the greedy step (the least missing difference, a new
+  pair of integers), without a growth bound.
 * **A. D. Pollington**, *On the density of B₂-bases*, Discrete Math. 58 (1986), 209–211. **The closest earlier
   idea** for the main theorem. Pollington adapted the random construction of Ajtai, Komlós and Szemerédi to
   perfect difference sets and got the counting function `A(n) > (n·log n)^{1/3}/10³`. His construction controls
   the counting function; it gives no bound for `a_n`.
 * **M. Ajtai, J. Komlós, E. Szemerédi**, *A dense infinite Sidon sequence*, European J. Combin. 2 (1981), 1–11.
-  **The model of the proof**: random blocks at dyadic scales, a logarithmic gain over the greedy construction,
+  **The model of the proof**: random blocks at geometric scales, a logarithmic gain over the greedy construction,
   and an invariant that is proved for a random superset of the block.
-* **V. F. Lev**, *Reconstructing integer sets from their representation functions*, Electron. J. Combin. 11(1)
-  (2004), #R78: the greedy bound `O(n³)`. **A. Pollington, C. Vanden Eynden**, *The integers as differences of a
-  sequence*, Canad. Math. Bull. 24(4) (1981), 497–499: a perfect difference set with cubic growth.
+* **A. Pollington, C. Vanden Eynden**, *The integers as differences of a sequence*, Canad. Math. Bull. 24(4)
+  (1981), 497–499: a perfect difference set with cubic growth; they report that Erdős constructed such a
+  sequence with the greedy algorithm. **V. F. Lev**, *Reconstructing integer sets from their representation
+  functions*, Electron. J. Combin. 11(1) (2004), #R78: the greedy construction written out, with the bound
+  `O(n³)` for the elements added at step `n`.
 * **J. Cilleruelo, M. B. Nathanson**, *Perfect difference sets constructed from Sidon sets*, Combinatorica 28(4)
   (2008), 401–414: Problem 1.
-* The lower bound: repository [lechmazur/erdos_1194](https://github.com/lechmazur/erdos_1194) (Lean proof), and
-  the contributors named on the forum page of Erdős Problem 1194 (https://www.erdosproblems.com/1194).
+* The lower bound: repository [lechmazur/erdos_1194](https://github.com/lechmazur/erdos_1194) of the GitHub user
+  `lechmazur` (Lean proof, April 2026), and the contributors named on the forum page of Erdős Problem 1194
+  (https://www.erdosproblems.com/1194).
+* The closest earlier remark on the direction of the proof that we found: a note of the GitHub user `memoatwit`
+  (repository `memoatwit/erdos_1194`, 10 June 2026), which says about Problem 1 of Cilleruelo–Nathanson that
+  "probabilistic and algebraic (projective-plane) constructions remain untested". It has no construction and
+  no bound.
 * The Lean statement of the problem: google-deepmind/formal-conjectures (Apache-2.0), file
   `FormalConjectures/ErdosProblems/1194.lean`.
 
@@ -138,7 +172,7 @@ The full reference list is at the end of the paper.
 
 | Path | Content |
 |---|---|
-| `paper/erdos1194_upper_bound.md` | The proof, version 2 (reference text). |
+| `paper/erdos1194_upper_bound.md` | The proof, version 2.1 (reference text). |
 | `paper/erdos1194_upper_bound.tex` | LaTeX version (amsart). |
 | `paper/erdos1194_upper_bound.pdf` | PDF of the LaTeX version (compiled with tectonic). |
 | `paper/v1/` | Version 1 (markdown, LaTeX, PDF): the proof modulo the cited theorem of Delcourt and Postle. |

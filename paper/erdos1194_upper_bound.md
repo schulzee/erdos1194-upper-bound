@@ -1,11 +1,28 @@
 # A perfect difference set with a_n ≤ C·n³/log n
 
-Version 2, 2026-11-29. Credit: GitHub user `schulzee`; written by AI agents (Claude, Anthropic), see the
-README. **Not peer reviewed by a human.** Version 1 (same date) proved the same theorem modulo a cited
-theorem of Delcourt and Postle; it is in `paper/v1/`. In version 2 the cited theorem is replaced by a
-special case with a direct proof (Theorem STT, §1 and Appendix A); **no cited result is used as a black
-box**. Provenance and the list of all changes: end of the file.
-Status words. **proved** = complete proof in this file (checked by AI referees only; what each referee
+Version 2.1, 2026-11-29. Credit: GitHub user `schulzee`. Written by AI agents (Claude, Anthropic); see the
+README of the repository. **Not peer reviewed by a human.**
+
+**Abstract.** We show that there are a perfect difference set A of positive integers and a constant C such
+that a_n ≤ C·n³/log n for every n ≥ 2, where a_n is the larger element of the unique pair of elements of A
+with difference n. This answers Problem 1 of Cilleruelo and Nathanson (2008). It is not a solution of
+Erdős problem 1194. The proof uses no cited result as a black box. Its one tool is a theorem on
+transversals of star systems without conflicts. Up to the value of one constant this tool is a special
+case of a theorem of Delcourt and Postle on conflict-free matchings, and its proof is their semi-random
+nibble specialised to a disjoint union of stars, with elementary tools. Version 1 of this text used the
+theorem of Delcourt and Postle as a cited theorem. All proofs were checked by AI referees only. A
+literature search of 2026-11-29 found no prior work for the main theorem.
+
+**Versions.** Version 1 proved the same theorem modulo a cited theorem of Delcourt and Postle; it is in
+the directory `paper/v1/` of the repository. In version 2 the cited theorem is replaced by a special case
+with a direct proof (Theorem STT, §1 and Appendix A); **no cited result is used as a black box**. Version
+2.1 applies the fixes of three AI reports on version 2 (a referee of the assembled text; a referee of the
+relation to the cited theorem; a second reading of the literature): letters and labels are renamed, the
+attribution and the history are made exact, Appendix B is new. No constant and no step of a proof was
+changed; two definitions were repaired (a transversal is a map on the classes, §1; 𝒦 := I in Lemma APP).
+Provenance and the list of all changes: end of the text.
+
+**Status words.** **proved** = complete proof in this text (checked by AI referees only; what each referee
 checked: §8). **tested** = computation (§9). Novelty is not stated as a fact: a literature search of
 2026-11-29 found no prior work for Theorem 1 (§8, item 5); no novelty is claimed for Theorem STT.
 
@@ -13,11 +30,13 @@ checked: §8). **tested** = computation (§9). Novelty is not stated as a fact: 
 
 Conventions. ℕ = {1, 2, 3, …}. log = natural logarithm. For a set X ⊂ ℤ: 𝒟(X) := {x − x′ : x, x′ ∈ X, x ≠ x′}
 (a symmetric set, 0 ∉ 𝒟(X)).
-Notation used throughout (to avoid collisions): 𝒟(X) is the difference set; D, D₀ are numbers (the
+Notation of §0–§9 (to avoid collisions): 𝒟(X) is the difference set; D, D₀ are numbers (the
 list size ℓ = D that is given to Theorem STT, and N^θ). A, B are always the sets of the
-construction in §0–§9. §1 and Appendix A have their own notation (see §1 and §A.1). n = |I| in §3–§6;
-the index of a_n is called m in §7. K = N^{1.2} is the bound in (Cod_K); K₀ is the codegree of Φ₀
-(Lemma 3(f)); Λ₈, Λ₉ are absolute constants (§6).
+construction. n = |I| in §3–§6; the index of a_n is called m in §7. K = N^{1.2} is the bound in (Cod_K)
+(§2–§7); K₀ is the codegree of Φ₀ (Lemma 3(f)); Λ₈, Λ₉ are absolute constants (§6). k = 7·10⁷ and ν = 61 are
+the two constants of Theorem STT (fixed in §2). 𝔖 is a star system, 𝒦 its set of classes and ψ a
+transversal (§1, §5). Appendix A and Appendix B have their own notation; §A.1 and §B.1 list the letters
+that have another meaning there.
 A set A ⊂ ℕ (so 0 ∉ A) is a **perfect difference set** if for every integer n ≥ 1 there is exactly one
 pair (a, b) ∈ A × A with a − b = n. For such A and n ≥ 1, **a_n** denotes the larger element a of that
 pair. (a_n is not the n-th element of A. Equivalently: every non-zero integer is a − b for exactly one
@@ -28,13 +47,29 @@ ordered pair; this is the predicate `IsPerfectDifferenceSetInt` of the file
 constant C such that a_n ≤ C·n³/log n for every n ≥ 2. In particular a_n = o(n³).
 
 No cited result is used as a black box. The proof uses the Star Transversal Theorem (Theorem STT, §1),
-which is proved in Appendix A with elementary tools. Theorem STT is a special case of Theorem 1.16 of
-Delcourt and Postle [DP]; version 1 of this text used that theorem as a cited black box, and this remains
-an independent second route (§1). Context: the greedy construction gives a_n ≪ n³ ([Lev] states that the elements
-added at step n are O(n³)); [CN, §4.1, Problem 1] asks whether t_n := a_n − n can be o(n³). A lower bound
-a_n > n²/(2·log 2·(log n − log log n + B)) for infinitely many n (B a constant), for every perfect difference
-set, has a Lean proof in the public repository [Maz] (April–May 2026; see also the forum page of Erdős
-problem 1194); it is **Lean-verified by its author, not re-checked by us**, and not used. The constant C of Theorem 1 is not computed and is astronomically large.
+which is proved in Appendix A with elementary tools. Theorem STT is not a new matching theorem: with a
+smaller, unspecified constant in place of α = 1/200, and without the hypothesis (Q0), it is a special case
+of Theorem 1.16 of Delcourt and Postle [DP] (take one star for each class and D := ⌊ℓ/2⌋). Version 1 of
+this text used that theorem as a cited black box, and this remains an independent second route (§1).
+
+Context. The problem is from Erdős [Er80, p. 100]: there is a set such that every positive integer is a
+difference in exactly one way, and he asks how fast a_n/n must increase. The existence of an infinite
+perfect difference set and the greedy step are older. Hall [Hall, Theorem 3.1] proved that every finite
+set of integers with pairwise distinct differences can be extended to an infinite set of integers in
+which every non-zero integer is a difference in exactly one way (see also [AM, Claim 10]). His Lemma 3.1
+adjoins two integers x and x + d for a difference d that is not yet present, with x outside a finite set
+of excluded values, and his proof takes each d as "the least number not a difference of the set last
+constructed". This is the greedy construction, without a growth bound. (Hall's sets are sets of integers;
+x can be taken positive, which gives sets of positive integers.) Cubic growth is the later quantitative
+statement: a greedy sequence with cubic growth is due to Erdős (before 1981; [PVE] report: "Prof. Erdős
+informs us he has constructed such a sequence using the 'greedy algorithm'"). [Lev] wrote the greedy
+construction out and states that the elements added at step n are O(n³); this gives a_n ≪ n³. The first
+explicit statement in this form (t_n ≪ n³ for t_n := a_n − n) is in [CN, §4.1], and [CN, §4.1, Problem 1]
+asks whether t_n can be o(n³). A lower bound: for each fixed B > 1/2 + γ_E − log log 2 (γ_E is Euler's
+constant) and for every perfect difference set, a_n > n²/(2·log 2·(log n − log log n + B)) for infinitely
+many n. It has a Lean proof in the public repository [LB] of the GitHub user `lechmazur` (29–30 April
+2026; see also the forum page [Forum]); it is **Lean-verified by its author, not re-checked by us**, and
+not used. The constant C of Theorem 1 is not computed and is astronomically large.
 
 What Theorem 1 is not. It is not a solution of Erdős problem 1194: the gap between n²/log n (infinitely
 often, every perfect difference set) and n³/log n (all n, one set) remains. The gain over the greedy bound
@@ -42,73 +77,88 @@ is one logarithm; the exponent 3 is not improved. The set is not a density recor
 it has O((x·log x)^{1/3}) elements below x, which is not more than the set of [Pol] and less than the
 x^{√2−1+o(1)} of [CN].
 
-Earlier work (see also §8, item 5). Perfect difference sets with cubic growth: [PVE] (the k-th element
-lies in [C(k−1)³, Ck³)) and [Lev]. The model of the proof is [AKS]: an infinite Sidon sequence with
-counting function > (n·log n)^{1/3}/1000, built from random blocks at dyadic scales, with a logarithmic
-gain over the greedy construction. **The closest earlier idea is [Pol]**: Pollington (1986, Theorem 2)
-adapted the construction of [AKS] to perfect difference sets ("B₂-bases") and obtained the counting
-function A(n) > (n·log n)^{1/3}/10³. In [Pol] the missing differences are inserted one at a time, at rare
-steps; the counting function is controlled, and no bound for a_n is stated. The present text covers all
-n ≤ 2N in the stage of scale N, and takes the logarithmic gain from Theorem STT (a special case of the conflict-free
-matching theorem of [DP]; method of [DP], [GJKKL]) in place of the independent-set lemma of [AKS]. [CN], [Fang], [CF] construct perfect difference sets with a large counting
-function from Sidon sets; they contain no bound for a_n better than n³ ([CN] say that their method
-"gives a very poor upper bound" for t_n).
+Earlier work (see also §8, item 5). Existence of an infinite perfect difference set, with the greedy
+step: [Hall] (Theorem 3.1 and Lemma 3.1; no growth bound). Perfect difference sets with cubic growth: the greedy sequence of Erdős (reported in [PVE]), [PVE]
+(the i-th element lies in [C(i−1)³, Ci³)) and [Lev]. The model of the proof is [AKS]: an infinite Sidon
+sequence with counting function > (n·log n)^{1/3}/1000, built from random blocks at geometric scales (the
+i-th block lies in [2·10^i, 3·10^i]), with a logarithmic gain over the greedy construction. **The closest
+earlier idea is [Pol]**: Pollington (1986, Theorem 2) adapted the construction of [AKS] to perfect
+difference sets ("B₂-bases") and obtained the counting function A(n) > (n·log n)^{1/3}/10³. In [Pol] the
+missing differences are inserted one at a time, at rare steps; the counting function is controlled, and
+no bound for a_n is stated. The present text covers all n ≤ 2N in the stage of scale N, and takes the
+logarithmic gain from Theorem STT (up to the value of a constant a special case of the conflict-free
+matching theorem of [DP]; its proof is the nibble of [DP], see §1) in place of the independent-set lemma
+of [AKS]. [CN], [Fang], [CF] construct perfect difference sets with a large counting function from Sidon
+sets; they contain no bound for a_n better than n³ ([CN] say that their method "gives a very poor upper
+bound" for t_n). The closest earlier remark on the direction of the present proof that we found is a note
+of the GitHub user `memoatwit` (repository `memoatwit/erdos_1194`, note dated 10 June 2026). It says about
+Problem 1 of [CN] that "probabilistic and algebraic (projective-plane) constructions remain untested". It
+contains no construction and no bound.
 
-Structure. §1: the Star Transversal Theorem (statement; source of the method; the second route).
+Structure. §1: the Star Transversal Theorem (statement; relation to [DP]; the second route).
 §2: far blocks (Lemma 1) and the Stage Lemma (statement). §3: the conflict system of one stage.
 §4: random thinning. §5: application of Theorem STT: Lemma C, Lemma 4⁺, Lemma APP, (S1)–(S3).
 §6: the invariant: (S4). §7: proof of Theorem 1 from the Stage Lemma. §8: what is not verified by us.
-§9: numerical tests. Appendix A: proof of Theorem STT.
+§9: numerical tests. Appendix A: proof of Theorem STT. Appendix B: Theorem STT with a smaller constant from
+[DP, Theorem 1.16].
 
 ## 1. The Star Transversal Theorem
 
 This section states the one tool of the proof. Its proof is in Appendix A. The notation of this section
-(S, V, K, k, a, ℓ, s) is used in this section, in Lemma APP (§5) and in Appendix A only.
+(𝔖, V, 𝒦, k, ν, ℓ, ψ) is used in this section, in §2 (k, ν), in Lemma APP (§5) and in the appendices only.
 
-All sets are finite. A **star system** S = (V, K, cl, cand, classes, conf): `cl : V → K`; `cand ⊂ V` (candidates);
-`classes ⊂ K`; `conf` a set of subsets of `cand`, each of size 2, 3 or 4, and cl is injective on each
-member of conf ("conflicts are transversal"). For d ∈ K: list(d) := {c ∈ cand : cl(c) = d}. For c ∈ V:
+All sets are finite. A **star system** 𝔖 = (V, 𝒦, cl, cand, classes, conf): `cl : V → 𝒦`; `cand ⊂ V` (candidates);
+`classes ⊂ 𝒦`; `conf` a set of subsets of `cand`, each of size 2, 3 or 4, and cl is injective on each
+member of conf ("conflicts are transversal"). For d ∈ 𝒦: list(d) := {c ∈ cand : cl(c) = d}. For c ∈ V:
 - deg_j(c) := #{R ∈ conf : c ∈ R, |R| = j};
 - codeg(T) := #{R ∈ conf : T ⊂ R} for T ⊂ V;
 - classDeg(c, f) := #{R ∈ conf : c ∈ R and R contains some c′ ≠ c with cl(c′) = f};
 - commonDeg(c₁, c₂) := #{x ∈ cand : x ≠ c₁, x ≠ c₂, some R ∈ conf contains c₁ and x, some R′ ∈ conf contains c₂ and x}.
 
-A map s : K → V is a **good transversal** if s(d) ∈ list(d) for all d ∈ classes and no R ∈ conf is a
-subset of s(classes).
+A map ψ : classes → cand is a **good transversal** if ψ(d) ∈ list(d) for all d ∈ classes and no R ∈ conf is a
+subset of ψ(classes). (The map is defined on the classes only. If classes = ∅, the empty map is a good
+transversal.)
 
-**Theorem STT (Star Transversal Theorem; proved in Appendix A).** *For all integers k, a ≥ 0 there are α > 0
-and an integer ℓ₀ ≥ 0 such that for every star system S and every integer ℓ ≥ ℓ₀ the following holds. If*
-- *(Q0) |classes| ≤ ℓ^a;*
+**Theorem STT (Star Transversal Theorem; proved in Appendix A).** *For all integers k, ν ≥ 0 there are α > 0
+and an integer ℓ₀ ≥ 0 such that for every star system 𝔖 and every integer ℓ ≥ ℓ₀ the following holds. If*
+- *(Q0) |classes| ≤ ℓ^ν;*
 - *(Q1) |list(d)| ≥ ℓ for every d ∈ classes; deg_j(c) ≤ α·ℓ^{j−1}·log ℓ for every c ∈ cand and j ∈ {2, 3, 4};*
 - *(Q2) codeg(T) ≤ k for every T ⊂ cand with |T| ≥ 2;*
-- *(Q3) classDeg(c, f) ≤ k for every c ∈ cand and f ∈ K;*
+- *(Q3) classDeg(c, f) ≤ k for every c ∈ cand and f ∈ 𝒦;*
 - *(Q4) commonDeg(c₁, c₂) ≤ k for all distinct c₁, c₂ ∈ cand,*
 
-*then S has a good transversal. One can take α = 1/200 for all k, a.*
+*then 𝔖 has a good transversal. One can take α = 1/200 for all k, ν.*
 
 Remarks on the statement.
-- (R1) k = 0 or a = 0 are allowed. The hypotheses are monotone in k and a (for ℓ ≥ 1), so the
-  proof may assume k ≥ 1, a ≥ 1 and use α(k, a) := 1/200, ℓ₀(k, a) := ℓ₀(max(k,1), max(a,1)).
-- (R2) Candidates whose class is not in `classes`, and conflicts that contain such a candidate, play no
+- (M1) k = 0 or ν = 0 are allowed. The hypotheses are monotone in k and ν (for ℓ ≥ 1), so the
+  proof may assume k ≥ 1, ν ≥ 1 and use α(k, ν) := 1/200, ℓ₀(k, ν) := ℓ₀(max(k,1), max(ν,1)).
+- (M2) Candidates whose class is not in `classes`, and conflicts that contain such a candidate, play no
   role (§A.3.1).
-- (R3) (Q2) is used for |T| ∈ {2, 3} only. (Q3) and (Q4) are used for conflicts of **all** sizes. This is
+- (M3) (Q2) is used for |T| ∈ {2, 3} only. (Q3) and (Q4) are used for conflicts of **all** sizes. This is
   necessary for the present proof: a conflict of size 4 becomes a conflict of size 2 when two of its
   members are chosen, and the proof needs the bounded "local" numbers for these residual pairs.
-- (R4) The hypothesis (Q0) is used (union bounds, §A.6.9). The published theorem [DP] does not need it.
+- (M4) The hypothesis (Q0) is used (union bounds, §A.6.9). The published theorem [DP] does not need it.
 
-**What Theorem STT is, and the source of the method.** Theorem STT is **not a new matching theorem**. It
-is a special case of the theorem of Delcourt and Postle on conflict-free matchings ([DP], Theorem 1.16;
-see also Glock, Joos, Kim, Kühn and Lichev [GJKKL]): take the bipartite graph with one vertex for each
-class, one private vertex for each candidate c and the edge {cl(c), π_c}; then a good transversal is a
-conflict-avoiding matching that covers all classes. With that theorem one gets the statement of Theorem
-STT with some constant α > 0 and without the hypothesis (Q0); the value α = 1/200 comes from the proof of
-Appendix A. The method of the proof (conflict-free matchings by a semi-random "nibble") is that of [DP]
-and [GJKKL], and the "wasteful" nibble with equalising coins is the standard method for colourings and
-independent transversals in locally sparse graphs. What we add is a direct, elementary proof of this
-special case: tail bounds of Bernstein type for sums of independent indicators, union bounds and
-counting. Two properties of the special case make this possible: the number of classes is polynomial
-in the list size, so union bounds replace the Local Lemma; and all codegree-type numbers are bounded by
-a constant, so tail bounds for sums of independent indicators replace Talagrand's inequality.
+**What Theorem STT is, and the source of the method.** Theorem STT is **not a new matching theorem**.
+Up to the value of the constant α it is a special case of the theorem of Delcourt and Postle on
+conflict-free matchings ([DP], Theorem 1.16; see also [GJKKL]): take the bipartite graph with one
+vertex for each class, one private vertex for each candidate c and the edge {cl(c), π_c}, and apply
+that theorem with r = 2, g = 4, β = 1/2, D := ⌊ℓ/2⌋. This gives the statement of Theorem STT without
+the hypothesis (Q0), with ℓ₀ depending on k only, and with α equal to 1/9 of the (unspecified, small)
+constant of [DP]; it does not give α = 1/200, which comes from the proof of Appendix A and is not
+needed for Theorem 1. The derivation is written out in Appendix B; it was checked by one AI referee.
+
+The proof of Appendix A is the semi-random nibble of Delcourt and Postle [DP] specialised to a
+disjoint union of stars: the random step, the wasteful deletion, the equalising coin flip, the
+weighted degree Σ_j (j − 1)·d_j/λ^{j−1} and its recursion, and the scheme "rounds, then a finishing
+lemma" are theirs ([DP], §3.1, Definition 3.1, Lemmas 3.3 and 3.4). We changed three technical
+points, which the special case permits: no sparsification to girth five (bounded codegrees are
+used directly), tail bounds of Bernstein type and union bounds in place of Talagrand's inequality
+and the Local Lemma (this needs (Q0)), and a counting lemma in place of the Local Lemma in the last
+step. Conflict-free matchings were introduced independently by Glock, Joos, Kim, Kühn and Lichev
+[GJKKL], with a random greedy process; their theorem gives almost perfect matchings only.
+The star form of [DP, Theorem 1.16] was used before: [BDLP] apply that theorem to a disjoint union of
+stars, with the same dictionary and the same factor 2 between the degree of a class and D.
 
 **Second route (version 1 of this text).** The conclusion of the Stage Lemma (§2) also follows from
 [DP, Theorem 1.16] used as a cited theorem. Version 1 of this text did this; it is in the directory
@@ -145,7 +195,7 @@ x₂, x₄ ∈ A; if x₁ ≠ x₃ this value is in 𝒟(B) ∩ 𝒟(A) = ∅; s
 (Checked by an AI referee and on 13 560 random instances; that program is not in this repository.)
 
 **Constants.** θ := 1/60. α := 1/200 (the constant of Theorem STT, §1). C₁ := 2·10¹⁰/(α·θ) = 2.4·10¹⁴.
-k := 7·10⁷, a := 61, and ℓ₀ := ℓ₀(k, a) is the threshold of Theorem STT for these k, a. N\* is a sufficiently large absolute
+k := 7·10⁷, ν := 61, and ℓ₀ := ℓ₀(k, ν) is the threshold of Theorem STT for these k, ν. N\* is a sufficiently large absolute
 constant: every inequality in §3–§6 between explicit functions of N (for example |Φ₀| ≤ 4.1·N²,
 W ≥ 0.99·P, the bounds "≤ N^{−1/2}", "≤ 40·N^{2.2}", "≤ N^{−0.7}", "≤ N^{−1.9}", "≤ N^{−0.8}" of Lemma 4, every
 "µ_j ≤ 1" of Lemma 5, the bounds "≤ N^{−0.8}", "≤ N^{−0.9}" of Lemma 4⁺, D ≥ D₀/5, D ≥ ℓ₀ and
@@ -276,6 +326,10 @@ family {S ∖ T}: with probability ≥ 1 − e^{−s} there are no ⌈τ_j⌉ pa
 (i − j)τ_j elements, every kept S ∖ T contains one of them, say c, and the number of kept S ⊇ T ∪ {c} is
 bounded by the case j + 1. Union over the at most |Ω|^{i−1} sets T of each size j < i. ∎
 
+Convention for Lemma 4 and Lemma 4⁺: for c ∈ Ω (kept or not), "a triple (quadruple) of H′ through c" is a
+triple (quadruple) of H₀ through c whose other members are kept; "kept partners of c" is used in the same
+way.
+
 **Lemma 4 (the thinned system).** For N ≥ N\*, with probability ≥ 3/4 all of the following hold.
 (a) Every class d ∈ I has between D₀/2 and 2D₀ kept candidates; |Ω′| ≤ 4N·D₀.
 (b) No two distinct kept candidates (of equal or different classes) have a common point.
@@ -317,7 +371,7 @@ of H′ with c. ∎
 
 ## 5. Application of Theorem STT: proof of (S1)–(S3)
 
-In this section α = 1/200, k = 7·10⁷, a = 61 and ℓ₀ = ℓ₀(k, a) are as in §2, and
+In this section α = 1/200, k = 7·10⁷, ν = 61 and ℓ₀ = ℓ₀(k, ν) are as in §2, and
 **D := ⌊D₀/4⌋** (an integer; D ≥ D₀/5, D ≥ ℓ₀ and D ≥ N^{θ/2} for N ≥ N\*). For j ∈ {2, 3, 4},
 Δ_j(H′) := the maximum over c ∈ Ω′ of the number of elements of H′ of size j that contain c.
 Theorem STT needs the hypotheses (Q3) and (Q4) for conflicts of all sizes. Lemma 4 gives: (d) pair
@@ -343,7 +397,7 @@ the entries at t_i. The two relations are
 *Case I: (σ′_i)_i ≠ ±(σ_i)_i.* Two vectors of {±1}³ that are not parallel are linearly independent; so for
 some pair of indices the 2×2 minor is non-zero; given the pattern, the classes (≤ n³) and the third base
 point (≤ W), the other two base points are determined. ≤ n³W triples per pattern.
-*Case II: (σ′_i)_i = η·(σ_i)_i, η ∈ {±1}.* The signs of a relation sum to 0, so σ′_{c₂} = η·σ_{c₁}. η·(second relation)
+*Case II: (σ′_i)_i = ς·(σ_i)_i, ς ∈ {±1}.* The signs of a relation sum to 0, so σ′_{c₂} = ς·σ_{c₁}. ς·(second relation)
 − (first relation): σ_{c₁}·(q₂ − q₁) + Σ_i σ_i(δ′_i − δ_i)·e_i = 0. If δ′_i = δ_i for all i, then q₁ = q₂, against
 pt(c₁) ∩ pt(c₂) = ∅. Otherwise some e_i has a non-zero coefficient and is determined by the pattern and
 the other two classes: ≤ n² class triples; the first relation determines z₃ from z₁, z₂: ≤ W². ≤ n²W² per
@@ -356,7 +410,8 @@ probability ≤ 1/40. So the items (a)–(i) of Lemma 4 and Lemma 4⁺ hold toge
 the class f.*
 *(i) On the events (b), (e) and (f) of Lemma 4: for any two distinct kept candidates c₁, c₂ the number of kept
 x ∉ {c₁, c₂} such that x shares an element of H′ with c₁ and an element of H′ with c₂ is at most 7·10⁷.*
-("Quadruple of H′ through c": a quadruple of H₀ through c whose other members are kept, as in §4.)
+("Quadruple of H′ through c": a quadruple of H₀ through c whose other members are kept; this is the
+convention stated before Lemma 4.)
 
 *Proof.* We use (T2) of §4, η_N = N³/W ≤ 1.02·log N/C₁, n ≤ 2N, |Φ₀| ≤ 4.1N², D₀ = N^{1/60}.
 (h) Fix c and f ≠ d(c). Family: the triples R ∖ {c}, R ∈ H₀ a quadruple through c with a member in the class f.
@@ -401,8 +456,8 @@ set Ω′ only and use nothing of the present section, so there is no circularit
 Theorem STT is applied to Ω′ and H′ (its proof makes the lists equal, §A.3.1).
 
 **Lemma APP (the hypotheses of Theorem STT; proved).** *Let N ≥ N\* and let Ω′ satisfy Lemma 4(a)–(g) and
-Lemma 4⁺(h), (i). Then the star system V := Ω, K := ℤ, cl := d(·), cand := Ω′, classes := I, conf := H′
-satisfies the hypotheses of Theorem STT with k := 7·10⁷, a := 61, ℓ := D and α = 1/200. Hence there is
+Lemma 4⁺(h), (i). Then the star system V := Ω, 𝒦 := I, cl := d(·), cand := Ω′, classes := I, conf := H′
+satisfies the hypotheses of Theorem STT with k := 7·10⁷, ν := 61, ℓ := D and α = 1/200. Hence there is
 S ⊂ Ω′ with exactly one candidate of each class of I and no element of H′ (so none of H₀) as a subset.*
 
 *Proof.* Star system: H′ is a set of subsets of Ω′ of size 2, 3 or 4 with pairwise distinct classes
@@ -422,8 +477,8 @@ because C₁ ≥ 500·6·10⁴·66·e²/(αθ) (≈ 1.47·10¹⁰/(αθ)); the s
 (Q3): conflicts through c with another member in the class f: ≤ 100 pairs (Lemma 4(d)), ≤ 2·10⁴ triples
 (Lemma 4(f)), ≤ 6·10⁶ quadruples (h). f = d(c): none.
 (Q4): Lemma 4⁺(i) (c₁, c₂ ∈ Ω′ are kept and distinct).
-Theorem STT gives a good transversal s. Put S := s(I). Then S ⊂ Ω′, S has exactly one candidate of each
-class of I (s(d) ∈ list(d)), and S contains no element of H′, hence no element of H₀ (an element of H₀
+Theorem STT gives a good transversal ψ. Put S := ψ(I). Then S ⊂ Ω′, S has exactly one candidate of each
+class of I (ψ(d) ∈ list(d)), and S contains no element of H′, hence no element of H₀ (an element of H₀
 inside S ⊂ Ω′ is in H′). ∎
 
 By Lemma APP and Lemma 2, **B := pt(S)** satisfies (S1), (S2), (S3). Moreover B ⊂ pt(Ω′) = Q. ∎
@@ -546,22 +601,34 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
 
 ## 8. What is not verified by us
 
-1. **The proof of Theorem STT (Appendix A) and the application (§5).** One AI referee pass (an agent that
-   did not write the proof). Its verdict: "STT (§1–§8): correct. I re-derived every step of §2–§8,
-   including every family count for Lemma T, every expectation, every numerical condition (n1)–(n13) and
-   the count of §6.9. I found no gap and no false step." (these numbers are §A.2–§A.8 and §A.6.9 here) and,
-   for Lemma C, the items (h), (i) and Lemma APP: "correct after two minor fixes"; overall "correct after
-   the listed fixes; all fixes are minor". The fixes that concern the text are applied (change log). The
-   referee's probabilities: Theorem STT is true as stated: 97 %; the proof of Appendix A is correct up to
-   local repairs of constants: 93 %; §5 (Lemma C, Lemma 4⁺, Lemma APP) is correct up to constants: 93 %,
-   conditional on Lemma 3 and Lemma 4(a)–(g), which that referee read and did not derive again in full.
-   These are estimates of an AI agent. The tail bounds were checked by hand only; no computation can reach
-   the sizes at which the constants of the proof (γ = 10⁻², δ = 10⁻³, k = 7·10⁷) operate (§9). §A.9 was read
-   by that referee and not derived again. There was one referee pass only, and no human reader.
-2. **The assembly of this version.** Version 2 was assembled by an editing agent from two texts that were
-   refereed separately: version 1 (§0–§9 there) and the proof text of Theorem STT with its application.
-   **The assembled text as a whole was not refereed after the assembly.** The change log lists every
-   change against the two texts. The LaTeX version is a conversion by hand of this file.
+1. **The proof of Theorem STT (Appendix A) and the application (§5).** One AI referee pass on the proof text
+   (an agent that did not write the proof), before the assembly. Its verdict: "STT (§1–§8): correct. I
+   re-derived every step of §2–§8, including every family count for Lemma T, every expectation, every
+   numerical condition (n1)–(n13) and the count of §6.9. I found no gap and no false step." (these numbers
+   are §A.2–§A.8 and §A.6.9 here, and "Lemma T" there is (P4) here) and, for Lemma C, the items (h), (i) and
+   Lemma APP: "correct after two minor fixes"; overall "correct after the listed fixes; all fixes are
+   minor". One of the two fixes concerns this text and is applied (no trimming); the other concerns a
+   draft Lean statement. The referee's probabilities: Theorem STT is true as stated: 97 %; the proof of
+   Appendix A is correct up to local repairs of constants: 93 %; §5 (Lemma C, Lemma 4⁺, Lemma APP) is
+   correct up to constants: 93 %, conditional on Lemma 3 and Lemma 4(a)–(g), which that referee read and
+   did not derive again in full. These are estimates of an AI agent. The tail bounds were checked by hand
+   only; no computation can reach the sizes at which the constants of the proof (γ = 10⁻², δ = 10⁻³,
+   k = 7·10⁷) operate (§9). §A.9 was read by that referee and not derived again. No human reader.
+2. **The assembled text.** Version 2 was assembled by an editing agent from two texts that were refereed
+   separately: version 1 and the proof text of Theorem STT with its application. **Version 2 was then
+   refereed once as a whole** by a further AI referee, which compared it by program with the two source
+   texts, derived §5 and the interface between §1, §5 and Appendix A again, derived a part of Appendix A
+   again, and read all 28 pages of the PDF of version 2. Verdict: "Correct after the listed fixes. No fix
+   changes a statement, a constant or a proof step." It found "no error of the assembly" and no issue of
+   the kinds false step, gap or missing hypothesis. Its estimates: below 3 % that the assembly introduced
+   an error that breaks the proof; 96 % that §5 is correct as written, given Lemma 3 and Lemma 4(a)–(g);
+   **85 % that Theorem 1 is proved by the text as it stood, up to local repairs of constants**. In its
+   words, the remaining risk "is not in the assembly. It is in Appendix A (§A.6: one earlier referee pass;
+   I re-derived a part only) and in Lemma 3 and Lemma 5 (which I read and did not derive again in full)."
+   All fixes of that report are applied in version 2.1. **Version 2.1 itself was not refereed**: the
+   renamed letters and labels (rename table in the change log), Appendix B as copied here, and the new
+   sentences on other work were checked by the editing agent only, with program comparisons of the
+   markdown and LaTeX files. The LaTeX version is a conversion by hand of the markdown file.
 3. **The second route.** The proof of [DP, Theorem 1.16] was not verified by us in full; see version 1,
    §8, items 1–3. The present proof of Theorem 1 does not use that theorem.
 4. **§2–§4, §6, §7.** These sections are those of version 1, with the changes of the change log
@@ -588,20 +655,30 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
    the search: Google Scholar and MathSciNet were not available; arXiv full text is not searchable;
    Chen–Fang, "On a problem of Cilleruelo and Nathanson, II" (2022) was also read in full text: it
    concerns Problem 4.3 of [CN] (prescribed difference and sum functions) and has no statement on a_n.
-   Two further items were not read in full text (J.-H. Fang, J. Number Theory 260 (2024), 223–231:
-   abstract, introduction and main theorem only, on representation functions for sums; a survey of
-   Cilleruelo in Spanish, 2008: not obtained); unpublished or unindexed work cannot be excluded.
-   For Theorem STT **no novelty is claimed**: it is a special case of a published theorem (§1), and no
-   literature search was made for its direct proof.
-6. **Context statements of §0 and §1** (the statements quoted from [Lev], [CN], [Pol], [PVE], [AKS]; the
-   lower bound of [Maz], which is Lean-verified by its author and was not re-checked by us; the
-   equivalence with the Lean predicate; the statement of §1 that Theorem STT, with some α, follows from
-   [DP, Theorem 1.16]) were not checked by a referee of this file. The derivation of Theorem STT from the
-   cited theorem is a sketch of the project (one bipartite graph of stars, D := ⌊ℓ/2⌋); it is not written
-   out here and is not used.
+   Chen–Fang, Combinatorica 31 (2011), 691–696, and J.-H. Fang, SIAM J. Discrete Math. 34 (2020), 2448–2456,
+   were also read in full text: both concern prescribed representation functions (another problem of [CN])
+   and have no statement on a_n or t_n. Two items were read in part: J.-H. Fang, J. Number Theory 260 (2024),
+   223–231 (abstract, introduction and main theorem; on representation functions for sums), and the survey
+   of J. Cilleruelo, "Conjuntos de enteros con todas las diferencias distintas", La Gaceta de la RSME 11
+   (2008), no. 1, 151–171 (the section on perfect difference sets and the list of open problems, from a
+   poor copy; it gives the construction pair by pair and the density results of [CN], and has no statement
+   on t_n or a_n). Each item of the list of the search was read in full or in part; unpublished or unindexed work cannot be excluded.
+   A second reading of the sources of that search (a further AI agent, 2026-11-29; it read the sources in
+   full that the first search had read in part, and repeated the searches) did not change this result: no
+   source contains, implies or sketches a_n = o(n³) or n³/log n. It found the history that §0 now gives ([Er80], [Hall] through [AM], the greedy sequence of Erdős) and the note of `memoatwit` quoted in §0.
+   For Theorem STT **no novelty is claimed**: it is, up to the value of the constant α, a special case of a
+   published theorem (§1, Appendix B), its proof is the method of [DP], and no literature search was made
+   for its direct proof.
+6. **Statements on other work.** The statements quoted from [Er80], [Lev], [CN], [Pol], [PVE], [AKS] were
+   read in the papers by AI agents (the last by the agent of the second reading); [Hall] (Theorem 3.1, Lemma 3.1) was read after that, by the coordinating agent and, for these two statements, by the editing agent. The lower bound of [LB]: the referee of version 2 opened the description of
+   that repository (statement, constant, range of B, dates); the Lean proof was not built or re-checked by
+   us. The equivalence with the Lean predicate of §0 was not checked by a referee. The relation of Theorem
+   STT to [DP, Theorem 1.16] (§1, Appendix B) and the comparison of the proof of Appendix A with the proof
+   of [DP] were written out and checked by one AI referee, which read the statement and the definitions
+   of [DP] and the parts of its proof named in §1; it did not check the proof of [DP, Theorem 1.16].
 7. **No formal proof.** There is no Lean proof of Theorem 1 and none of Theorem STT. A formalization is in
-   progress. The Lean file of the repository proves the classical bound a_n ≤ 16·n³ only. No human
-   mathematician has read this text.
+   progress (see the README of the repository). The Lean file of the repository proves the classical
+   bound a_n ≤ 16·n³ only. No human mathematician has read this text.
 
 ## 9. Numerical tests (programs of AI agents; nothing here is a proof)
 
@@ -609,16 +686,20 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
   then exact verification that does not use H′ ((S1)–(S3), Sidon, coverage of [1, 2N_j], max A_j ≤ 3P_j, (R5)):
   4 runs, 6 or 7 stages, up to N = 512 and |A| = 1698: all checks passed.
 - Existence of transversals beyond counting (a program of the author agent, not in this repository): six nested stages N = 16 … 512 at
-  conflict ratio (4n|Φ| + 8n³)/P = 12; first-stage threshold of a random sequential choice at
+  conflict ratio (4n|Φ₀| + 8n³)/P = 12; first-stage threshold of a random sequential choice at
   conflict ratio ≈ 1.6·log P, i.e. P ≈ 12.6·N³/log N, for N = 16 … 256.
 - The invariant: max_{u≠0} r_A(u)/N between 18 and 40 in all runs, not growing with N.
 - The round of Appendix A, program of the author of the proof (`tests/stt_sim.c`): random star systems,
-  the round of §A.5 exactly, then a greedy completion. In the 21 of 24 runs in which the completion did
-  not get stuck, the final choice had one candidate for each class and contained 0 of the original
-  conflicts; the completion got stuck in 3 runs with initial weight ω₀ = 2. The mean list size and the
-  mean weight follow the first-order formulas of §A.9; the fluctuations have the size that the tail
-  bounds give. At these sizes (ε between 0.1 and 0.2) the maximal weight does not follow the schedule,
-  and in most rounds some class has fewer survivors than the schedule wants.
+  the round of §A.5 exactly, then a greedy completion. The author reports 24 runs: in the 21 runs in which
+  the completion did not get stuck, the final choice had one candidate for each class and contained 0 of
+  the original conflicts; the completion got stuck in 3 runs with initial weight ω₀ = 2. **Raw outputs
+  exist for 5 complete runs** (and for one run that was cut) in `tests/reference/`; in these 5 runs the
+  completion did not get stuck and 0 original conflicts were inside the final choice. The other runs,
+  among them the 3 stuck runs, have no saved output; their numbers come from the report of the author
+  only. Also from that report only: the mean list size and the mean weight follow the first-order
+  formulas of §A.9, and the fluctuations have the size that the tail bounds give. At these sizes (ε
+  between 0.1 and 0.2) the maximal weight does not follow the schedule, and in most rounds some class has
+  fewer survivors than the schedule wants. Two more runs of this repository are in `tests/output/`.
 - The round of Appendix A, independent program of the referee (`tests/ref_sim.py`): the expectation
   identities of §A.6.1, §A.6.3–§A.6.4, §A.6.8 agree with Monte Carlo totals within sampling error; the
   deterministic inequalities (the inequality behind (A6.2), Lemma R0(c), the invariants (J1), (J2)) had
@@ -636,15 +717,18 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
 
 ### A.1 Conventions and notation of this appendix
 
-This appendix proves Theorem STT of §1. log = natural logarithm. All sets are finite.
-**The notation of this appendix is local.** The letters A, B, D, E, G, I, K, L, M, N, P, Q, S, T, U, X, Y, Z
-and λ, ω, κ, θ, ε, γ, δ, µ, τ, p, s, m, h, t are used with the meanings that are defined here. These are not
-the meanings of §0–§9 (examples: here L(d) is a list of candidates, P(c) is a set of pair partners, p = ε/λ,
-ε = ℓ^{−1/3}, θ = κ + γε, T is a number of rounds or a set, s is a number or a candidate, and Claim A, Claim B
-are statements). The two parts of the text were written and refereed separately; the notation was not
-unified, so that this appendix stays equal to the refereed text. The tools (P1)–(P4) below are for
-coordinates with unequal probabilities; (T1), (T2) and Lemma T of §4 are the forms with equal
-probabilities that §4–§6 use. The equation numbers (A3.1), (A6.1)–(A6.4) are those of this appendix.
+This appendix proves Theorem STT of §1. log = natural logarithm. All sets are finite. 𝔖, V, 𝒦, cl, cand,
+classes, conf, list, k, ν, ℓ, α, ψ are those of §1; the candidates are called c, c′, x, y (and y′).
+**Some letters have another meaning here than in §0–§9.** They are: A (a set of live conflicts), B_T (an
+event), D^{(i)} (a count), E (the set of coordinates), G, I (an index set), L (lists), M and m (the chosen
+candidates), N (a set of candidates or a count), P(c) (the pair partners of c), Q (a set), S, S_ι (subsets
+of E), S¹, S² (counts), T (a set, or the number of rounds), U (the unserved classes), X, Y, Z (random
+quantities); λ (list size), ω (weight cap), κ = εω, θ = κ + γε, ε = ℓ^{−1/3}, γ = 1/100, δ = 1/1000, µ, τ,
+p = ε/λ, h, t, and the conditions (n1)–(n13). Claim A and Claim B are statements. The letter s is a
+number in both parts (the parameter of the tail bounds; here s = (4ν + 4)·log ℓ + 7). The tools
+(P1)–(P4) below are for coordinates with unequal probabilities; (T1), (T2) and Lemma T of §4 are the forms
+with equal probabilities that §4–§6 use. The equation numbers (A3.1), (A6.1)–(A6.4) are those of this
+appendix. In version 2.1 some letters of this appendix were changed (rename table in the change log).
 
 ### A.2 Tools
 
@@ -700,16 +784,16 @@ Lemma, no correlation inequality.
 
 ### A.3 Reduction, states, live conflicts
 
-Fix k ≥ 1, a ≥ 1, a star system S and ℓ with (Q0)–(Q4), α := 1/200, and ℓ ≥ ℓ₀ (ℓ₀ is fixed in §A.4.2).
+Fix k ≥ 1, ν ≥ 1, a star system 𝔖 and ℓ with (Q0)–(Q4), α := 1/200, and ℓ ≥ ℓ₀ (ℓ₀ is fixed in §A.4.2).
 
 #### A.3.1 The trimmed system
 For every d ∈ classes choose L₀(d) ⊂ list(d) with |L₀(d)| = ℓ exactly. 𝓛₀ := ⋃_{d∈classes} L₀(d).
 conf₀ := {R ∈ conf : R ⊂ 𝓛₀}.
 
-**Lemma D1.** If s(d) ∈ L₀(d) for all d ∈ classes and no R ∈ conf₀ is a subset of s(classes), then s is a
-good transversal of S. *Proof.* A conflict R ⊂ s(classes) ⊂ 𝓛₀ is in conf₀. ∎
+**Lemma D1.** If ψ(d) ∈ L₀(d) for all d ∈ classes and no R ∈ conf₀ is a subset of ψ(classes), then ψ is a
+good transversal of 𝔖. *Proof.* A conflict R ⊂ ψ(classes) ⊂ 𝓛₀ is in conf₀. ∎
 
-All quantities deg, codeg, classDeg, commonDeg of S are upper bounds for the same quantities computed
+All quantities deg, codeg, classDeg, commonDeg of 𝔖 are upper bounds for the same quantities computed
 with conf₀ in place of conf. From now on "conflict" means an element of conf₀.
 
 #### A.3.2 States
@@ -733,7 +817,7 @@ For c ∈ 𝓛 and j ∈ {2, 3, 4}: 𝓡_j(c) := {R ∈ 𝓡 : c ∈ res(R), |re
 
   w(c) := d₂(c)/λ + 2·d₃(c)/λ² + 3·d₄(c)/λ³.
 
-P(c) := {s ∈ 𝓛 : res(R) = {c, s} for some R ∈ 𝓡} (the *pair partners* of c). |P(c)| ≤ d₂(c).
+P(c) := {y ∈ 𝓛 : res(R) = {c, y} for some R ∈ 𝓡} (the *pair partners* of c). |P(c)| ≤ d₂(c).
 Note: two live conflicts can have the same residue; d_j counts live conflicts (with this multiplicity),
 P(c) is a set.
 
@@ -744,12 +828,12 @@ Consequences of (J3), used all the time: for every c ∈ 𝓛
 #### A.3.3 The local bounds
 **Lemma D3.** In every state, for listed candidates:
 - (K2) for distinct c, c′: #{R ∈ 𝓡 : c, c′ ∈ R} ≤ k; the same for three distinct candidates;
-- (K3) for s ∈ 𝓛 and a class f: #{R ∈ 𝓡 : s ∈ R, R has a member ≠ s in L₀(f)} ≤ k; in particular
-  #{c ∈ L(f) : s ∈ P(c)} ≤ k;
+- (K3) for y ∈ 𝓛 and a class f: #{R ∈ 𝓡 : y ∈ R, R has a member ≠ y in L₀(f)} ≤ k; in particular
+  #{c ∈ L(f) : y ∈ P(c)} ≤ k;
 - (K4) for distinct c₁, c₂: #{x ∈ 𝓛 ∖ {c₁, c₂} : some R ∈ 𝓡 contains c₁, x and some R′ ∈ 𝓡 contains c₂, x} ≤ k.
 
 *Proof.* 𝓡 ⊂ conf₀ ⊂ conf, so these are (Q2), (Q3), (Q4). For the last claim of (K3): each c ∈ L(f) with
-s ∈ P(c) gives a live conflict R_c ∋ s, c; a conflict has at most one member in L₀(f), so c ↦ R_c is injective. ∎
+y ∈ P(c) gives a live conflict R_c ∋ y, c; a conflict has at most one member in L₀(f), so c ↦ R_c is injective. ∎
 
 #### A.3.4 The initial state
 U := classes, m empty, L := L₀, λ := ℓ, ω₀ := 6α·log ℓ. (J1), (J2): conflicts have ≥ 2 elements and M = ∅.
@@ -762,29 +846,29 @@ w(c) ≤ (1 + 2 + 3)·α·log ℓ = ω₀.
 #### A.4.1 Constants
 α := 1/200. γ := 1/100. δ := 1/1000. Given ℓ:
 
-  ε := ℓ^{−1/3},  ω₀ := 6α·log ℓ = 0.03·log ℓ,  s := (4a + 4)·log ℓ + 7.
+  ε := ℓ^{−1/3},  ω₀ := 6α·log ℓ = 0.03·log ℓ,  s := (4ν + 4)·log ℓ + 7.
 
 Schedule: λ₀ := ℓ; for i ≥ 0: ω_{i+1} := ω_i·(1 − ε/2), κ_i := ε·ω_i, θ_i := κ_i + γε, λ_{i+1} := ⌈λ_i·(1 − θ_i)⌉.
 T := the least i ≥ 0 with ω_i ≤ 1/8.
 
 #### A.4.2 The conditions on ℓ
-ℓ₀ = ℓ₀(k, a) is any integer such that for all ℓ ≥ ℓ₀ (each holds for all large ℓ, because ε = ℓ^{−1/3} and
-ω₀, s = O_a(log ℓ)):
-- (E1) 10⁷·k²·(1 + ω₀)³·s³·ε ≤ 1;
-- (E2) ε·ℓ^{3/4} ≥ 10¹⁰·k²·(1 + ω₀)·s⁴;
-- (E3) ℓ^{0.13} ≥ 2·(1 + 8ω₀)^{0.04}.
+ℓ₀ = ℓ₀(k, ν) is any integer such that for all ℓ ≥ ℓ₀ (each holds for all large ℓ, because ε = ℓ^{−1/3} and
+ω₀, s = O_ν(log ℓ)):
+- (L1) 10⁷·k²·(1 + ω₀)³·s³·ε ≤ 1;
+- (L2) ε·ℓ^{3/4} ≥ 10¹⁰·k²·(1 + ω₀)·s⁴;
+- (L3) ℓ^{0.13} ≥ 2·(1 + 8ω₀)^{0.04}.
 
 #### A.4.3 Lemma S (schedule)
 *For ℓ ≥ ℓ₀: (a) ω_i ≤ ω₀ for all i, and ω_i > 1/8 for i < T, ω_T ≤ 1/8; (b) θ_i ≤ 10⁻⁷ for all i;
 (c) ℓ^{3/4} ≤ λ_i ≤ ℓ for all i ≤ T; (d) ελ_i ≥ 10¹⁰·k²·(1 + ω₀)·s⁴ for all i ≤ T; in particular λ_i ≥ 10¹⁰k².*
 
-*Proof.* (a) is the definition (T is finite because ω_i → 0). (b) θ_i ≤ ε(ω₀ + 1) ≤ 10⁻⁷ by (E1) (k, s ≥ 1).
+*Proof.* (a) is the definition (T is finite because ω_i → 0). (b) θ_i ≤ ε(ω₀ + 1) ≤ 10⁻⁷ by (L1) (k, s ≥ 1).
 (c) λ_{i+1} ≤ λ_i as θ_i ≥ 0 and λ_i is an integer. Lower bound: λ_{i+1} ≥ λ_i(1 − θ_i) ≥ λ_i·e^{−2θ_i} (1 − x ≥ e^{−2x}
 for 0 ≤ x ≤ 1/2). So λ_i ≥ ℓ·exp(−2Σ_{r<i} θ_r) and for i ≤ T
   2·Σ_{r<i} θ_r ≤ 2ε·Σ_{r≥0} ω_r + 2γε·T = 4ω₀ + 2γεT   (Σ_r ω_r = ω₀·Σ_r (1 − ε/2)^r = 2ω₀/ε).
 If T ≥ 1: ω_{T−1} > 1/8 gives 1/(8ω₀) < (1 − ε/2)^{T−1} ≤ e^{−ε(T−1)/2}, so εT < 2·log(8ω₀) + ε. Hence
   λ_i ≥ ℓ·e^{−4ω₀}·(8ω₀)^{−4γ}·e^{−2γε} ≥ ℓ^{1 − 24α}·(1 + 8ω₀)^{−0.04}/2 = ℓ^{0.88}·(1 + 8ω₀)^{−0.04}/2 ≥ ℓ^{3/4}
-by (E3). If T = 0 there is nothing to show. (d) from (c) and (E2); ε ≤ 1. ∎
+by (L3). If T = 0 there is nothing to show. (d) from (c) and (L2); ε ≤ 1. ∎
 
 
 ### A.5 The round: construction and deterministic part
@@ -802,7 +886,7 @@ E := 𝓛 × {sel, coin}. For c ∈ 𝓛: Sel(c) := ξ_{(c,sel)} with probabilit
 
   ρ_c := κ − p·|P(c)|.
 
-0 ≤ ρ_c ≤ κ ≤ 1: p·|P(c)| ≤ p·d₂(c) ≤ (ε/λ)·ωλ = κ by (A3.1). |E| = 2|𝓛| ≤ 2·ℓ^a·ℓ.
+0 ≤ ρ_c ≤ κ ≤ 1: p·|P(c)| ≤ p·d₂(c) ≤ (ε/λ)·ωλ = κ by (A3.1). |E| = 2|𝓛| ≤ 2·ℓ^ν·ℓ.
 "Selected" for a set of candidates refers to the Sel-coordinates. Sel := {c : Sel(c) = 1}.
 
 #### A.5.2 Definitions (functions of the outcome)
@@ -856,7 +940,7 @@ same constant k. (iii) Killing is "wasteful": blocked refers to Sel, not to M′
 
 Setting of §A.5 and (RC). All failure probabilities are ≤ (number of elementary events)·e^{−s}; the
 elementary events are counted in §A.6.9. Numerical conditions are marked (n1)–(n13) and are verified in
-§A.6.10 from (RC). K := k² + k ≤ 2k².
+§A.6.10 from (RC). k₂ := k² + k ≤ 2k².
 
 #### A.6.1 (A) Lists
 **Claim A.** For every class d ∈ U, except on elementary events: #{c ∈ L(d) : c killed} ≤ λ(κ + γε); hence
@@ -865,17 +949,17 @@ elementary events are counted in §A.6.9. Numerical conditions are marked (n1)�
 A killed c ∈ L(d) has Z_c = 1, or a selected pair partner, or is blocked by some R with |res(R)| ≥ 3. So
 #killed ≤ Y₁ + Y₂ with
 
-  Y₁ := Σ_{c∈L(d)} Z_c + Σ_{s∈𝓛} a_s·Sel(s),  a_s := #{c ∈ L(d) : s ∈ P(c)},
+  Y₁ := Σ_{c∈L(d)} Z_c + Σ_{y∈𝓛} a_y·Sel(y),  a_y := #{c ∈ L(d) : y ∈ P(c)},
   Y₂ := #{(c, R) : c ∈ L(d), R ∈ 𝓡₃(c) ∪ 𝓡₄(c), res(R) ∖ {c} ⊂ Sel}.
 
-*Y₁.* Weights: 0 ≤ a_s ≤ k by (K3); b := k. E Y₁ = Σ_{c∈L(d)} (ρ_c + p|P(c)|) = κλ **exactly**
-(Σ_s a_s = Σ_{c∈L(d)} |P(c)|). (P1) with µ⁺ := κλ and t := γελ/2:
+*Y₁.* Weights: 0 ≤ a_y ≤ k by (K3); b := k. E Y₁ = Σ_{c∈L(d)} (ρ_c + p|P(c)|) = κλ **exactly**
+(Σ_y a_y = Σ_{c∈L(d)} |P(c)|). (P1) with µ⁺ := κλ and t := γελ/2:
 exponent t²/(2k(κλ + t/3)) = γ²ελ/(8k(ω + γ/6)) ≥ γ²ελ/(8k(ω₀ + 1)) ≥ s by (n4). So Y₁ ≤ κλ + γελ/2 except on one elementary event.
 
 *Y₂, residues of size 3.* Family: index (c, R) with c ∈ L(d), R ∈ 𝓡₃(c); set res(R) ∖ {c} (a 2-set of
-Sel-coordinates). Multiplicity: a 2-set {s, s′} occurs for ≤ k indices (R ⊃ {s, s′}, (K2); R determines c).
-µ(∅) = p²·Σ_{c∈L(d)} d₃(c) ≤ p²·λ·ωλ²/2 = ε²ωλ/2 =: µ₀. µ({s}) = p·#{(c, R) : s ∈ R} ≤ p·k =: µ₁ by (K3) (R is a
-live conflict through s with another member in L(d); R determines c). By (n5) e²µ₁ ≤ s, so τ₁ = s. (P4), i = 2:
+Sel-coordinates). Multiplicity: a 2-set {y, y′} occurs for ≤ k indices (R ⊃ {y, y′}, (K2); R determines c).
+µ(∅) = p²·Σ_{c∈L(d)} d₃(c) ≤ p²·λ·ωλ²/2 = ε²ωλ/2 =: µ₀. µ({y}) = p·#{(c, R) : y ∈ R} ≤ p·k =: µ₁ by (K3) (R is a
+live conflict through y with another member in L(d); R determines c). By (n5) e²µ₁ ≤ s, so τ₁ = s. (P4), i = 2:
 count ≤ 2k·max(e²ε²ωλ/2, s)·s ≤ γελ/4 by (n5).
 
 *Y₂, residues of size 4.* Family: (c, R), c ∈ L(d), R ∈ 𝓡₄(c); set res(R) ∖ {c} (a 3-set). Multiplicity ≤ k.
@@ -903,15 +987,15 @@ By (A3.1): (j − 1)·d ≤ ωλ^{j−1}.
 #### A.6.3 (B-i): causes and the deterministic inequality
 A **cause** for R ∈ A is one of
 - (z, c′) with c′ ∈ 𝓞(R); variable Z_{c′}; *true* if Z_{c′} = 1;
-- (b, c′, s) with c′ ∈ 𝓞(R), s ∈ P(c′), s ≠ c; variable Sel(s); *true* if Sel(s) = 1;
-- (u, c′, s) with c′ ∈ 𝓞(R), s ∈ L(cl(c′)) (s = c′ allowed); variable Sel(s); *true* if Sel(s) = 1;
+- (b, c′, y) with c′ ∈ 𝓞(R), y ∈ P(c′), y ≠ c; variable Sel(y); *true* if Sel(y) = 1;
+- (u, c′, y) with c′ ∈ 𝓞(R), y ∈ L(cl(c′)) (y = c′ allowed); variable Sel(y); *true* if Sel(y) = 1;
   *effective* if moreover the class cl(c′) is clean.
 
-(The condition s ≠ c in the causes of type b is necessary: for j = 2 the coefficient of Sel(c) would be
+(The condition y ≠ c in the causes of type b is necessary: for j = 2 the coefficient of Sel(c) would be
 d₂(c), which is not bounded by k².)
 
-A true cause (z, c′) or (b, c′, s) implies that c′ is killed (in the second case c′ is blocked by the live
-conflict with residue {c′, s}). An effective cause (u, c′, s) implies that cl(c′) is clean. Let m_R be the
+A true cause (z, c′) or (b, c′, y) implies that c′ is killed (in the second case c′ is blocked by the live
+conflict with residue {c′, y}). An effective cause (u, c′, y) implies that cl(c′) is clean. Let m_R be the
 number of true causes of the types z, b plus the number of effective causes of type u, and m°_R ≥ m_R
 the number of all true causes for R. Then, since 1[m ≥ 1] ≥ m − C(m, 2) for integers m ≥ 0:
 
@@ -919,25 +1003,25 @@ the number of all true causes for R. Then, since 1[m ≥ 1] ≥ m − C(m, 2) fo
 
 *The first sum.* Σ_R m_R = Y^z + Y^b + Y^u_eff with
   Y^z := Σ_{c′∈N} g(c′)·Z_{c′},
-  Y^b := Σ_{s∈𝓛, s≠c} h(s)·Sel(s),  h(s) := Σ_{c′∈N : s∈P(c′)} g(c′),
+  Y^b := Σ_{y∈𝓛, y≠c} h(y)·Sel(y),  h(y) := Σ_{c′∈N : y∈P(c′)} g(c′),
   Y^u_eff := Σ_{f∈U} G(f)·1[f clean]
-(for clean f exactly one s ∈ L(f) is selected, so each R with a member c′ in L(f) has exactly one
-effective cause (u, c′, s)). For a class f let n_f := |L(f) ∩ Sel| and β_f := #{s ∈ L(f) ∩ Sel : s blocked}.
+(for clean f exactly one y ∈ L(f) is selected, so each R with a member c′ in L(f) has exactly one
+effective cause (u, c′, y)). For a class f let n_f := |L(f) ∩ Sel| and β_f := #{y ∈ L(f) ∩ Sel : y blocked}.
 Then 1[f clean] ≥ n_f − n_f(n_f − 1) − β_f (n_f = 0: 0 ≥ 0; n_f = 1: equality; n_f ≥ 2: the right side is ≤ 0).
 So Y^u_eff ≥ Y^u − Dist₁ − Dist₂ with
-  Y^u := Σ_{s∈𝓛} G(cl(s))·Sel(s),  Dist₁ := Σ_f G(f)·n_f(n_f − 1),  Dist₂ := Σ_f G(f)·β_f.
+  Y^u := Σ_{y∈𝓛} G(cl(y))·Sel(y),  Dist₁ := Σ_f G(f)·n_f(n_f − 1),  Dist₂ := Σ_f G(f)·β_f.
 
 *The second sum.* C(m°_R, 2) is the number of unordered pairs of distinct true causes for R. Two distinct
-causes for the same R have the same variable only in the cases {(b, c′, s), (b, c″, s)} with c′ ≠ c″, and
-{(b, c′, s), (u, c″, s)} (then c″ ≠ c′, because s ∈ P(c′) is in another class than c′). Call these pairs
+causes for the same R have the same variable only in the cases {(b, c′, y), (b, c″, y)} with c′ ≠ c″, and
+{(b, c′, y), (u, c″, y)} (then c″ ≠ c′, because y ∈ P(c′) is in another class than c′). Call these pairs
 *degenerate*, the others *proper*. Deg := the number of (R, degenerate pair of true causes);
 Over := the number of (R, proper pair of true causes).
 
 **Lemma R3 (deterministic).** For every outcome: X_j(c) ≥ Y − Dist₁ − Dist₂ − Deg − Over, where
-Y := Y^z + Y^b + Y^u is a linear form in the independent coordinates with coefficients in [0, K]:
-the coefficient of Z_{c′} is g(c′) ≤ k, the coefficient of Sel(s) is h(s)·1[s ≠ c] + G(cl(s)) ≤ k² + k.
+Y := Y^z + Y^b + Y^u is a linear form in the independent coordinates with coefficients in [0, k₂]:
+the coefficient of Z_{c′} is g(c′) ≤ k, the coefficient of Sel(y) is h(y)·1[y ≠ c] + G(cl(y)) ≤ k² + k.
 
-(h(s) ≤ k·#{c′ ∈ N : s ∈ P(c′)} ≤ k·k: such a c′ shares a live conflict with c and one with s, c ≠ s: (K4).)
+(h(y) ≤ k·#{c′ ∈ N : y ∈ P(c′)} ≤ k·k: such a c′ shares a live conflict with c and one with y, c ≠ y: (K4).)
 
 #### A.6.4 (B-i): the expectation of Y
 E Y^z + E Y^b = Σ_{c′∈N} g(c′)·(ρ_{c′} + p·|P(c′) ∖ {c}|) ∈ [(κ − p)·(j − 1)d, κ·(j − 1)d], because
@@ -945,7 +1029,7 @@ E Y^z + E Y^b = Σ_{c′∈N} g(c′)·(ρ_{c′} + p·|P(c′) ∖ {c}|) ∈ [(
 
   (j − 1)·d·(κ + ε − p) ≤ E Y ≤ (j − 1)·d·(κ + ε) ≤ ε(ω + 1)·ωλ^{j−1} =: µ⁺.   (A6.3)
 
-(P2) with b := K, t := δεωλ^{j−1}: exponent t²/(2Kµ⁺) = δ²·εωλ^{j−1}/(2K(ω + 1)) ≥ δ²ελ/(18K) ≥ s by ω > 1/8
+(P2) with b := k₂, t := δεωλ^{j−1}: exponent t²/(2k₂µ⁺) = δ²·εωλ^{j−1}/(2k₂(ω + 1)) ≥ δ²ελ/(18k₂) ≥ s by ω > 1/8
 (ω/(ω + 1) ≥ 1/9) and (n7). So Y ≥ E Y − δεωλ^{j−1} except on one elementary event. And
 (j − 1)·d·p ≤ ωλ^{j−1}·ε/λ ≤ δεωλ^{j−1} by (n3). Hence
 
@@ -953,26 +1037,26 @@ E Y^z + E Y^b = Σ_{c′∈N} g(c′)·(ρ_{c′} + p·|P(c′) ∖ {c}|) ∈ [(
 
 #### A.6.5 (B-i): Dist₁ (two selected candidates in one class)
 Dist₁ = Σ_f 2G(f)·#{2-subsets of L(f) ∩ Sel}. Family: index (f, Q, r) with Q ⊂ L(f), |Q| = 2, 1 ≤ r ≤ 2G(f); set Q.
-Multiplicity m := 2k. µ(∅) = Σ_f 2G(f)·C(λ, 2)·p² ≤ ε²·Σ_f G(f) ≤ ε²ωλ^{j−1} =: µ₀. µ({s}) = 2G(cl s)(λ − 1)p ≤ 2kε =: µ₁;
+Multiplicity m := 2k. µ(∅) = Σ_f 2G(f)·C(λ, 2)·p² ≤ ε²·Σ_f G(f) ≤ ε²ωλ^{j−1} =: µ₀. µ({y}) = 2G(cl(y))(λ − 1)p ≤ 2kε =: µ₁;
 τ₁ = s by (n10). (P4), i = 2: Dist₁ ≤ 2k·2·max(e²ε²ωλ^{j−1}, s)·s ≤ δ·εωλ^{j−1} by (n10).
 
 #### A.6.6 (B-i): Dist₂ (a selected candidate that is blocked)
-A selected blocked s has a live R′ with s ∈ res(R′) ⊂ Sel. So Dist₂ ≤ Σ_{i=2}^{4} D^{(i)},
-D^{(i)} := Σ_{s∈𝓛} G(cl s)·#{R′ ∈ 𝓡_i(s) : res(R′) ⊂ Sel}. Family for fixed i: index (s, R′, r) with s ∈ 𝓛,
-R′ ∈ 𝓡_i(s), 1 ≤ r ≤ G(cl s); set res(R′) (an i-set of Sel-coordinates).
-- Multiplicity: for an i-set Q, #{(s, R′, r)} ≤ Σ_{s∈Q} k·#{R′ : res(R′) = Q} ≤ i·k·k (K2). m := i·k².
-- µ(∅) = p^i·Σ_s G(cl s)·d_i(s) ≤ p^i·(ωλ^{i−1}/(i − 1))·λ·Σ_f G(f) ≤ ε^i·ω·(j − 1)d ≤ ε²ω²λ^{j−1} =: µ₀
-  (by (A3.1) for s, by Σ_{s∈𝓛} G(cl s) = λ·Σ_f G(f), and (A6.1)).
-- µ({x}) = p^{i−1}·Σ_{R′∈𝓡_i(x)} Σ_{s∈res(R′)} G(cl s) ≤ p^{i−1}·d_i(x)·i·k ≤ ε^{i−1}·ω·k·i/(i − 1) ≤ 2kεω =: µ₁.
+A selected blocked y has a live R′ with y ∈ res(R′) ⊂ Sel. So Dist₂ ≤ Σ_{i=2}^{4} D^{(i)},
+D^{(i)} := Σ_{y∈𝓛} G(cl(y))·#{R′ ∈ 𝓡_i(y) : res(R′) ⊂ Sel}. Family for fixed i: index (y, R′, r) with y ∈ 𝓛,
+R′ ∈ 𝓡_i(y), 1 ≤ r ≤ G(cl(y)); set res(R′) (an i-set of Sel-coordinates).
+- Multiplicity: for an i-set Q, #{(y, R′, r)} ≤ Σ_{y∈Q} k·#{R′ : res(R′) = Q} ≤ i·k·k (K2). m := i·k².
+- µ(∅) = p^i·Σ_y G(cl(y))·d_i(y) ≤ p^i·(ωλ^{i−1}/(i − 1))·λ·Σ_f G(f) ≤ ε^i·ω·(j − 1)d ≤ ε²ω²λ^{j−1} =: µ₀
+  (by (A3.1) for y, by Σ_{y∈𝓛} G(cl(y)) = λ·Σ_f G(f), and (A6.1)).
+- µ({x}) = p^{i−1}·Σ_{R′∈𝓡_i(x)} Σ_{y∈res(R′)} G(cl(y)) ≤ p^{i−1}·d_i(x)·i·k ≤ ε^{i−1}·ω·k·i/(i − 1) ≤ 2kεω =: µ₁.
 - |T| = 2 (i ≥ 3): µ(T) ≤ p^{i−2}·k·i·k ≤ 4k²p =: µ₂ (K2). |T| = 3 (i = 4): µ(T) ≤ p·k·4k = 4k²p =: µ₃.
 - τ₁ = τ₂ = τ₃ = s by (n11).
 (P4): D^{(i)} ≤ i·k²·i!·max(e²ε²ω²λ^{j−1}, s)·s^{i−1}, so
 Dist₂ ≤ (4 + 18 + 96)·k²·max(e²ε²ω²λ^{j−1}, s)·s³ ≤ δ·εωλ^{j−1} by (n11).
 
 #### A.6.7 (B-i): Deg and Over (two causes for one conflict)
-*Deg.* Deg = Σ_{s≠c} q(s)·Sel(s), q(s) := #{(R, degenerate pair with variable Sel(s))}. For one R there are
-at most C(3, 2) + 3·2 = 9 degenerate pairs with a given s, and R must have a member in P(s): q(s) ≤ 9k² =: b
-((K4), (K2), as for h(s)). Σ_s q(s) ≤ Σ_R (Σ_{c′≠c″} |P(c′) ∩ P(c″)| + Σ_{(c′,c″), c′≠c″} |P(c′) ∩ L(cl c″)|) ≤ d·(3k + 6k)
+*Deg.* Deg = Σ_{y≠c} q(y)·Sel(y), q(y) := #{(R, degenerate pair with variable Sel(y))}. For one R there are
+at most C(3, 2) + 3·2 = 9 degenerate pairs with a given y, and R must have a member in P(y): q(y) ≤ 9k² =: b
+((K4), (K2), as for h(y)). Σ_y q(y) ≤ Σ_R (Σ_{c′≠c″} |P(c′) ∩ P(c″)| + Σ_{(c′,c″), c′≠c″} |P(c′) ∩ L(cl(c″))|) ≤ d·(3k + 6k)
 by (K4) and (K3). So E Deg ≤ 9k·d·ε/λ ≤ 9kεωλ^{j−2} =: µ⁺. (P1′) with t := max(µ⁺, 8bs/3):
 Deg ≤ 2µ⁺ + 24k²s ≤ δ·εωλ^{j−1} by (n12), except on one elementary event. (For j = 2: Deg = 0.)
 
@@ -981,8 +1065,8 @@ variables (a 2-subset of E). For R ∈ A let σ_R := Σ over the causes e of R o
 σ_R ≤ (j − 1)·κ [type z: ρ ≤ κ] + (j − 1)·κ [type b: p|P(c′)| ≤ κ] + (j − 1)·ε [type u: λp] ≤ 6κ + 3ε ≤ 6ε(1 + ω).
 - µ(∅) ≤ Σ_R σ_R²/2 ≤ 18ε²(1 + ω)²·d ≤ 18ε²(1 + ω)²·ωλ^{j−1} =: µ₀.
 - µ({v}) for one variable v: the number of (R, e) with e a cause for R with variable v is ≤ k if v = Z_{c′}
-  (g(c′) ≤ k), and ≤ k² + k if v = Sel(s) (type b: c′ ∈ N ∩ P(s), ≤ k choices by (K4), then ≤ k conflicts R by (K2);
-  type u: the R ∈ A with a member in L(cl s), ≤ k by (K3), and c′ is determined). For each (R, e) the other
+  (g(c′) ≤ k), and ≤ k² + k if v = Sel(y) (type b: c′ ∈ N ∩ P(y), ≤ k choices by (K4), then ≤ k conflicts R by (K2);
+  type u: the R ∈ A with a member in L(cl(y)), ≤ k by (K3), and c′ is determined). For each (R, e) the other
   cause contributes ≤ σ_R. So µ({v}) ≤ (k² + k)·6ε(1 + ω) ≤ 12k²ε(1 + ω) =: µ₁; τ₁ = s by (n13).
 - Multiplicity: for variables v ≠ v′: ≤ (k² + k) pairs (R, e) for v; in R at most 4 causes have the variable
   v′ (one of type z; or ≤ 3 of type b and ≤ 1 of type u). m := 8k².
@@ -999,33 +1083,33 @@ exponent ≥ δ²·εωλ^{j−1}/(2k(1 + δ/3)) ≥ δ²ελ/(24k) ≥ s by ω 
 S²₄ ≤ 2k·max(e²ε²ωλ, s)·s ≤ δ·εωλ by (n9). ∎
 
 #### A.6.9 Count of the elementary events
-|E| = 2|𝓛| ≤ 2ℓ^{a+1}; 1 + |E| ≤ 3ℓ^{a+1}. Number of classes ≤ ℓ^a; number of pairs (c, j) ≤ 3ℓ^{a+1}.
+|E| = 2|𝓛| ≤ 2ℓ^{ν+1}; 1 + |E| ≤ 3ℓ^{ν+1}. Number of classes ≤ ℓ^ν; number of pairs (c, j) ≤ 3ℓ^{ν+1}.
 - Claim A, per class: 1 (P1) + (1 + |E|) (P4, i = 2) + (1 + |E|)² (P4, i = 3) ≤ 3(1 + |E|)².
 - Claim B, per (c, j): 1 (A6.4) + (1 + |E|) (Dist₁) + [(1 + |E|) + (1 + |E|)² + (1 + |E|)³] (Dist₂) + 1 (Deg)
   + (1 + |E|) (Over) + 1 (B-ii) + (1 + |E|) (B-iii) ≤ 8(1 + |E|)³.
-Total ≤ ℓ^a·3(1 + |E|)² + 3ℓ^{a+1}·8(1 + |E|)³ ≤ 27·ℓ^{a+1}·(3ℓ^{a+1})³ = 729·ℓ^{4a+4}. Each has probability ≤ e^{−s} =
-e^{−7}·ℓ^{−(4a+4)}. **Total failure probability ≤ 729·e^{−7} < 0.67 < 1.** By (P5) there is an outcome for which
+Total ≤ ℓ^ν·3(1 + |E|)² + 3ℓ^{ν+1}·8(1 + |E|)³ ≤ 27·ℓ^{ν+1}·(3ℓ^{ν+1})³ = 729·ℓ^{4ν+4}. Each has probability ≤ e^{−s} =
+e^{−7}·ℓ^{−(4ν+4)}. **Total failure probability ≤ 729·e^{−7} < 0.67 < 1.** By (P5) there is an outcome for which
 Claim A (all classes) and Claim B (all c, j) hold.
 
 #### A.6.10 The numerical conditions
-All follow from (RC): ε·10⁷k²(1 + ω₀)³s³ ≤ 1 [E1], ελ ≥ 10¹⁰k²(1 + ω₀)s⁴ [E2′], 1/8 < ω ≤ ω₀, s ≥ 7, k ≥ 1,
+All follow from (RC): ε·10⁷k²(1 + ω₀)³s³ ≤ 1 [L1], ελ ≥ 10¹⁰k²(1 + ω₀)s⁴ [L2′], 1/8 < ω ≤ ω₀, s ≥ 7, k ≥ 1,
 γ = 10⁻², δ = 10⁻³, p = ε/λ ≤ 1/λ ≤ 10⁻¹⁰/k².
 
 | id | needed inequality | follows from |
 |---|---|---|
-| n1 | θ ≤ 1/10 and 3κ + ε ≤ 1 | E1: ε(1 + ω₀) ≤ 10⁻⁷ |
-| n2 | 11θ² ≤ γε | θ ≤ ε(1 + ω₀); E1: 11ε(1 + ω₀)² ≤ 10⁻² |
-| n3 | 1/λ ≤ δ | E2′: λ ≥ 10¹⁰ |
-| n4 | ελ ≥ 8k(ω₀ + 1)s/γ² = 8·10⁴·k(ω₀ + 1)s | E2′ |
-| n5 | e²kεωs ≤ γ/4; 2ks² ≤ γελ/4; e²pk ≤ s | E1 (εkω₀s ≤ 10⁻⁷); E2′ (ελ ≥ 800ks²); p ≤ 10⁻¹⁰ |
-| n6 | 2e²kε²ωs² ≤ γ/4; 6ks³ ≤ γελ/4; e²p²k ≤ s, e²pk ≤ s | E1; E2′ (ελ ≥ 2400ks³); p ≤ 10⁻¹⁰ |
-| n7 | ελ ≥ 18Ks/δ² (K ≤ 2k²: 3.6·10⁷k²s) | E2′ |
-| n8 | ελ ≥ 24ks/δ² = 2.4·10⁷ks | E2′ |
-| n9 | 2e²kεs ≤ δ; 2ks² ≤ δεωλ (ω > 1/8: ελ ≥ 1.6·10⁴ks²); 2e²kp ≤ s | E1; E2′; p |
-| n10 | 4e²kεs ≤ δ; 4ks² ≤ δεωλ (ελ ≥ 3.2·10⁴ks²); 2e²kε ≤ s | E1; E2′; E1 |
-| n11 | 118e²k²εωs³ ≤ δ (i.e. εk²ω₀s³ ≤ 1.14·10⁻⁶); 118k²s⁴ ≤ δεωλ (ελ ≥ 9.44·10⁵k²s⁴); 2e²kεω ≤ s; 4e²k²p ≤ s | E1; E2′; E1; p ≤ 10⁻¹⁰/k² |
-| n12 | 18kεωλ^{j−2} ≤ δεωλ^{j−1}/2 (λ ≥ 3.6·10⁴k); 24k²s ≤ δεωλ/2 (ελ ≥ 3.84·10⁵k²s) | E2′; E2′ |
-| n13 | 288e²k²ε(1 + ω)²s ≤ δ (i.e. εk²(1 + ω₀)²s ≤ 4.6·10⁻⁷); 16k²s² ≤ δεωλ (ελ ≥ 1.28·10⁵k²s²); 12e²k²ε(1 + ω) ≤ s | E1; E2′; E1 |
+| n1 | θ ≤ 1/10 and 3κ + ε ≤ 1 | L1: ε(1 + ω₀) ≤ 10⁻⁷ |
+| n2 | 11θ² ≤ γε | θ ≤ ε(1 + ω₀); L1: 11ε(1 + ω₀)² ≤ 10⁻² |
+| n3 | 1/λ ≤ δ | L2′: λ ≥ 10¹⁰ |
+| n4 | ελ ≥ 8k(ω₀ + 1)s/γ² = 8·10⁴·k(ω₀ + 1)s | L2′ |
+| n5 | e²kεωs ≤ γ/4; 2ks² ≤ γελ/4; e²pk ≤ s | L1 (εkω₀s ≤ 10⁻⁷); L2′ (ελ ≥ 800ks²); p ≤ 10⁻¹⁰ |
+| n6 | 2e²kε²ωs² ≤ γ/4; 6ks³ ≤ γελ/4; e²p²k ≤ s, e²pk ≤ s | L1; L2′ (ελ ≥ 2400ks³); p ≤ 10⁻¹⁰ |
+| n7 | ελ ≥ 18k₂s/δ² (k₂ ≤ 2k²: 3.6·10⁷k²s) | L2′ |
+| n8 | ελ ≥ 24ks/δ² = 2.4·10⁷ks | L2′ |
+| n9 | 2e²kεs ≤ δ; 2ks² ≤ δεωλ (ω > 1/8: ελ ≥ 1.6·10⁴ks²); 2e²kp ≤ s | L1; L2′; p |
+| n10 | 4e²kεs ≤ δ; 4ks² ≤ δεωλ (ελ ≥ 3.2·10⁴ks²); 2e²kε ≤ s | L1; L2′; L1 |
+| n11 | 118e²k²εωs³ ≤ δ (i.e. εk²ω₀s³ ≤ 1.14·10⁻⁶); 118k²s⁴ ≤ δεωλ (ελ ≥ 9.44·10⁵k²s⁴); 2e²kεω ≤ s; 4e²k²p ≤ s | L1; L2′; L1; p ≤ 10⁻¹⁰/k² |
+| n12 | 18kεωλ^{j−2} ≤ δεωλ^{j−1}/2 (λ ≥ 3.6·10⁴k); 24k²s ≤ δεωλ/2 (ελ ≥ 3.84·10⁵k²s) | L2′; L2′ |
+| n13 | 288e²k²ε(1 + ω)²s ≤ δ (i.e. εk²(1 + ω₀)²s ≤ 4.6·10⁻⁷); 16k²s² ≤ δεωλ (ελ ≥ 1.28·10⁵k²s²); 12e²k²ε(1 + ω) ≤ s | L1; L2′; L1 |
 
 How the two-part conditions are used: a bound of the form C·max(e²µ₀, s)·s^r ≤ B is implied by
 C·e²µ₀·s^r ≤ B and C·s^{r+1} ≤ B. Example (n5): 2k·(e²ε²ωλ/2)·s = e²kε²ωλs ≤ γελ/4 ⇔ e²kεωs ≤ γ/4.
@@ -1094,7 +1178,7 @@ If F ⊂ J: t ↦ t|_{J∖F} is injective on {t ∈ 𝒯(J) : Q_ι ∖ {c} ⊂ t
 < |J|). So the count is ≤ (2/λ)^{|Q_ι|−1}·|𝒯(J)|, the inner sum is ≤ |𝒯(J)|/2, and
 |𝒯(J ∪ {d})| ≥ |L(d)|·|𝒯(J)|/2. With |𝒯(∅)| = 1: |𝒯(U)| ≥ (λ/2)^{|U|} > 0. ∎
 
-**Proof of Theorem STT.** Let k, a ≥ 1 (Remark (R1) of §1), α = 1/200, ℓ₀ as in §A.4.2, ℓ ≥ ℓ₀, S with (Q0)–(Q4).
+**Proof of Theorem STT.** Let k, ν ≥ 1 (Remark (M1) of §1), α = 1/200, ℓ₀ as in §A.4.2, ℓ ≥ ℓ₀, 𝔖 with (Q0)–(Q4).
 Initial state Σ₀ (§A.3.4) with λ₀ = ℓ, ω₀. By induction on i ≤ T there are states Σ_i = (U_i, m_i, L_i, λ_i, ω_i)
 with the scheduled λ_i, ω_i, with m_{i+1} extending m_i, or U_i = ∅ for some i ≤ T: for i < T and U_i ≠ ∅ the
 hypotheses of the Round Lemma hold by Lemma S(a), (c), (d).
@@ -1103,8 +1187,8 @@ is inside its image. Lemma D1.
 *Case U_T ≠ ∅.* In Σ_T: ω_T ≤ 1/8, so for every listed c, with λ := λ_T:
 Σ_{R∈𝓡 : c∈res(R)} (2/λ)^{|res(R)|−1} = 2d₂(c)/λ + 4d₃(c)/λ² + 8d₄(c)/λ³ ≤ (8/3)·w(c) ≤ 1/3 ≤ 1/2.
 Lemma F for the lists L_T(d), d ∈ U_T, and the family (res(R))_{R∈𝓡} (Lemma D2) gives t with no residue
-inside t(U_T). Define s := m_T on classes ∖ U_T and s := t on U_T. If a conflict R were a subset of
-s(classes) = M ∪ t(U_T), then R ∖ M ⊂ t(U_T) ⊂ 𝓛, so R is live and res(R) ⊂ t(U_T): contradiction. Lemma D1. ∎
+inside t(U_T). Define ψ := m_T on classes ∖ U_T and ψ := t on U_T. If a conflict R were a subset of
+ψ(classes) = M ∪ t(U_T), then R ∖ M ⊂ t(U_T) ⊂ 𝓛, so R is live and res(R) ⊂ t(U_T): contradiction. Lemma D1. ∎
 
 
 ### A.9 Where the factor log ℓ is consumed, and why the process does not die
@@ -1122,8 +1206,8 @@ The total relative loss of the lists is exp(−Σ_i εω_i·(1 + o(1))). With th
 ≈ ω₀; with the scheduled rate ε/2 it is ≤ 2ω₀, and the proof uses 1 − x ≥ e^{−2x}, which gives e^{−4ω₀}. **This is
 the only place where the size of ω₀ = 6α·log ℓ matters:** e^{−4ω₀} = ℓ^{−24α}. The lists shrink by a *power*
 of ℓ, not by a constant factor, and the theorem survives because ℓ^{1−24α} is still a positive power of ℓ:
-λ_T ≥ ℓ^{3/4}. All concentration steps need ελ_T ≥ polylog(ℓ) (E2) and ε·polylog(ℓ) ≤ 1 (E1); with
-ε = ℓ^{−1/3} both hold. If the degrees were α·ℓ·(log ℓ)^{1+η}, the lists would shrink faster than every power
+λ_T ≥ ℓ^{3/4}. All concentration steps need ελ_T ≥ polylog(ℓ) (L2) and ε·polylog(ℓ) ≤ 1 (L1); with
+ε = ℓ^{−1/3} both hold. If the degrees were α·ℓ·(log ℓ)^{1+ζ}, the lists would shrink faster than every power
 of ℓ and the argument would fail. The present schedule needs ε·ℓ^{1−24α} → ∞ faster than polylog(ℓ), i.e.
 1 − 24α > 1/3, i.e. α < 1/36 (a schedule with decay rate close to ε and a sharper estimate of 1 − x would
 allow a larger α; the published theorem [DP] also has an unspecified small α).
@@ -1131,11 +1215,131 @@ The number of rounds is T ≤ 1 + (2/ε)·log(8ω₀) = O(ℓ^{1/3}·log log ℓ
 schedule: each round is an existence statement from the invariants (J1)–(J3) and |L(d)| = λ_i alone, and
 the local bounds (K2)–(K4) are inherited deterministically with the same k.
 
+## Appendix B. Theorem STT with a smaller constant from the theorem of Delcourt and Postle
+
+### B.1 Purpose and notation
+
+This appendix writes out the derivation behind the sentence of §1 that Theorem STT is, up to the value of
+the constant α, a special case of [DP, Theorem 1.16]. It is **not used in the proof of Theorem 1**. The
+derivation was written out and checked by one AI referee (an agent that read Theorem 1.16 and the
+Definitions 1.6, 1.10, 1.14, 1.15 of [DP] on the pages of the PDF); the editing agent copied it here. The
+proof of the cited theorem was not checked.
+Notation of this appendix: 𝔖, V, 𝒦, cl, cand, classes, conf, list, deg_j, codeg, classDeg, commonDeg, k, ℓ, ψ
+are those of §1. X, Y are the two parts of a bipartite hypergraph (they are called A, B in [DP]). **D is the
+degree parameter of the cited theorem; it is not the D of §5.** α_DP and D_β are the constants of the cited
+theorem (α and D_β in [DP]). The indices of the codegree condition are u, v (they are k, ℓ in [DP]).
+
+### B.2 The cited theorem
+
+Definitions of [DP] (Definitions 1.6, 1.10, 1.14, 1.15 and p. 3 there). A hypergraph is *r-bounded* if every
+edge has at most r vertices; multi-hypergraph: repeated edges allowed. The *degree* of a vertex is the
+number of edges containing it; the *codegree* of two distinct vertices is the number of edges containing
+both. G = (X, Y) is *bipartite with parts X and Y* if V(G) = X ∪ Y and every edge of G contains exactly one
+vertex of X. A matching of G (a set of pairwise disjoint edges) is *X-perfect* if every vertex of X lies in
+an edge of the matching. A *configuration hypergraph* H of G is a hypergraph with V(H) = E(G) whose edge
+set is a set of matchings of G of size at least two; a matching of G is *H-avoiding* if it contains no
+edge of H as a subset. Δ_i(H) := the maximum over w ∈ V(H) of the number of edges of H of size i that
+contain w. Δ_{u,v}(H) := the maximum over v-subsets of V(H) of the number of edges of H of size u that
+contain the subset. The *common 2-degree* of distinct w, w′ ∈ V(H) is #{w″ ∈ V(H) : {w, w″}, {w′, w″} ∈ E(H)};
+the maximum common 2-degree is the maximum over all pairs of distinct vertices of H. For z ∈ V(G) and
+e ∈ E(G) with z ∉ e, the *2-codegree* of z and e is the number of edges of H of size 2 that contain e and an
+edge of G incident with z; the maximum 2-codegree of G with H is the maximum over all such (z, e).
+
+**Theorem DP (cited; [DP], Theorem 1.16 of arXiv v4, p. 7; letters changed as said in §B.1).** *For all
+integers r, g ≥ 2 and real β ∈ (0, 1), there exist an integer D_β ≥ 0 and real α_DP > 0 such that the
+following holds for all D ≥ D_β: Let G = (X, Y) be a bipartite r-bounded (multi)-hypergraph with codegrees
+at most D^{1−β} such that every vertex in X has degree at least (1 + D^{−α_DP})D and every vertex in Y has
+degree at most D. Let H be a g-bounded configuration hypergraph of G with Δ_i(H) ≤ α_DP·D^{i−1}·log D for
+all 2 ≤ i ≤ g and Δ_{u,v}(H) ≤ D^{u−v−β} for all 2 ≤ v < u ≤ g. If the maximum 2-codegree of G with H and the
+maximum common 2-degree of H are both at most D^{1−β}, then there exists an H-avoiding X-perfect matching
+of G and indeed even a set of D disjoint H-avoiding X-perfect matchings of G.*
+
+### B.3 The statement that follows
+
+Fix r = 2, g = 4, β = 1/2. Let D_{1/2} and α_DP be the constants of Theorem DP for (2, 4, 1/2).
+
+**Proposition STT′ (from Theorem DP).** *Put α′ := α_DP/9 and, for every integer k ≥ 0,
+ℓ₀′(k) := 2·max(D_{1/2}, 2981, k²). Every star system 𝔖 that satisfies (Q1)–(Q4) with α = α′, with this k and
+with some integer ℓ ≥ ℓ₀′(k) has a good transversal.*
+
+So Theorem DP gives the statement of Theorem STT without (Q0), with ℓ₀ independent of ν, and with the
+absolute constant α′ in place of α. It does not give the clause "one can take α = 1/200": the largest
+constant that the statement of Theorem DP can give in this way is the supremum over β of its constant
+for (2, 4, β), which [DP] does not give explicitly (§B.5).
+
+### B.4 Dictionary
+
+Let 𝔖 be a star system. Put cand′ := {c ∈ cand : cl(c) ∈ classes}, conf′ := {R ∈ conf : R ⊂ cand′}.
+- X := classes. Y := {π_c : c ∈ cand′}, one new ("private") vertex for each candidate; the π_c are
+  distinct and not in X. E(G) := {e_c : c ∈ cand′}, e_c := {cl(c), π_c}. So G is a graph (r = 2), a
+  disjoint union of stars, one star for each class; c ↦ e_c is a bijection cand′ → E(G) and G has no
+  parallel edges. G is finite.
+- H: V(H) := E(G), E(H) := {{e_c : c ∈ R} : R ∈ conf′}. g = 4.
+- The degree of a class d in G is |list(d)|. The degrees of the vertices of Y are 1.
+- deg_j corresponds to Δ_j(H); codeg to Δ_{u,v}(H); classDeg to the 2-codegree of G with H; commonDeg to
+  the common 2-degree of H.
+- X-perfect matchings of G correspond to maps t on classes with t(d) ∈ list(d): a matching that covers
+  every vertex of X contains exactly one edge e_c at each class d, and every such choice is a matching
+  (the vertices of Y are private). The matching is H-avoiding iff no R ∈ conf′ is a subset of t(classes).
+
+### B.5 Proof of Proposition STT′
+
+Let 𝔖 satisfy (Q1)–(Q4) with α′, k and an integer ℓ ≥ ℓ₀′(k). If classes = ∅ there is nothing to prove.
+Otherwise put **D := ⌊ℓ/2⌋**. Then D is an integer, D ≥ max(D_{1/2}, 2981, k²) and 2D ≤ ℓ ≤ 2D + 1. Take G, H
+as in §B.4. The hypotheses of Theorem DP:
+1. *G is bipartite, 2-bounded, finite.* By construction.
+2. *Codegrees of G ≤ D^{1/2}.* Two distinct vertices lie in at most one common edge. 1 ≤ D^{1/2}.
+3. *Degrees in Y ≤ D.* They are 1.
+4. *Degrees in X ≥ (1 + D^{−α_DP})·D.* The degree of d is |list(d)| ≥ ℓ ≥ 2D ≥ (1 + D^{−α_DP})·D, because
+   D ≥ 1. The slack comes from the choice of D only: a star system has no condition on the side Y, so
+   "list ≥ ℓ" can be read as "degree ≥ 2D". No trimming is needed: Theorem DP asks for the degrees in X
+   from below only. (Version 1 of this text trimmed the lists to exactly ⌈(1 + D^{−α})D⌉ candidates, so
+   that its application does not depend on a slip in the written proof of [DP], which cuts these degrees
+   to ≤ 2D without saying so; that is a matter of the proof, not of the statement.)
+5. *H is a configuration hypergraph, its edges are matchings of size ≥ 2, no repeated edges.* For
+   R ∈ conf′ the edges e_c (c ∈ R) have distinct vertices in X (cl is injective on R) and distinct private
+   vertices in Y, so they are pairwise disjoint: a matching of size |R| ∈ {2, 3, 4}. R ↦ {e_c : c ∈ R} is
+   injective and conf′ is a set, so E(H) is a set. Conflicts with a member outside cand′ were removed;
+   they can never lie inside ψ(classes) (every element of ψ(classes) has its class in classes).
+6. *Δ_i(H) ≤ α_DP·D^{i−1}·log D, i = 2, 3, 4.* Δ_i(H) ≤ max_c deg_i(c) ≤ α′·ℓ^{i−1}·log ℓ. With ℓ ≤ 2D + 1
+   and D ≥ 2981 > e⁸: (ℓ/D)^{i−1} ≤ (2 + 1/D)³ ≤ 8.21 and log ℓ/log D ≤ 1 + log(2.01)/8 ≤ 1.09. Product
+   ≤ 8.95 ≤ 9. So Δ_i(H) ≤ 9α′·D^{i−1}·log D = α_DP·D^{i−1}·log D. This is the cost of the choice of D: a
+   factor 9 in α (a factor 2^{i−1} from ℓ^{i−1}, about 1 from the logarithm).
+7. *Δ_{u,v}(H) ≤ D^{u−v−1/2} for 2 ≤ v < u ≤ 4.* For a v-subset of V(H), i.e. T ⊂ cand′ with |T| = v ≥ 2:
+   the number of conflicts of size u that contain T is ≤ codeg(T) ≤ k ≤ D^{1/2} ≤ D^{u−v−1/2}
+   (u − v ≥ 1, D ≥ k²). This is where ℓ₀′ depends on k.
+8. *Maximum 2-codegree of G with H ≤ D^{1/2}* (for z ∈ V(G), e ∈ E(G), z ∉ e: the number of edges of H of
+   size 2 that contain e and an edge incident with z). Let e = e_c. If z = f ∈ X: f ≠ cl(c), and the edges
+   counted are the pairs {c, c′} ∈ conf with cl(c′) = f; each is counted in classDeg(c, f) ≤ k ≤ D^{1/2}.
+   If z = π_{c′} ∈ Y, c′ ≠ c: at most the one pair {c, c′}; 1 ≤ D^{1/2}.
+9. *Maximum common 2-degree of H ≤ D^{1/2}.* For c₁ ≠ c₂: every x with {c₁, x}, {c₂, x} ∈ conf is a
+   candidate ≠ c₁, c₂ counted in commonDeg(c₁, c₂) ≤ k ≤ D^{1/2}. All pairs c₁ ≠ c₂ are covered, also two
+   candidates of one class.
+10. *D ≥ D_{1/2}, D an integer.* By the choice of ℓ₀′.
+
+Theorem DP gives an H-avoiding X-perfect matching M. For d ∈ classes let ψ(d) be the candidate c with
+e_c ∈ M, cl(c) = d. Then ψ(d) ∈ list(d), and a conflict R ⊂ ψ(classes) would be in conf′ and its image an
+edge of H inside M. So ψ is a good transversal. ∎
+
+Remarks. (1) Only the first conclusion of Theorem DP (one matching) is used. (2) The constant: with D := the
+largest integer with (1 + D^{−α_DP})·D ≤ ℓ one has ℓ/D → 1 and gets every α′ < α_DP for large ℓ. One cannot do
+better: the degree gap forces D < ℓ, so Theorem DP with parameter D covers at most deg_j ≤ α_DP·ℓ^{j−1}·log ℓ.
+Hence the largest α that the statement of Theorem DP yields for star systems is the supremum over β of
+its constant for (2, 4, β). [DP] does not give this constant explicitly; an AI referee of version 1
+estimated from the written proof of [DP] a constant below 5·10⁻⁶ for r = 2, g = 4. (3) The bounds by the
+constant k are much stronger than what Theorem DP needs (it would allow bounds as large as (ℓ/2)^{1−β}
+here). (Q3) and (Q4) are used in this derivation through conflicts of size 2 only; the direct proof of
+Appendix A needs them for conflicts of all sizes (Remark (M3) of §1). In this respect Theorem STT assumes
+more than Theorem DP. (4) (Q0) is not used in this derivation. (5) The same dictionary, with degrees 2D on
+the side of the classes, is in [BDLP], where [DP, Theorem 1.16] is applied to a disjoint union of stars.
+
 ## References
 
 All bibliographic data below were compared with Crossref or with the paper itself on 2026-11-29
-([AKS], [CF], [Fang], [Pol], [PVE], [Ruz]: with the paper only).
+([AKS], [AM], [CF], [Er80], [Fang], [Hall], [Pol], [PVE], [Ruz]: with the paper only).
 - [AKS] M. Ajtai, J. Komlós, E. Szemerédi, A dense infinite Sidon sequence, European J. Combin. 2 (1981), 1–11.
+- [AM] B. Alexeev, D. G. Mixon, Forbidden Sidon subsets of perfect difference sets, featuring a
+  human-assisted proof, arXiv:2510.19804v2 (16 Jan 2026). (Claim 10 was read.)
 - [BDLP] P. Bennett, M. Delcourt, L. Li, L. Postle, On generalized Ramsey numbers in the non-integral regime,
   Electron. J. Combin. 33(2) (2026), #P2.18, DOI 10.37236/14326; arXiv:2212.10542v3.
 - [CF] Y.-G. Chen, J.-H. Fang, Dense perfect difference sets constructed from Sidon sets, J. Combin. Theory
@@ -1145,27 +1349,32 @@ All bibliographic data below were compared with Crossref or with the paper itsel
   arXiv version.)
 - [DP] M. Delcourt, L. Postle, Finding an almost perfect matching in a hypergraph avoiding forbidden
   submatchings, J. London Math. Soc. 114(2) (2026), e70660, DOI 10.1112/jlms.70660; arXiv:2204.08981v4
-  (24 Aug 2026). (Journal data from Crossref; journal PDF not seen. Not used in the present proof; source
-  of the method and of the second route, §1.)
+  (24 Aug 2026). (Journal data from Crossref; journal PDF not seen. Not used in the proof of Theorem 1;
+  source of the method (§1); the cited theorem of the second route and of Appendix B.)
+- [Er80] P. Erdős, A survey of problems in combinatorial number theory, Ann. Discrete Math. 6 (1980),
+  89–115. (The source of the problem: p. 100.)
 - [Fang] J.-H. Fang, On generalized perfect difference sets constructed from Sidon sets, Discrete Math.
   344(12) (2021), 112589, DOI 10.1016/j.disc.2021.112589.
+- [Forum] Forum page of Erdős problem 1194: https://www.erdosproblems.com/1194 (read 2026-11-29; comments
+  dated 23 April – 3 May 2026). Its lower bounds are not checked by us and not used.
 - [GJKKL] S. Glock, F. Joos, J. Kim, M. Kühn, L. Lichev, Conflict-free hypergraph matchings, J. London Math.
   Soc. 109(5) (2024), e12899, DOI 10.1112/jlms.12899; arXiv:2205.05564.
+- [Hall] M. Hall, Jr., Cyclic projective planes, Duke Math. J. 14 (1947), 1079–1090. (Theorem 3.1 and Lemma 3.1 were read.)
 - [JMS] F. Joos, D. Mubayi, Z. Smith, Conflict-free hypergraph matchings and coverings, Combin. Probab.
   Comput. 35(2) (2026), 230–254 (published online 4 December 2025), DOI 10.1017/S0963548325100291;
   arXiv:2407.18144.
+- [LB] GitHub user `lechmazur`, repository `lechmazur/erdos_1194`, https://github.com/lechmazur/erdos_1194
+  (created 29 April 2026, last change 30 April 2026): a Lean 4 proof of the lower bound: for each fixed
+  B > 1/2 + γ_E − log log 2, a_n > n²/(2·log 2·(log n − log log n + B)) for infinitely many n. (The description
+  of the repository was read; the Lean proof was not re-checked by us.)
 - [Lev] V. F. Lev, Reconstructing integer sets from their representation functions, Electron. J. Combin.
   11(1) (2004), #R78, DOI 10.37236/1831. (§3 was read.)
 - [Pol] A. D. Pollington, On the density of B₂-bases, Discrete Math. 58 (1986), 209–211.
-- [Maz] L. Mazur, repository `lechmazur/erdos_1194`, https://github.com/lechmazur/erdos_1194 (April–May 2026):
-  a Lean proof of the lower bound a_n > n²/(2·log 2·(log n − log log n + B)) for infinitely many n. (Read by an
-  agent of the project for the literature search; the Lean proof was not re-checked by us.)
 - [PVE] A. Pollington, C. Vanden Eynden, The integers as differences of a sequence, Canad. Math. Bull.
-  24(4) (1981), 497–499.
+  24(4) (1981), 497–499. (It reports the greedy sequence of Erdős and refers to Problem P. 290, Canad.
+  Math. Bull. 23(3) (1980) and 24(4) (1981), 504–505; the problem pages were not opened by us.)
 - [Ruz] I. Z. Ruzsa, Sidon sets from Erdős and Turán to yesterday, J. London Math. Soc. 114(3) (2026),
   e70702, DOI 10.1112/jlms.70702. (Data from the publisher's PDF.)
-- Forum page of Erdős problem 1194: https://www.erdosproblems.com/1194 (read 2026-11-29; comments dated
-  23 April – 3 May 2026). Its lower bounds are not checked by us and not used.
 
 ## Provenance and change log
 
@@ -1175,10 +1384,13 @@ editor agent wrote the account; four AI referee passes (on Lemma 1 and §7 in an
 argument of §3–§6 in its first write-up; on the cited paper [DP]; on version 1 as a whole); a fifth agent
 made the novelty search. Version 2: a further author agent wrote the direct proof of Theorem STT and its
 application (Lemma C, Lemma 4⁺, Lemma APP) with a simulation program; a further referee agent checked that
-text and wrote its own programs; an editing agent assembled this file. The internal working files of
-these agents are not part of the repository.
+text and wrote its own programs; an editing agent assembled the text. Version 2.1: a referee agent read version 2 as a whole; a second
+referee agent wrote out and checked the relation to [DP] (Appendix B, and the attribution of §1); a
+further agent read the literature a second time; the editing agent applied their fixes. The internal
+working files of these agents are not part of the repository.
 
-**Changes of version 2.** Sources: (V1) version 1 of this file, `paper/v1/`; (S) the proof text of Theorem
+**Changes of version 2** (as written for version 2, with one correction in item 2 and the new item 17;
+letters and labels as they were in version 2). Sources: (V1) version 1 of this file, `paper/v1/`; (S) the proof text of Theorem
 STT (13 sections, not in the repository), refereed once. **The assembled text was not refereed.** No
 argument was changed on purpose. Every change against (V1) and (S):
 
@@ -1186,8 +1398,8 @@ Against (V1):
 1. Header, status words: rewritten for version 2.
 2. §0: the notation paragraph (D\* removed; §1 and Appendix A have their own notation); "Theorem 1
    (proved)" in place of "(proved, using the cited Theorem DP)"; the paragraph on the external result;
-   the sentence on the lower bound (now cites the Lean proof of [Maz]; the bound is stated in its exact
-   form); in "Earlier work" the source of the logarithmic gain; the structure paragraph.
+   the sentence on the lower bound (it cited a Lean proof under the label [Maz]; the bound was given with "B a
+   constant", which is not its exact form: the range of B was missing; corrected in version 2.1); in "Earlier work" the source of the logarithmic gain; the structure paragraph.
 3. §1 (the cited theorem, its definitions, its implicit assumptions (H1)–(H8)) is replaced by the
    statement of Theorem STT, remarks, the source of the method and the second route.
 4. §2, constants: α := 1/200 (was: the constant of the cited theorem); D\* removed; k, a, ℓ₀ introduced;
@@ -1242,6 +1454,77 @@ Against (S):
     (the total of §A.6.9 is ≤ 675·ℓ^{4a+4}; 729 is a valid upper bound).
 16. The LaTeX version (`erdos1194_upper_bound.tex`) was made by hand from this file. This file is the
     reference text.
+17. Differences that the log of version 2 did not list (found by the referee of version 2; all harmless).
+    §1: the two introduction sentences; the theorem title "(Star Transversal Theorem; proved in Appendix
+    A)"; "Conventions: log = ln" removed; "[DP]" added in the fourth remark; "§3.1", "§6.9" → "§A.3.1",
+    "§A.6.9" in the remarks. §5: "; proved" added to the titles of Lemma C, Lemma 4⁺, Lemma APP; "(new count
+    in H₀)" → "(a count in H₀)"; "Missing:" → "Two more facts are necessary: … a bound for …"; in the proof
+    of Lemma APP "ℓ ≥ ℓ₀(k, a): D ≥ D₀/5 → ∞" → "ℓ ≥ ℓ₀: D ≥ ℓ₀ for N ≥ N\* (D ≥ D₀/5 → ∞)", "2–4" → "2, 3 or
+    4", "every class" → "every class d ∈ I", "N ≥ N\*(α)" → "N ≥ N\*"; the last paragraph of (S) §10.4 (which
+    items of (V1) §5 are not needed; changes to (V1)) replaced by the sentence "(Second route: …)".
+    Appendix A: the horizontal rules between the sections removed.
+
+**Changes of version 2.1.** Sources: three AI reports on version 2: (R2) a referee of the assembled text
+(verdict: "Correct after the listed fixes. No fix changes a statement, a constant or a proof step."); (D) a
+referee of the sentence "special case of [DP, Theorem 1.16]"; (N) a second reading of the literature.
+**Version 2.1 was not refereed.** No constant and no step of a proof was changed. Every change:
+
+18. Letters and labels (report (R2), issue C1). Rename table:
+
+    | Where | Version 2 | Version 2.1 | Reason |
+    |---|---|---|---|
+    | §1, Lemma APP | K (set of classes) | 𝒦 | K = N^{1.2} is the bound of (Cod_K) |
+    | §A.6 | K := k² + k | k₂ := k² + k | the same |
+    | §1, §2, §5, Appendix A | a (exponent of (Q0); a = 61) | ν | a is an element of A; a_n |
+    | §1, Appendix A | S (star system) | 𝔖 | S is a set of candidates in §3 and §5 |
+    | §1, §5, §A.3.1, §A.8 | s (transversal) | ψ | s is the parameter of the tail bounds |
+    | §A.3.2–§A.6.7 | s, s′ (a candidate) | y, y′ | the same |
+    | §5, Lemma C | η (a sign) | ς | η_N of §4–§6 |
+    | §A.9 | η (an exponent) | ζ | the same |
+    | §1 | Remarks (R1)–(R4) | (M1)–(M4) | (R1)–(R5) of §7 |
+    | §A.4.2, §A.6.10 | (E1)–(E3), E1, E2′ | (L1)–(L3), L1, L2′ | (E1), (E2) of §6 |
+    | §0 | "the k-th element", [C(k−1)³, Ck³) | "the i-th element", [C(i−1)³, Ci³) | k is the constant of Theorem STT |
+    | Appendix A | cl s, cl c″ | cl(y), cl(c″) | printed as one word in the PDF |
+    | §9 | Φ | Φ₀ | index was missing |
+    | References | [Maz] | [LB] | the source names no person |
+
+    The letter s is now a number at each place (the parameter of the tail bounds). Not renamed: the
+    letters that §A.1 lists (they are used in one part only at each place), and the names Lemma R0, R3,
+    R6, "Round Lemma (R7)" of Appendix A.
+19. §1, definition of a good transversal: a map ψ : classes → cand (was: a map K → V). Reason (reports
+    (R2), (D)): with no classes, V empty and K not empty the hypotheses hold and no map K → V exists. Each
+    use was checked: Lemma D1 and §A.8 define the map on the classes; Lemma APP uses ψ(I) only;
+    Appendix B.
+20. Lemma APP: 𝒦 := I (was K := ℤ, against "all sets are finite" of §1; report (R2), issue B1). The
+    verification of (Q3) is the same.
+21. §0. The notation paragraph (it said "used throughout"). The paragraph after Theorem 1: the sentence
+    on [DP] is the wording of report (D). New paragraph "Context": the source of the problem [Er80];
+    existence and the greedy step [Hall] (read in full); the greedy sequence of Erdős with cubic growth reported in [PVE] (version 2 named [Lev] only); the lower bound with the range of B, the user name in place of a personal name, and the dates
+    of the repository (report (R2), issue B2). "Earlier work": [Hall], Erdős; "geometric scales" for [AKS]
+    (was "dyadic scales"); the note of `memoatwit` (report (N)). Structure paragraph.
+22. §1, "What Theorem STT is, and the source of the method": the sentence on the special case and the
+    paragraph on the method are the wordings of report (D) (word for word, with our letters). The
+    sentence on [BDLP] is new. Removed: "The method of the proof … is that of [DP] and [GJKKL]" and the
+    sentences "What we add is a direct, elementary proof …", "Two properties of the special case make
+    this possible …"; report (D) found the credit to [GJKKL] for the proof too generous and the short
+    form "is a special case" an overclaim by the value of α.
+23. §4: the convention before Lemma 4 is stated once (report (R2), issue C3); the bracket after Lemma 4⁺
+    refers to it. No other change in §2–§4, §6, §7 except the letter ν in §2.
+24. §8: items 1, 2, 5, 6, 7 rewritten (the quotation "Lemma T" is explained; two more papers read in full are named in item 5; which fix of the first
+    referee concerns the text; the referee pass on version 2 with its verdict and estimates; the second
+    reading; the status of the derivation from [DP]). §9: the item on `stt_sim.c` says which runs have raw
+    outputs.
+25. §A.1 rewritten (list of the letters with another meaning). Appendix B is new: the derivation of
+    Theorem STT with a smaller constant from [DP, Theorem 1.16], taken from report (D) (its dictionary and
+    its 10 verification items), with these changes of letters: κ → k; A, B → X, Y; the indices k, l of the
+    codegree condition → u, v; α → α_DP in the cited theorem; a vertex of G is z. The statement and the
+    definitions of the cited theorem in §B.2 are those of version 1, §1, with the same changes of letters.
+26. Header: the abstract and the title footnote of the PDF are now also in this file; the abstract is
+    rewritten. References: [AM], [Er80], [Hall] added; the forum page has the label [Forum]; [LB] in
+    place of [Maz], in alphabetical order; notes at [DP] and [PVE]. The last two sections have the same
+    order in this file and in the PDF.
+27. Not done: the loose lines of the PDF (pp. 11–12 of version 2); the points of report (R2) under "no
+    repair necessary", except Φ₀.
 
 **Changes of version 1** (before the publication of version 1; details in `paper/v1/`): the 12 fixes of
 the last referee of version 1 were applied; names of internal working files were removed; context

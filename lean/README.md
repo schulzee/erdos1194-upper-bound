@@ -13,14 +13,20 @@ with `C = 16`, and `Erdos1194Greedy.exists_perfect_difference_set`. These are th
 google-deepmind/formal-conjectures.
 
 **It does not prove Theorem 1 of the paper** (`a_n ≤ C·n³/log n`). There is no Lean proof of that bound in this
-repository. A formalization is in progress: Layer 1 of the proof (the reduction of Theorem 1 to the Stage Lemma)
-and the deterministic counting lemmas are formalized in Lean in a working tree that is not yet in this
-repository. Nothing more is formalized; in particular there is no formal proof of the Star Transversal Theorem
-(paper, Appendix A).
+repository. A formalization is in progress: the reduction to the Stage Lemma, the deterministic counting lemmas,
+the probability tools (Bernstein tails, the disjoint-family lemma) and the skeleton of the Star Transversal
+Theorem are formalized in Lean in a working tree that is not yet in this repository; the theorem itself is not.
 
-The mathematics of the file is the greedy construction of Lev (2004). It is not a new result, and we do not claim
-that it is the first formal proof: the formal-conjectures file cites an Isabelle proof, and our literature search
-found a report of another Lean proof of a cubic bound (not checked by us).
+The mathematics of the file is the greedy construction: the greedy step is in Hall (1947), a greedy sequence
+with cubic growth is due to Erdős (reported by Pollington and Vanden Eynden 1981), and Lev (2004) wrote it out
+with the bound. It is not a new result, and it is not the first formal proof of a cubic bound. Two earlier formal
+proofs are known to us (found by the literature search of the project; we did not check them):
+
+* an Isabelle proof with the bound `70·n³` (GitHub user `karlesmarin`), which the formal-conjectures file links
+  for its variant `greedy_upper_bound`;
+* a Lean proof with the bound `2·(2d+1)³` for the larger element of the pair with difference `d`, for the greedy
+  completion of any finite Sidon set (GitHub user `green3sf`, in a pull request to a prize catalogue of
+  September 2026 that was withdrawn).
 
 The file is here because it fixes the definitions (`IsPerfectDifferenceSetInt`, `IsLargerElement`) that the
 paper uses in §0.

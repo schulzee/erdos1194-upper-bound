@@ -1,5 +1,5 @@
 % A perfect difference set with a_n <= C n^3 / log n.
-% Version 2. LaTeX version of erdos1194_upper_bound.md (the markdown file is the reference text).
+% Version 2.1. LaTeX version of erdos1194_upper_bound.md (the markdown file is the reference text).
 % Compile: tectonic erdos1194_upper_bound.tex (the PDF is in this directory). Version 1: directory v1/.
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
@@ -38,6 +38,8 @@
 \newcommand{\cit}[1]{\textup{[#1]}}
 % Appendix A and Section 1 (star systems)
 \newcommand{\cL}{\mathcal{L}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\fS}{\mathfrak{S}}
 \newcommand{\cR}{\mathcal{R}}
 \newcommand{\cO}{\mathcal{O}}
 \newcommand{\cT}{\mathcal{T}}
@@ -64,29 +66,34 @@
 
 \title[A perfect difference set with $a_n \le C n^3/\log n$]{A perfect difference set with $a_n \le C\,n^3/\log n$}
 \author{schulzee}
-\thanks{Version 2, 2026-11-29. Credit: GitHub user \texttt{schulzee}. Written by AI agents (Claude,
+\thanks{Version 2.1, 2026-11-29. Credit: GitHub user \texttt{schulzee}. Written by AI agents (Claude,
 Anthropic); see the README of the repository. \textbf{Not peer reviewed by a human.}}
 
 \begin{abstract}
 We show that there are a perfect difference set $A$ of positive integers and a constant $C$ such that
 $a_n \le C\,n^3/\log n$ for every $n \ge 2$, where $a_n$ is the larger element of the unique pair of
 elements of $A$ with difference $n$. This answers Problem~1 of Cilleruelo and Nathanson (2008). It is not a
-solution of Erd\H{o}s problem 1194. The proof uses no cited result as a black box: its one tool, a theorem
-on transversals of star systems without conflicts, is a special case of a theorem of Delcourt and Postle
-on conflict-free matchings, and we give a direct elementary proof of this special case. Version~1 of this
-text used the theorem of Delcourt and Postle as a cited theorem. All proofs were checked by AI referees
-only; the assembled text of this version was not refereed. A literature search of 2026-11-29 found no
-prior work for the main theorem.
+solution of Erd\H{o}s problem 1194. The proof uses no cited result as a black box. Its one tool is a
+theorem on transversals of star systems without conflicts. Up to the value of one constant this tool is a
+special case of a theorem of Delcourt and Postle on conflict-free matchings, and its proof is their
+semi-random nibble specialised to a disjoint union of stars, with elementary tools. Version~1 of this text
+used the theorem of Delcourt and Postle as a cited theorem. All proofs were checked by AI referees only. A
+literature search of 2026-11-29 found no prior work for the main theorem.
 \end{abstract}
 
 \maketitle
 
-\noindent\textbf{Version 2.} Version~1 (same date) proved the same theorem modulo a cited theorem of
-Delcourt and Postle; it is in the directory \texttt{paper/v1/} of the repository. In version~2 the cited
-theorem is replaced by a special case with a direct proof (Theorem~STT, \S\ref{sec:stt} and
-Appendix~\ref{app:stt}); \textbf{no cited result is used as a black box}. Provenance and the list of all
-changes: end of the text.
+\noindent\textbf{Versions.} Version~1 proved the same theorem modulo a cited theorem of Delcourt and
+Postle; it is in the directory \texttt{paper/v1/} of the repository. In version~2 the cited theorem is
+replaced by a special case with a direct proof (Theorem~STT, \S\ref{sec:stt} and Appendix~\ref{app:stt});
+\textbf{no cited result is used as a black box}. Version~2.1 applies the fixes of three AI reports on
+version~2 (a referee of the assembled text; a referee of the relation to the cited theorem; a second
+reading of the literature): letters and labels are renamed, the attribution and the history are made
+exact, Appendix~\ref{app:dp} is new. No constant and no step of a proof was changed; two definitions were
+repaired (a transversal is a map on the classes, \S\ref{sec:stt}; $\cK := I$ in Lemma~APP). Provenance and
+the list of all changes: end of the text.
 
+\smallskip
 \noindent\textbf{Status words.} \textbf{proved} = complete proof in this text (checked by AI referees
 only; what each referee checked: \S\ref{sec:notverified}). \textbf{tested} = computation
 (\S\ref{sec:tests}). Novelty is not stated as a fact: a literature search of 2026-11-29 found no prior
@@ -100,12 +107,16 @@ work for Theorem~1 (\S\ref{sec:notverified}, item~5); no novelty is claimed for 
 \]
 (a symmetric set, $0 \notin \cD(X)$).
 
-Notation used throughout (to avoid collisions): $\cD(X)$ is the difference set; $D$, $\Dz$ are
-numbers (the list size $\ell = D$ that is given to Theorem~STT, and $N^{\theta}$). $A$, $B$ are always the
-sets of the construction in \S\ref{sec:statement}--\S\ref{sec:tests}. \S\ref{sec:stt} and
-Appendix~\ref{app:stt} have their own notation (see \S\ref{sec:stt} and \S A.1). $n = \abs{I}$ in \S\ref{sec:conflict}--\S\ref{sec:invariant}; the index
-of $a_n$ is called $m$ in \S\ref{sec:proofthm}. $K = N^{1.2}$ is the bound in \CodK; $\Kz$ is the codegree
-of $\Phz$ (Lemma~3(f)); $\LamE$, $\LamN$ are absolute constants (\S\ref{sec:invariant}).
+Notation of \S\ref{sec:statement}--\S\ref{sec:tests} (to avoid collisions): $\cD(X)$ is the difference
+set; $D$, $\Dz$ are numbers (the list size $\ell = D$ that is given to Theorem~STT, and $N^{\theta}$). $A$,
+$B$ are always the sets of the construction. $n = \abs{I}$ in
+\S\ref{sec:conflict}--\S\ref{sec:invariant}; the index of $a_n$ is called $m$ in \S\ref{sec:proofthm}.
+$K = N^{1.2}$ is the bound in \CodK{} (\S\ref{sec:far}--\S\ref{sec:proofthm}); $\Kz$ is the codegree of
+$\Phz$ (Lemma~3(f)); $\LamE$, $\LamN$ are absolute constants (\S\ref{sec:invariant}). $k = 7\cdot 10^{7}$
+and $\nu = 61$ are the two constants of Theorem~STT (fixed in \S\ref{sec:far}). $\fS$ is a star system,
+$\cK$ its set of classes and $\psi$ a transversal (\S\ref{sec:stt}, \S\ref{sec:apply}).
+Appendix~\ref{app:stt} and Appendix~\ref{app:dp} have their own notation; \S A.1 and \S B.1 list the
+letters that have another meaning there.
 
 A set $A \subset \N$ (so $0 \notin A$) is a \textbf{perfect difference set} if for every integer $n \ge 1$
 there is exactly one pair $(a, b) \in A \times A$ with $a - b = n$. For such $A$ and $n \ge 1$,
@@ -120,16 +131,31 @@ $a_n \le C\cdot n^3/\log n$ for every $n \ge 2$. In particular $a_n = o(n^3)$.
 \end{named}
 
 No cited result is used as a black box. The proof uses the Star Transversal Theorem (Theorem~STT,
-\S\ref{sec:stt}), which is proved in Appendix~\ref{app:stt} with elementary tools. Theorem~STT is a
-special case of Theorem~1.16 of Delcourt and Postle \cit{DP}; version~1 of this text used that theorem as
-a cited black box, and this remains an independent second route (\S\ref{sec:stt}). Context: the greedy construction gives $a_n \ll n^3$ (\cit{Lev} states that
-the elements added at step $n$ are $O(n^3)$); \cit{CN, \S4.1, Problem~1} asks whether $t_n := a_n - n$ can be
-$o(n^3)$. A lower bound
-$a_n > n^2/(2\cdot\log 2\cdot(\log n - \log\log n + B))$ for infinitely many $n$ ($B$ a constant), for
-every perfect difference set, has a Lean proof in the public repository \cit{Maz} (April--May 2026; see
-also the forum page of Erd\H{o}s problem 1194); it is \textbf{Lean-verified by its author, not re-checked
-by us}, and not used. The constant $C$ of Theorem~1 is not computed and
-is astronomically large.
+\S\ref{sec:stt}), which is proved in Appendix~\ref{app:stt} with elementary tools. Theorem~STT is not a new
+matching theorem: with a smaller, unspecified constant in place of $\alpha = 1/200$, and without the
+hypothesis (Q0), it is a special case of Theorem~1.16 of Delcourt and Postle \cit{DP} (take one star for
+each class and $D := \lfloor \ell/2\rfloor$). Version~1 of this text used that theorem as a cited black
+box, and this remains an independent second route (\S\ref{sec:stt}).
+
+\textbf{Context.} The problem is from Erd\H{o}s \cit{Er80, p.~100}: there is a set such that every
+positive integer is a difference in exactly one way, and he asks how fast $a_n/n$ must increase. The existence of an infinite perfect difference set and the greedy step are older. Hall
+\cit{Hall, Theorem~3.1} proved that every finite set of integers with pairwise distinct differences can
+be extended to an infinite set of integers in which every non-zero integer is a difference in exactly one
+way (see also \cit{AM, Claim~10}). His Lemma~3.1 adjoins two integers $x$ and $x + d$ for a difference $d$
+that is not yet present, with $x$ outside a finite set of excluded values, and his proof takes each $d$ as
+``the least number not a difference of the set last constructed''. This is the greedy construction,
+without a growth bound. (Hall's sets are sets of integers; $x$ can be taken positive, which gives sets of
+positive integers.) Cubic growth is the later quantitative statement: a greedy sequence with cubic growth
+is due to Erd\H{o}s (before 1981; \cit{PVE} report: ``Prof.\ Erd\H{o}s informs us he has constructed such a sequence
+using the `greedy algorithm'\,''). \cit{Lev} wrote the greedy construction out and states that the
+elements added at step $n$ are $O(n^3)$; this gives $a_n \ll n^3$. The first explicit statement in this
+form ($t_n \ll n^3$ for $t_n := a_n - n$) is in \cit{CN, \S4.1}, and \cit{CN, \S4.1, Problem~1} asks
+whether $t_n$ can be $o(n^3)$. A lower bound: for each fixed $B > 1/2 + \gamma_E - \log\log 2$
+($\gamma_E$ is Euler's constant) and for every perfect difference set,
+$a_n > n^2/(2\cdot\log 2\cdot(\log n - \log\log n + B))$ for infinitely many $n$. It has a Lean proof in
+the public repository \cit{LB} of the GitHub user \texttt{lechmazur} (29--30 April 2026; see also the forum
+page \cit{Forum}); it is \textbf{Lean-verified by its author, not re-checked by us}, and not used. The
+constant $C$ of Theorem~1 is not computed and is astronomically large.
 
 \textbf{What Theorem 1 is not.} It is not a solution of Erd\H{o}s problem 1194: the gap between
 $n^2/\log n$ (infinitely often, every perfect difference set) and $n^3/\log n$ (all $n$, one set) remains.
@@ -137,38 +163,44 @@ The gain over the greedy bound is one logarithm; the exponent $3$ is not improve
 record: by (R1) and (R4) of \S\ref{sec:proofthm} it has $O((x\cdot\log x)^{1/3})$ elements below $x$, which
 is not more than the set of \cit{Pol} and less than the $x^{\sqrt{2}-1+o(1)}$ of \cit{CN}.
 
-\textbf{Earlier work} (see also \S\ref{sec:notverified}, item~5). Perfect difference sets with cubic growth:
-\cit{PVE} (the $k$-th element lies in $[C(k-1)^3, Ck^3)$) and \cit{Lev}. The model of the proof is
-\cit{AKS}: an infinite Sidon sequence with counting function $> (n\cdot\log n)^{1/3}/1000$, built from
-random blocks at dyadic scales, with a logarithmic gain over the greedy construction. \textbf{The closest
-earlier idea is \cit{Pol}}: Pollington (1986, Theorem~2) adapted the construction of \cit{AKS} to perfect
-difference sets (``$B_2$-bases'') and obtained the counting function $A(n) > (n\cdot\log n)^{1/3}/10^3$. In
-\cit{Pol} the missing differences are inserted one at a time, at rare steps; the counting function is
-controlled, and no bound for $a_n$ is stated. The present text covers all $n \le 2N$ in the stage of scale
-$N$, and takes the logarithmic gain from Theorem~STT (a special case of the conflict-free matching theorem of
-\cit{DP}; method of \cit{DP}, \cit{GJKKL}) in place of the independent-set lemma of \cit{AKS}.
-\cit{CN}, \cit{Fang}, \cit{CF} construct perfect difference sets with a large counting function from Sidon
-sets; they contain no bound for $a_n$ better than $n^3$ (\cit{CN} say that their method ``gives a very poor
-upper bound'' for $t_n$).
+\textbf{Earlier work} (see also \S\ref{sec:notverified}, item~5). Existence of an infinite perfect difference set, with the greedy step: \cit{Hall} (Theorem~3.1 and Lemma~3.1; no growth bound). Perfect difference sets with cubic growth: the greedy
+sequence of Erd\H{o}s (reported in \cit{PVE}), \cit{PVE} (the $i$-th element lies in
+$[C(i-1)^3, Ci^3)$) and \cit{Lev}. The model of the proof is \cit{AKS}: an infinite Sidon sequence with
+counting function $> (n\cdot\log n)^{1/3}/1000$, built from random blocks at geometric scales (the $i$-th
+block lies in $[2\cdot 10^i, 3\cdot 10^i]$), with a logarithmic gain over the greedy construction.
+\textbf{The closest earlier idea is \cit{Pol}}: Pollington (1986, Theorem~2) adapted the construction of
+\cit{AKS} to perfect difference sets (``$B_2$-bases'') and obtained the counting function
+$A(n) > (n\cdot\log n)^{1/3}/10^3$. In \cit{Pol} the missing differences are inserted one at a time, at
+rare steps; the counting function is controlled, and no bound for $a_n$ is stated. The present text covers
+all $n \le 2N$ in the stage of scale $N$, and takes the logarithmic gain from Theorem~STT (up to the value
+of a constant a special case of the conflict-free matching theorem of \cit{DP}; its proof is the nibble
+of \cit{DP}, see \S\ref{sec:stt}) in place of the independent-set lemma of \cit{AKS}. \cit{CN},
+\cit{Fang}, \cit{CF} construct perfect difference sets with a large counting function from Sidon sets;
+they contain no bound for $a_n$ better than $n^3$ (\cit{CN} say that their method ``gives a very poor
+upper bound'' for $t_n$). The closest earlier remark on the direction of the present proof that we found
+is a note of the GitHub user \texttt{memoatwit} (repository \texttt{memoatwit/erdos\_1194}, note dated
+10 June 2026). It says about Problem~1 of \cit{CN} that ``probabilistic and algebraic (projective-plane)
+constructions remain untested''. It contains no construction and no bound.
 
-\textbf{Structure.} \S\ref{sec:stt}: the Star Transversal Theorem (statement; source of the method;
-the second route). \S\ref{sec:far}: far blocks (Lemma~1) and the Stage Lemma (statement).
+\textbf{Structure.} \S\ref{sec:stt}: the Star Transversal Theorem (statement; relation to \cit{DP}; the
+second route). \S\ref{sec:far}: far blocks (Lemma~1) and the Stage Lemma (statement).
 \S\ref{sec:conflict}: the conflict system of one stage. \S\ref{sec:thinning}: random thinning.
 \S\ref{sec:apply}: application of Theorem~STT: Lemma~C, Lemma~4$^{+}$, Lemma~APP, (S1)--(S3).
 \S\ref{sec:invariant}: the invariant: (S4). \S\ref{sec:proofthm}: proof of Theorem~1 from the Stage
 Lemma. \S\ref{sec:notverified}: what is not verified by us. \S\ref{sec:tests}: numerical tests.
-Appendix~\ref{app:stt}: proof of Theorem~STT.
+Appendix~\ref{app:stt}: proof of Theorem~STT. Appendix~\ref{app:dp}: Theorem~STT with a smaller constant
+from \cit{DP, Theorem~1.16}.
 
 \section{The Star Transversal Theorem}\label{sec:stt}
 
 This section states the one tool of the proof. Its proof is in Appendix~\ref{app:stt}. The notation of
-this section ($S$, $V$, $K$, $k$, $a$, $\ell$, $s$) is used in this section, in Lemma~APP
-(\S\ref{sec:apply}) and in Appendix~\ref{app:stt} only.
+this section ($\fS$, $V$, $\cK$, $k$, $\nu$, $\ell$, $\psi$) is used in this section, in \S\ref{sec:far}
+($k$, $\nu$), in Lemma~APP (\S\ref{sec:apply}) and in the appendices only.
 
-All sets are finite. A \textbf{star system} $S = (V, K, \cl, \cand, \classes, \conf)$: $\cl : V \to K$;
-$\cand \subset V$ (candidates); $\classes \subset K$; $\conf$ a set of subsets of $\cand$, each of size
-$2$, $3$ or $4$, and $\cl$ is injective on each member of $\conf$ (``conflicts are transversal''). For
-$d \in K$: $\lst(d) := \{c \in \cand : \cl(c) = d\}$. For $c \in V$:
+All sets are finite. A \textbf{star system} $\fS = (V, \cK, \cl, \cand, \classes, \conf)$:
+$\cl : V \to \cK$; $\cand \subset V$ (candidates); $\classes \subset \cK$; $\conf$ a set of subsets of
+$\cand$, each of size $2$, $3$ or $4$, and $\cl$ is injective on each member of $\conf$ (``conflicts are
+transversal''). For $d \in \cK$: $\lst(d) := \{c \in \cand : \cl(c) = d\}$. For $c \in V$:
 \begin{itemize}[nosep]
 \item $\dg_j(c) := \#\{R \in \conf : c \in R,\ \abs{R} = j\}$;
 \item $\codeg(T) := \#\{R \in \conf : T \subset R\}$ for $T \subset V$;
@@ -178,53 +210,62 @@ $d \in K$: $\lst(d) := \{c \in \cand : \cl(c) = d\}$. For $c \in V$:
   $c_1$ and $x$, some $R' \in \conf$ contains $c_2$ and $x\}$.
 \end{itemize}
 
-A map $s : K \to V$ is a \textbf{good transversal} if $s(d) \in \lst(d)$ for all $d \in \classes$ and no
-$R \in \conf$ is a subset of $s(\classes)$.
+A map $\psi : \classes \to \cand$ is a \textbf{good transversal} if $\psi(d) \in \lst(d)$ for all
+$d \in \classes$ and no $R \in \conf$ is a subset of $\psi(\classes)$. (The map is defined on the classes
+only. If $\classes = \emptyset$, the empty map is a good transversal.)
 
 \begin{named}{Theorem STT (Star Transversal Theorem; proved in Appendix~\ref{app:stt})}
-For all integers $k, a \ge 0$ there are $\alpha > 0$ and an integer $\ell_0 \ge 0$ such that for every star
-system $S$ and every integer $\ell \ge \ell_0$ the following holds. If
+For all integers $k, \nu \ge 0$ there are $\alpha > 0$ and an integer $\ell_0 \ge 0$ such that for every
+star system $\fS$ and every integer $\ell \ge \ell_0$ the following holds. If
 \begin{itemize}[nosep]
-\item[\textup{(Q0)}] $\abs{\classes} \le \ell^a$;
+\item[\textup{(Q0)}] $\abs{\classes} \le \ell^{\nu}$;
 \item[\textup{(Q1)}] $\abs{\lst(d)} \ge \ell$ for every $d \in \classes$;
   $\dg_j(c) \le \alpha\cdot\ell^{j-1}\cdot\log\ell$ for every $c \in \cand$ and $j \in \{2, 3, 4\}$;
 \item[\textup{(Q2)}] $\codeg(T) \le k$ for every $T \subset \cand$ with $\abs{T} \ge 2$;
-\item[\textup{(Q3)}] $\classDeg(c, f) \le k$ for every $c \in \cand$ and $f \in K$;
+\item[\textup{(Q3)}] $\classDeg(c, f) \le k$ for every $c \in \cand$ and $f \in \cK$;
 \item[\textup{(Q4)}] $\commonDeg(c_1, c_2) \le k$ for all distinct $c_1, c_2 \in \cand$,
 \end{itemize}
-then $S$ has a good transversal. One can take $\alpha = 1/200$ for all $k$, $a$.
+then $\fS$ has a good transversal. One can take $\alpha = 1/200$ for all $k$, $\nu$.
 \end{named}
 
 Remarks on the statement.
 \begin{itemize}[nosep]
-\item[(R1)] $k = 0$ or $a = 0$ are allowed. The hypotheses are monotone in $k$ and $a$ (for $\ell \ge 1$),
-  so the proof may assume $k \ge 1$, $a \ge 1$ and use $\alpha(k, a) := 1/200$,
-  $\ell_0(k, a) := \ell_0(\max(k,1), \max(a,1))$.
-\item[(R2)] Candidates whose class is not in $\classes$, and conflicts that contain such a candidate, play
+\item[(M1)] $k = 0$ or $\nu = 0$ are allowed. The hypotheses are monotone in $k$ and $\nu$ (for
+  $\ell \ge 1$), so the proof may assume $k \ge 1$, $\nu \ge 1$ and use $\alpha(k, \nu) := 1/200$,
+  $\ell_0(k, \nu) := \ell_0(\max(k,1), \max(\nu,1))$.
+\item[(M2)] Candidates whose class is not in $\classes$, and conflicts that contain such a candidate, play
   no role (\S A.3.1).
-\item[(R3)] (Q2) is used for $\abs{T} \in \{2, 3\}$ only. (Q3) and (Q4) are used for conflicts of
+\item[(M3)] (Q2) is used for $\abs{T} \in \{2, 3\}$ only. (Q3) and (Q4) are used for conflicts of
   \textbf{all} sizes. This is necessary for the present proof: a conflict of size $4$ becomes a conflict
   of size $2$ when two of its members are chosen, and the proof needs the bounded ``local'' numbers for
   these residual pairs.
-\item[(R4)] The hypothesis (Q0) is used (union bounds, \S A.6.9). The published theorem \cit{DP} does not
+\item[(M4)] The hypothesis (Q0) is used (union bounds, \S A.6.9). The published theorem \cit{DP} does not
   need it.
 \end{itemize}
 
 \medskip
 \textbf{What Theorem STT is, and the source of the method.} Theorem~STT is \textbf{not a new matching
-theorem}. It is a special case of the theorem of Delcourt and Postle on conflict-free matchings
-(\cit{DP}, Theorem~1.16; see also Glock, Joos, Kim, K\"uhn and Lichev \cit{GJKKL}): take the bipartite
-graph with one vertex for each class, one private vertex for each candidate $c$ and the edge
-$\{\cl(c), \pi_c\}$; then a good transversal is a conflict-avoiding matching that covers all classes. With
-that theorem one gets the statement of Theorem~STT with some constant $\alpha > 0$ and without the
-hypothesis (Q0); the value $\alpha = 1/200$ comes from the proof of Appendix~\ref{app:stt}. The method of
-the proof (conflict-free matchings by a semi-random ``nibble'') is that of \cit{DP} and \cit{GJKKL}, and
-the ``wasteful'' nibble with equalising coins is the standard method for colourings and independent
-transversals in locally sparse graphs. What we add is a direct, elementary proof of this special case:
-tail bounds of Bernstein type for sums of independent indicators, union bounds and counting. Two
-properties of the special case make this possible: the number of classes is polynomial in the list size,
-so union bounds replace the Local Lemma; and all codegree-type numbers are bounded by a constant, so tail
-bounds for sums of independent indicators replace Talagrand's inequality.
+theorem}. Up to the value of the constant $\alpha$ it is a special case of the theorem of Delcourt and
+Postle on conflict-free matchings (\cit{DP}, Theorem~1.16; see also \cit{GJKKL}): take the bipartite graph
+with one vertex for each class, one private vertex for each candidate $c$ and the edge
+$\{\cl(c), \pi_c\}$, and apply that theorem with $r = 2$, $g = 4$, $\beta = 1/2$,
+$D := \lfloor \ell/2\rfloor$. This gives the statement of Theorem~STT without the hypothesis (Q0), with
+$\ell_0$ depending on $k$ only, and with $\alpha$ equal to $1/9$ of the (unspecified, small) constant of
+\cit{DP}; it does not give $\alpha = 1/200$, which comes from the proof of Appendix~\ref{app:stt} and is
+not needed for Theorem~1. The derivation is written out in Appendix~\ref{app:dp}; it was checked by one AI
+referee.
+
+The proof of Appendix~\ref{app:stt} is the semi-random nibble of Delcourt and Postle \cit{DP} specialised
+to a disjoint union of stars: the random step, the wasteful deletion, the equalising coin flip, the
+weighted degree $\sum_j (j - 1)\cdot d_j/\lambda^{j-1}$ and its recursion, and the scheme ``rounds, then a
+finishing lemma'' are theirs (\cit{DP}, \S3.1, Definition~3.1, Lemmas~3.3 and 3.4). We changed three
+technical points, which the special case permits: no sparsification to girth five (bounded codegrees are
+used directly), tail bounds of Bernstein type and union bounds in place of Talagrand's inequality and the
+Local Lemma (this needs (Q0)), and a counting lemma in place of the Local Lemma in the last step.
+Conflict-free matchings were introduced independently by Glock, Joos, Kim, K\"uhn and Lichev
+\cit{GJKKL}, with a random greedy process; their theorem gives almost perfect matchings only. The star
+form of \cit{DP, Theorem~1.16} was used before: \cit{BDLP} apply that theorem to a disjoint union of
+stars, with the same dictionary and the same factor $2$ between the degree of a class and $D$.
 
 \textbf{Second route (version 1 of this text).} The conclusion of the Stage Lemma (\S\ref{sec:far}) also
 follows from \cit{DP, Theorem~1.16} used as a cited theorem. Version~1 of this text did this; it is in the
@@ -274,7 +315,7 @@ $x_2 = x_4$. This gives (a) and (b).
 
 \textbf{Constants.} $\theta := 1/60$. $\alpha := 1/200$ (the constant of Theorem~STT,
 \S\ref{sec:stt}). $C_1 := 2\cdot 10^{10}/(\alpha\cdot\theta) = 2.4\cdot 10^{14}$. $k := 7\cdot 10^{7}$,
-$a := 61$, and $\ell_0 := \ell_0(k, a)$ is the threshold of Theorem~STT for these $k$, $a$. $\Nst$ is a sufficiently large absolute constant: every
+$\nu := 61$, and $\ell_0 := \ell_0(k, \nu)$ is the threshold of Theorem~STT for these $k$, $\nu$. $\Nst$ is a sufficiently large absolute constant: every
 inequality in \S\ref{sec:conflict}--\S\ref{sec:invariant} between explicit functions of $N$ (for example
 $\abs{\Phz} \le 4.1\cdot N^2$, $W \ge 0.99\cdot P$, the bounds ``$\le N^{-1/2}$'', ``$\le 40\cdot N^{2.2}$'',
 ``$\le N^{-0.7}$'', ``$\le N^{-1.9}$'', ``$\le N^{-0.8}$'' of Lemma~4, every ``$\mu_j \le 1$'' of Lemma~5,
@@ -470,6 +511,10 @@ of them, say $c$, and the number of kept $S \supseteq T \cup \{c\}$ is bounded b
 over the at most $\abs{\Omega}^{i-1}$ sets $T$ of each size $j < i$.
 \end{proof}
 
+Convention for Lemma~4 and Lemma~4$^{+}$: for $c \in \Omega$ (kept or not), ``a triple (quadruple) of
+$H'$ through $c$'' is a triple (quadruple) of $\Hz$ through $c$ whose other members are kept; ``kept
+partners of $c$'' is used in the same way.
+
 \begin{namedup}{Lemma 4 (the thinned system)}
 For $N \ge \Nst$, with probability $\ge 3/4$ all of the following hold.
 \begin{itemize}[nosep]
@@ -538,7 +583,7 @@ $H'$ with $c$.
 
 \section{Application of Theorem STT: proof of (S1)--(S3)}\label{sec:apply}
 
-In this section $\alpha = 1/200$, $k = 7\cdot 10^{7}$, $a = 61$ and $\ell_0 = \ell_0(k, a)$ are as in
+In this section $\alpha = 1/200$, $k = 7\cdot 10^{7}$, $\nu = 61$ and $\ell_0 = \ell_0(k, \nu)$ are as in
 \S\ref{sec:far}, and $\boldsymbol{D := \lfloor \Dz/4\rfloor}$ (an integer; $D \ge \Dz/5$, $D \ge \ell_0$
 and $D \ge N^{\theta/2}$ for $N \ge \Nst$). For $j \in \{2, 3, 4\}$, $\Delta_j(H') :=$ the maximum over
 $c \in \Omega'$ of the number of elements of $H'$ of size $j$ that contain $c$. Theorem~STT needs the
@@ -574,8 +619,8 @@ linearly independent; so for some pair of indices the $2\times 2$ minor is non-z
 the classes ($\le n^3$) and the third base point ($\le W$), the other two base points are determined.
 $\le n^3W$ triples per pattern.
 
-\emph{Case II: $(\sigma'_i)_i = \eta\cdot(\sigma_i)_i$, $\eta \in \{\pm 1\}$.} The signs of a relation sum
-to $0$, so $\sigma'_{c_2} = \eta\cdot\sigma_{c_1}$. $\eta\cdot$(second relation) $-$ (first relation):
+\emph{Case II: $(\sigma'_i)_i = \varsigma\cdot(\sigma_i)_i$, $\varsigma \in \{\pm 1\}$.} The signs of a relation sum
+to $0$, so $\sigma'_{c_2} = \varsigma\cdot\sigma_{c_1}$. $\varsigma\cdot$(second relation) $-$ (first relation):
 $\sigma_{c_1}\cdot(q_2 - q_1) + \sum_i \sigma_i(\delta'_i - \delta_i)\cdot e_i = 0$. If
 $\delta'_i = \delta_i$ for all $i$, then $q_1 = q_2$, against $\pt(c_1) \cap \pt(c_2) = \emptyset$.
 Otherwise some $e_i$ has a non-zero coefficient and is determined by the pattern and the other two
@@ -593,8 +638,8 @@ Lemma~4 and Lemma~4$^{+}$ hold together with probability $\ge 1 - 9/40$, and Lem
   the number of kept $x \notin \{c_1, c_2\}$ such that $x$ shares an element of $H'$ with $c_1$ and an
   element of $H'$ with $c_2$ is at most $7\cdot 10^{7}$.
 \end{itemize}
-(``Quadruple of $H'$ through $c$'': a quadruple of $\Hz$ through $c$ whose other members are kept, as in
-\S\ref{sec:thinning}.)
+(``Quadruple of $H'$ through $c$'': a quadruple of $\Hz$ through $c$ whose other members are kept; this
+is the convention stated before Lemma~4.)
 \end{namedup}
 
 \begin{proof}
@@ -667,8 +712,8 @@ Theorem~STT is applied to $\Omega'$ and $H'$ (its proof makes the lists equal, \
 
 \begin{named}{Lemma APP (the hypotheses of Theorem STT; proved)}
 Let $N \ge \Nst$ and let $\Omega'$ satisfy Lemma~4(a)--(g) and Lemma~4$^{+}$(h), (i). Then the star system
-$V := \Omega$, $K := \Z$, $\cl := d(\cdot)$, $\cand := \Omega'$, $\classes := I$, $\conf := H'$ satisfies
-the hypotheses of Theorem~STT with $k := 7\cdot 10^{7}$, $a := 61$, $\ell := D$ and $\alpha = 1/200$.
+$V := \Omega$, $\cK := I$, $\cl := d(\cdot)$, $\cand := \Omega'$, $\classes := I$, $\conf := H'$ satisfies
+the hypotheses of Theorem~STT with $k := 7\cdot 10^{7}$, $\nu := 61$, $\ell := D$ and $\alpha = 1/200$.
 Hence there is $S \subset \Omega'$ with exactly one candidate of each class of $I$ and no element of $H'$
 (so none of $\Hz$) as a subset.
 \end{named}
@@ -714,8 +759,8 @@ $\le 2\cdot 10^{4}$ triples (Lemma~4(f)), $\le 6\cdot 10^{6}$ quadruples (h). $f
 
 (Q4): Lemma~4$^{+}$(i) ($c_1, c_2 \in \Omega'$ are kept and distinct).
 
-Theorem~STT gives a good transversal $s$. Put $S := s(I)$. Then $S \subset \Omega'$, $S$ has exactly one
-candidate of each class of $I$ ($s(d) \in \lst(d)$), and $S$ contains no element of $H'$, hence no element
+Theorem~STT gives a good transversal $\psi$. Put $S := \psi(I)$. Then $S \subset \Omega'$, $S$ has exactly one
+candidate of each class of $I$ ($\psi(d) \in \lst(d)$), and $S$ contains no element of $H'$, hence no element
 of $\Hz$ (an element of $\Hz$ inside $S \subset \Omega'$ is in $H'$).
 \end{proof}
 
@@ -922,24 +967,37 @@ for all $m \ge 2$. \qed
 
 \begin{enumerate}[leftmargin=2em]
 \item \textbf{The proof of Theorem STT (Appendix~\ref{app:stt}) and the application
-  (\S\ref{sec:apply}).} One AI referee pass (an agent that did not write the proof). Its verdict: ``STT
-  (\S1--\S8): correct. I re-derived every step of \S2--\S8, including every family count for Lemma~T,
-  every expectation, every numerical condition (n1)--(n13) and the count of \S6.9. I found no gap and no
-  false step.'' (these numbers are \S A.2--\S A.8 and \S A.6.9 here) and, for Lemma~C, the items (h), (i)
-  and Lemma~APP: ``correct after two minor fixes''; overall ``correct after the listed fixes; all fixes
-  are minor''. The fixes that concern the text are applied (change log). The referee's probabilities:
-  Theorem~STT is true as stated: 97\,\%; the proof of Appendix~\ref{app:stt} is correct up to local
-  repairs of constants: 93\,\%; \S\ref{sec:apply} (Lemma~C, Lemma~4$^{+}$, Lemma~APP) is correct up to
-  constants: 93\,\%, conditional on Lemma~3 and Lemma~4(a)--(g), which that referee read and did not
-  derive again in full. These are estimates of an AI agent. The tail bounds were checked by hand only; no
-  computation can reach the sizes at which the constants of the proof ($\gamma = 10^{-2}$,
+  (\S\ref{sec:apply}).} One AI referee pass on the proof text (an agent that did not write the proof),
+  before the assembly. Its verdict: ``STT (\S1--\S8): correct. I re-derived every step of \S2--\S8,
+  including every family count for Lemma~T, every expectation, every numerical condition (n1)--(n13) and
+  the count of \S6.9. I found no gap and no false step.'' (these numbers are \S A.2--\S A.8 and \S A.6.9
+  here, and ``Lemma~T'' there is (P4) here) and, for Lemma~C, the items (h), (i) and Lemma~APP: ``correct
+  after two minor fixes''; overall ``correct after the listed fixes; all fixes are minor''. One of the two
+  fixes concerns this text and is applied (no trimming); the other concerns a draft Lean statement. The
+  referee's probabilities: Theorem~STT is true as stated: 97\,\%; the proof of Appendix~\ref{app:stt} is
+  correct up to local repairs of constants: 93\,\%; \S\ref{sec:apply} (Lemma~C, Lemma~4$^{+}$, Lemma~APP)
+  is correct up to constants: 93\,\%, conditional on Lemma~3 and Lemma~4(a)--(g), which that referee read
+  and did not derive again in full. These are estimates of an AI agent. The tail bounds were checked by
+  hand only; no computation can reach the sizes at which the constants of the proof ($\gamma = 10^{-2}$,
   $\delta = 10^{-3}$, $k = 7\cdot 10^{7}$) operate (\S\ref{sec:tests}). \S A.9 was read by that referee and
-  not derived again. There was one referee pass only, and no human reader.
-\item \textbf{The assembly of this version.} Version~2 was assembled by an editing agent from two texts
-  that were refereed separately: version~1 (\S0--\S9 there) and the proof text of Theorem~STT with its
-  application. \textbf{The assembled text as a whole was not refereed after the assembly.} The change log
-  lists every change against the two texts. The LaTeX version is a conversion by hand of the markdown
-  file.
+  not derived again. No human reader.
+\item \textbf{The assembled text.} Version~2 was assembled by an editing agent from two texts that were
+  refereed separately: version~1 and the proof text of Theorem~STT with its application.
+  \textbf{Version~2 was then refereed once as a whole} by a further AI referee, which compared it by
+  program with the two source texts, derived \S\ref{sec:apply} and the interface between
+  \S\ref{sec:stt}, \S\ref{sec:apply} and Appendix~\ref{app:stt} again, derived a part of
+  Appendix~\ref{app:stt} again, and read all 28 pages of the PDF of version~2. Verdict: ``Correct after
+  the listed fixes. No fix changes a statement, a constant or a proof step.'' It found ``no error of the
+  assembly'' and no issue of the kinds false step, gap or missing hypothesis. Its estimates: below 3\,\%
+  that the assembly introduced an error that breaks the proof; 96\,\% that \S\ref{sec:apply} is correct as
+  written, given Lemma~3 and Lemma~4(a)--(g); \textbf{85\,\% that Theorem~1 is proved by the text as it
+  stood, up to local repairs of constants}. In its words, the remaining risk ``is not in the assembly. It
+  is in Appendix~A (\S A.6: one earlier referee pass; I re-derived a part only) and in Lemma~3 and Lemma~5
+  (which I read and did not derive again in full).'' All fixes of that report are applied in version~2.1.
+  \textbf{Version~2.1 itself was not refereed}: the renamed letters and labels (rename table in the change
+  log), Appendix~\ref{app:dp} as copied here, and the new sentences on other work were checked by the
+  editing agent only, with program comparisons of the markdown and LaTeX files. The LaTeX version is a
+  conversion by hand of the markdown file.
 \item \textbf{The second route.} The proof of \cit{DP, Theorem~1.16} was not verified by us in full; see
   version~1, \S8, items 1--3. The present proof of Theorem~1 does not use that theorem.
 \item \textbf{\S\ref{sec:far}--\S\ref{sec:thinning}, \S\ref{sec:invariant}, \S\ref{sec:proofthm}.} These
@@ -969,22 +1027,36 @@ for all $m \ge 2$. \qed
   sets; none has a statement on $a_n$ or $t_n$. Limits of the search: Google Scholar and MathSciNet were
   not available; arXiv full text is not searchable; Chen--Fang, ``On a problem of Cilleruelo and
   Nathanson, II'' (2022) was also read in full text: it concerns Problem~4.3 of \cit{CN} (prescribed
-  difference and sum functions) and has no statement on $a_n$. Two further items were not read in full
-  text (J.-H.~Fang, J.~Number Theory 260 (2024), 223--231: abstract, introduction and main theorem only,
-  on representation functions for sums; a survey of Cilleruelo in Spanish, 2008: not obtained);
-  unpublished or unindexed work cannot be excluded. For Theorem~STT \textbf{no novelty is claimed}: it is
-  a special case of a published theorem (\S\ref{sec:stt}), and no literature search was made for its
-  direct proof.
-\item \textbf{Context statements of \S\ref{sec:statement} and \S\ref{sec:stt}} (the statements quoted
-  from \cit{Lev}, \cit{CN}, \cit{Pol}, \cit{PVE}, \cit{AKS}; the lower bound of \cit{Maz}, which is
-  Lean-verified by its author and was not re-checked by us; the equivalence with the Lean predicate; the
-  statement of \S\ref{sec:stt} that Theorem~STT, with some $\alpha$, follows from
-  \cit{DP, Theorem~1.16}) were not checked by a referee of this text. The derivation of Theorem~STT from
-  the cited theorem is a sketch of the project (one bipartite graph of stars,
-  $D := \lfloor \ell/2\rfloor$); it is not written out here and is not used.
+  difference and sum functions) and has no statement on $a_n$. Chen--Fang, Combinatorica 31 (2011), 691--696, and J.-H.~Fang, SIAM J.~Discrete Math.\ 34 (2020),
+  2448--2456, were also read in full text: both concern prescribed representation functions (another
+  problem of \cit{CN}) and have no statement on $a_n$ or $t_n$. Two items were read in part: J.-H.~Fang, J.~Number Theory 260 (2024), 223--231 (abstract, introduction
+  and main theorem; on representation functions for sums), and the survey of J.~Cilleruelo, ``Conjuntos de
+  enteros con todas las diferencias distintas'', La Gaceta de la RSME 11 (2008), no.~1, 151--171 (the
+  section on perfect difference sets and the list of open problems, from a poor copy; it gives the
+  construction pair by pair and the density results of \cit{CN}, and has no statement on $t_n$ or $a_n$).
+  Each item of the list of the search was read in full or in part;
+  unpublished or unindexed work cannot be excluded.
+  A second reading of the sources of that search (a further AI agent, 2026-11-29; it read the sources in
+  full that the first search had read in part, and repeated the searches) did not change this result: no
+  source contains, implies or sketches $a_n = o(n^3)$ or $n^3/\log n$. It found the history that
+  \S\ref{sec:statement} now gives (\cit{Er80}, \cit{Hall} through \cit{AM}, the greedy sequence of Erd\H{o}s) and the note
+  of \texttt{memoatwit} quoted in \S\ref{sec:statement}. For Theorem~STT \textbf{no novelty is claimed}:
+  it is, up to the value of the constant $\alpha$, a special case of a published theorem
+  (\S\ref{sec:stt}, Appendix~\ref{app:dp}), its proof is the method of \cit{DP}, and no literature search
+  was made for its direct proof.
+\item \textbf{Statements on other work.} The statements quoted from \cit{Er80}, \cit{Lev}, \cit{CN},
+  \cit{Pol}, \cit{PVE}, \cit{AKS} were read in the papers by AI agents (the last by the agent of the
+  second reading); \cit{Hall} (Theorem~3.1, Lemma~3.1) was read after that, by the coordinating agent and, for these two statements, by the editing agent. The lower bound of \cit{LB}:
+  the referee of version~2 opened the description of that repository (statement, constant, range of $B$,
+  dates); the Lean proof was not built or re-checked by us. The equivalence with the Lean predicate of
+  \S\ref{sec:statement} was not checked by a referee. The relation of Theorem~STT to
+  \cit{DP, Theorem~1.16} (\S\ref{sec:stt}, Appendix~\ref{app:dp}) and the comparison of the proof of
+  Appendix~\ref{app:stt} with the proof of \cit{DP} were written out and checked by one AI referee, which
+  read the statement and the definitions of \cit{DP} and the parts of its proof named in
+  \S\ref{sec:stt}; it did not check the proof of \cit{DP, Theorem~1.16}.
 \item \textbf{No formal proof.} There is no Lean proof of Theorem~1 and none of Theorem~STT. A
-  formalization is in progress. The Lean file of the repository proves the classical bound
-  $a_n \le 16\cdot n^3$ only. No human mathematician has read this text.
+  formalization is in progress (see the README of the repository). The Lean file of the repository proves
+  the classical bound $a_n \le 16\cdot n^3$ only. No human mathematician has read this text.
 \end{enumerate}
 
 \section{Numerical tests (programs of AI agents; nothing here is a proof)}\label{sec:tests}
@@ -995,18 +1067,22 @@ for all $m \ge 2$. \qed
   $[1, 2N_j]$, $\max A_j \le 3P_j$, (R5)): 4 runs, 6 or 7 stages, up to $N = 512$ and $\abs{A} = 1698$:
   all checks passed.
 \item Existence of transversals beyond counting (a program of the author agent, not in this repository):
-  six nested stages $N = 16 \dots 512$ at conflict ratio $(4n\abs{\Phi} + 8n^3)/P = 12$; first-stage
+  six nested stages $N = 16 \dots 512$ at conflict ratio $(4n\abs{\Phz} + 8n^3)/P = 12$; first-stage
   threshold of a random sequential choice at conflict ratio $\approx 1.6\cdot\log P$, i.e.\
   $P \approx 12.6\cdot N^3/\log N$, for $N = 16 \dots 256$.
 \item The invariant: $\max_{u \ne 0} r_A(u)/N$ between $18$ and $40$ in all runs, not growing with $N$.
 \item The round of Appendix~\ref{app:stt}, program of the author of the proof
   (\texttt{tests/stt\_sim.c}): random star systems, the round of \S A.5 exactly, then a greedy completion.
-  In the 21 of 24 runs in which the completion did not get stuck, the final choice had one candidate for
-  each class and contained 0 of the original conflicts; the completion got stuck in 3 runs with initial
-  weight $\omega_0 = 2$. The mean list size and the mean weight follow the first-order formulas of
-  \S A.9; the fluctuations have the size that the tail bounds give. At these sizes ($\varepsilon$ between
-  $0.1$ and $0.2$) the maximal weight does not follow the schedule, and in most rounds some class has
-  fewer survivors than the schedule wants.
+  The author reports 24 runs: in the 21 runs in which the completion did not get stuck, the final choice
+  had one candidate for each class and contained 0 of the original conflicts; the completion got stuck in
+  3 runs with initial weight $\omega_0 = 2$. \textbf{Raw outputs exist for 5 complete runs} (and for one
+  run that was cut) in \texttt{tests/reference/}; in these 5 runs the completion did not get stuck and 0
+  original conflicts were inside the final choice. The other runs, among them the 3 stuck runs, have no
+  saved output; their numbers come from the report of the author only. Also from that report only: the
+  mean list size and the mean weight follow the first-order formulas of \S A.9, and the fluctuations have
+  the size that the tail bounds give. At these sizes ($\varepsilon$ between $0.1$ and $0.2$) the maximal
+  weight does not follow the schedule, and in most rounds some class has fewer survivors than the schedule
+  wants. Two more runs of this repository are in \texttt{tests/output/}.
 \item The round of Appendix~\ref{app:stt}, independent program of the referee
   (\texttt{tests/ref\_sim.py}): the expectation identities of \S A.6.1, \S A.6.3--\S A.6.4, \S A.6.8 agree
   with Monte Carlo totals within sampling error; the deterministic inequalities (the inequality behind
@@ -1029,18 +1105,21 @@ for all $m \ge 2$. \qed
 \subsection{Conventions and notation of this appendix}\label{A1}
 
 This appendix proves Theorem~STT of \S\ref{sec:stt}. $\log$ = natural logarithm. All sets are finite.
-\textbf{The notation of this appendix is local.} The letters $A$, $B$, $D$, $E$, $G$, $I$, $K$, $L$, $M$,
-$N$, $P$, $Q$, $S$, $T$, $U$, $X$, $Y$, $Z$ and $\lambda$, $\omega$, $\kappa$, $\theta$, $\varepsilon$,
-$\gamma$, $\delta$, $\mu$, $\tau$, $p$, $s$, $m$, $h$, $t$ are used with the meanings that are defined
-here. These are not the meanings of \S\ref{sec:statement}--\S\ref{sec:tests} (examples: here $L(d)$ is a
-list of candidates, $P(c)$ is a set of pair partners, $p = \varepsilon/\lambda$,
-$\varepsilon = \ell^{-1/3}$, $\theta = \kappa + \gamma\varepsilon$, $T$ is a number of rounds or a set, $s$
-is a number or a candidate, and Claim~A, Claim~B are statements). The two parts of the text were written
-and refereed separately; the notation was not unified, so that this appendix stays equal to the refereed
-text. The tools (P1)--(P4) below are for coordinates with unequal probabilities; (T1), (T2) and Lemma~T of
+$\fS$, $V$, $\cK$, $\cl$, $\cand$, $\classes$, $\conf$, $\lst$, $k$, $\nu$, $\ell$, $\alpha$, $\psi$ are
+those of \S\ref{sec:stt}; the candidates are called $c$, $c'$, $x$, $y$ (and $y'$). \textbf{Some letters
+have another meaning here than in \S\ref{sec:statement}--\S\ref{sec:tests}.} They are: $A$ (a set of live
+conflicts), $B_T$ (an event), $D^{(i)}$ (a count), $E$ (the set of coordinates), $G$, $I$ (an index set),
+$L$ (lists), $M$ and $m$ (the chosen candidates), $N$ (a set of candidates or a count), $P(c)$ (the pair
+partners of $c$), $Q$ (a set), $S$, $S_\iota$ (subsets of $E$), $S^1$, $S^2$ (counts), $T$ (a set, or the
+number of rounds), $U$ (the unserved classes), $X$, $Y$, $Z$ (random quantities); $\lambda$ (list size),
+$\omega$ (weight cap), $\kappa = \varepsilon\omega$, $\theta = \kappa + \gamma\varepsilon$,
+$\varepsilon = \ell^{-1/3}$, $\gamma = 1/100$, $\delta = 1/1000$, $\mu$, $\tau$, $p = \varepsilon/\lambda$,
+$h$, $t$, and the conditions (n1)--(n13). Claim~A and Claim~B are statements. The letter $s$ is a number in
+both parts (the parameter of the tail bounds; here $s = (4\nu + 4)\cdot\log\ell + 7$). The tools
+(P1)--(P4) below are for coordinates with unequal probabilities; (T1), (T2) and Lemma~T of
 \S\ref{sec:thinning} are the forms with equal probabilities that
 \S\ref{sec:thinning}--\S\ref{sec:invariant} use. The equation numbers (A3.1), (A6.1)--(A6.4) are those of
-this appendix.
+this appendix. In version~2.1 some letters of this appendix were changed (rename table in the change log).
 
 \subsection{Tools}\label{A2}
 
@@ -1125,18 +1204,18 @@ no correlation inequality.
 
 \subsection{Reduction, states, live conflicts}\label{A3}
 
-Fix $k \ge 1$, $a \ge 1$, a star system $S$ and $\ell$ with (Q0)--(Q4), $\alpha := 1/200$, and
+Fix $k \ge 1$, $\nu \ge 1$, a star system $\fS$ and $\ell$ with (Q0)--(Q4), $\alpha := 1/200$, and
 $\ell \ge \ell_0$ ($\ell_0$ is fixed in \S A.4.2).
 
 \subsubsection{The trimmed system}
 For every $d \in \classes$ choose $L_0(d) \subset \lst(d)$ with $\abs{L_0(d)} = \ell$ exactly.
 $\cL_0 := \bigcup_{d \in \classes} L_0(d)$. $\conf_0 := \{R \in \conf : R \subset \cL_0\}$.
 
-\textbf{Lemma D1.} If $s(d) \in L_0(d)$ for all $d \in \classes$ and no $R \in \conf_0$ is a subset of
-$s(\classes)$, then $s$ is a good transversal of $S$. \emph{Proof.} A conflict
-$R \subset s(\classes) \subset \cL_0$ is in $\conf_0$. \qed
+\textbf{Lemma D1.} If $\psi(d) \in L_0(d)$ for all $d \in \classes$ and no $R \in \conf_0$ is a subset of
+$\psi(\classes)$, then $\psi$ is a good transversal of $\fS$. \emph{Proof.} A conflict
+$R \subset \psi(\classes) \subset \cL_0$ is in $\conf_0$. \qed
 
-All quantities $\dg$, $\codeg$, $\classDeg$, $\commonDeg$ of $S$ are upper bounds for the same quantities
+All quantities $\dg$, $\codeg$, $\classDeg$, $\commonDeg$ of $\fS$ are upper bounds for the same quantities
 computed with $\conf_0$ in place of $\conf$. From now on ``conflict'' means an element of $\conf_0$.
 
 \subsubsection{States}
@@ -1167,7 +1246,7 @@ $d_j(c) := \abs{\cR_j(c)}$, and the \textbf{weight}
 \[
   w(c) := d_2(c)/\lambda + 2\cdot d_3(c)/\lambda^2 + 3\cdot d_4(c)/\lambda^3.
 \]
-$P(c) := \{s \in \cL : \res(R) = \{c, s\} \text{ for some } R \in \cR\}$ (the \emph{pair partners} of $c$).
+$P(c) := \{y \in \cL : \res(R) = \{c, y\} \text{ for some } R \in \cR\}$ (the \emph{pair partners} of $c$).
 $\abs{P(c)} \le d_2(c)$. Note: two live conflicts can have the same residue; $d_j$ counts live conflicts
 (with this multiplicity), $P(c)$ is a set.
 
@@ -1182,9 +1261,9 @@ Consequences of (J3), used all the time: for every $c \in \cL$
 \begin{itemize}[nosep]
 \item[(K2)] for distinct $c$, $c'$: $\#\{R \in \cR : c, c' \in R\} \le k$; the same for three distinct
   candidates;
-\item[(K3)] for $s \in \cL$ and a class $f$:
-  $\#\{R \in \cR : s \in R,\ R \text{ has a member} \ne s \text{ in } L_0(f)\} \le k$; in particular
-  $\#\{c \in L(f) : s \in P(c)\} \le k$;
+\item[(K3)] for $y \in \cL$ and a class $f$:
+  $\#\{R \in \cR : y \in R,\ R \text{ has a member} \ne y \text{ in } L_0(f)\} \le k$; in particular
+  $\#\{c \in L(f) : y \in P(c)\} \le k$;
 \item[(K4)] for distinct $c_1$, $c_2$:
   $\#\{x \in \cL \setminus \{c_1, c_2\} : \text{some } R \in \cR \text{ contains } c_1, x \text{ and some }
   R' \in \cR \text{ contains } c_2, x\} \le k$.
@@ -1192,7 +1271,7 @@ Consequences of (J3), used all the time: for every $c \in \cL$
 
 \begin{proof}
 $\cR \subset \conf_0 \subset \conf$, so these are (Q2), (Q3), (Q4). For the last claim of (K3): each
-$c \in L(f)$ with $s \in P(c)$ gives a live conflict $R_c \ni s, c$; a conflict has at most one member in
+$c \in L(f)$ with $y \in P(c)$ gives a live conflict $R_c \ni y, c$; a conflict has at most one member in
 $L_0(f)$, so $c \mapsto R_c$ is injective.
 \end{proof}
 
@@ -1208,7 +1287,7 @@ $w(c) \le (1 + 2 + 3)\cdot\alpha\cdot\log\ell = \omega_0$.
 $\alpha := 1/200$. $\gamma := 1/100$. $\delta := 1/1000$. Given $\ell$:
 \[
   \varepsilon := \ell^{-1/3},\qquad \omega_0 := 6\alpha\cdot\log\ell = 0.03\cdot\log\ell,\qquad
-  s := (4a + 4)\cdot\log\ell + 7.
+  s := (4\nu + 4)\cdot\log\ell + 7.
 \]
 Schedule: $\lambda_0 := \ell$; for $i \ge 0$: $\omega_{i+1} := \omega_i\cdot(1 - \varepsilon/2)$,
 $\kappa_i := \varepsilon\cdot\omega_i$, $\theta_i := \kappa_i + \gamma\varepsilon$,
@@ -1216,12 +1295,12 @@ $\lambda_{i+1} := \lceil\lambda_i\cdot(1 - \theta_i)\rceil$. $T :=$ the least $i
 $\omega_i \le 1/8$.
 
 \subsubsection{The conditions on $\ell$}
-$\ell_0 = \ell_0(k, a)$ is any integer such that for all $\ell \ge \ell_0$ (each holds for all large
-$\ell$, because $\varepsilon = \ell^{-1/3}$ and $\omega_0, s = O_a(\log\ell)$):
+$\ell_0 = \ell_0(k, \nu)$ is any integer such that for all $\ell \ge \ell_0$ (each holds for all large
+$\ell$, because $\varepsilon = \ell^{-1/3}$ and $\omega_0, s = O_{\nu}(\log\ell)$):
 \begin{itemize}[nosep]
-\item[(E1)] $10^{7}\cdot k^2\cdot(1 + \omega_0)^3\cdot s^3\cdot\varepsilon \le 1$;
-\item[(E2)] $\varepsilon\cdot\ell^{3/4} \ge 10^{10}\cdot k^2\cdot(1 + \omega_0)\cdot s^4$;
-\item[(E3)] $\ell^{0.13} \ge 2\cdot(1 + 8\omega_0)^{0.04}$.
+\item[(L1)] $10^{7}\cdot k^2\cdot(1 + \omega_0)^3\cdot s^3\cdot\varepsilon \le 1$;
+\item[(L2)] $\varepsilon\cdot\ell^{3/4} \ge 10^{10}\cdot k^2\cdot(1 + \omega_0)\cdot s^4$;
+\item[(L3)] $\ell^{0.13} \ge 2\cdot(1 + 8\omega_0)^{0.04}$.
 \end{itemize}
 
 \subsubsection{Lemma S (schedule)}
@@ -1233,7 +1312,7 @@ $\lambda_i \ge 10^{10}k^2$.}
 
 \begin{proof}
 (a) is the definition ($T$ is finite because $\omega_i \to 0$). (b)
-$\theta_i \le \varepsilon(\omega_0 + 1) \le 10^{-7}$ by (E1) ($k, s \ge 1$). (c)
+$\theta_i \le \varepsilon(\omega_0 + 1) \le 10^{-7}$ by (L1) ($k, s \ge 1$). (c)
 $\lambda_{i+1} \le \lambda_i$ as $\theta_i \ge 0$ and $\lambda_i$ is an integer. Lower bound:
 $\lambda_{i+1} \ge \lambda_i(1 - \theta_i) \ge \lambda_i\cdot e^{-2\theta_i}$ ($1 - x \ge e^{-2x}$ for
 $0 \le x \le 1/2$). So $\lambda_i \ge \ell\cdot\exp(-2\sum_{r<i} \theta_r)$ and for $i \le T$
@@ -1250,7 +1329,7 @@ $\varepsilon T < 2\cdot\log(8\omega_0) + \varepsilon$. Hence
   \ge \ell^{1 - 24\alpha}\cdot(1 + 8\omega_0)^{-0.04}/2 = \ell^{0.88}\cdot(1 + 8\omega_0)^{-0.04}/2
   \ge \ell^{3/4}
 \]
-by (E3). If $T = 0$ there is nothing to show. (d) from (c) and (E2); $\varepsilon \le 1$.
+by (L3). If $T = 0$ there is nothing to show. (d) from (c) and (L2); $\varepsilon \le 1$.
 \end{proof}
 
 \subsection{The round: construction and deterministic part}\label{A5}
@@ -1275,7 +1354,7 @@ with probability $p$; $Z_c := \xi_{(c,\mathrm{coin})}$ with probability
 \]
 $0 \le \rho_c \le \kappa \le 1$:
 $p\cdot\abs{P(c)} \le p\cdot d_2(c) \le (\varepsilon/\lambda)\cdot\omega\lambda = \kappa$ by (A3.1).
-$\abs{E} = 2\abs{\cL} \le 2\cdot\ell^a\cdot\ell$. ``Selected'' for a set of candidates refers to the
+$\abs{E} = 2\abs{\cL} \le 2\cdot\ell^{\nu}\cdot\ell$. ``Selected'' for a set of candidates refers to the
 $\Sel$-coordinates. $\Sel := \{c : \Sel(c) = 1\}$.
 
 \subsubsection{Definitions (functions of the outcome)}
@@ -1354,7 +1433,7 @@ to $\Sel$, not to $M'$.
 
 Setting of \S A.5 and (RC). All failure probabilities are $\le$ (number of elementary events)$\cdot e^{-s}$;
 the elementary events are counted in \S A.6.9. Numerical conditions are marked (n1)--(n13) and are
-verified in \S A.6.10 from (RC). $K := k^2 + k \le 2k^2$.
+verified in \S A.6.10 from (RC). $k_2 := k^2 + k \le 2k^2$.
 
 \subsubsection{(A) Lists}
 \textbf{Claim A.} For every class $d \in U$, except on elementary events:
@@ -1364,24 +1443,24 @@ $\abs{\Surv(d)} \ge \lambda(1 - \theta)$ and so $\abs{\Surv(d)} \ge \lambda'$.
 A killed $c \in L(d)$ has $Z_c = 1$, or a selected pair partner, or is blocked by some $R$ with
 $\abs{\res(R)} \ge 3$. So $\#\text{killed} \le Y_1 + Y_2$ with
 \begin{align*}
-  Y_1 &:= \sum_{c \in L(d)} Z_c + \sum_{s \in \cL} a_s\cdot\Sel(s),\qquad a_s := \#\{c \in L(d) : s \in P(c)\},\\
+  Y_1 &:= \sum_{c \in L(d)} Z_c + \sum_{y \in \cL} a_y\cdot\Sel(y),\qquad a_y := \#\{c \in L(d) : y \in P(c)\},\\
   Y_2 &:= \#\{(c, R) : c \in L(d),\ R \in \cR_3(c) \cup \cR_4(c),\ \res(R) \setminus \{c\} \subset \Sel\}.
 \end{align*}
 
-\emph{$Y_1$.} Weights: $0 \le a_s \le k$ by (K3); $b := k$.
+\emph{$Y_1$.} Weights: $0 \le a_y \le k$ by (K3); $b := k$.
 $\E Y_1 = \sum_{c \in L(d)} (\rho_c + p\abs{P(c)}) = \kappa\lambda$ \textbf{exactly}
-($\sum_s a_s = \sum_{c \in L(d)} \abs{P(c)}$). (P1) with $\mu^{+} := \kappa\lambda$ and
+($\sum_y a_y = \sum_{c \in L(d)} \abs{P(c)}$). (P1) with $\mu^{+} := \kappa\lambda$ and
 $t := \gamma\varepsilon\lambda/2$: exponent
 $t^2/(2k(\kappa\lambda + t/3)) = \gamma^2\varepsilon\lambda/(8k(\omega + \gamma/6))
 \ge \gamma^2\varepsilon\lambda/(8k(\omega_0 + 1)) \ge s$ by (n4). So
 $Y_1 \le \kappa\lambda + \gamma\varepsilon\lambda/2$ except on one elementary event.
 
 \emph{$Y_2$, residues of size $3$.} Family: index $(c, R)$ with $c \in L(d)$, $R \in \cR_3(c)$; set
-$\res(R) \setminus \{c\}$ (a $2$-set of $\Sel$-coordinates). Multiplicity: a $2$-set $\{s, s'\}$ occurs
-for $\le k$ indices ($R \supset \{s, s'\}$, (K2); $R$ determines $c$).
+$\res(R) \setminus \{c\}$ (a $2$-set of $\Sel$-coordinates). Multiplicity: a $2$-set $\{y, y'\}$ occurs
+for $\le k$ indices ($R \supset \{y, y'\}$, (K2); $R$ determines $c$).
 $\mu(\emptyset) = p^2\cdot\sum_{c \in L(d)} d_3(c) \le p^2\cdot\lambda\cdot\omega\lambda^2/2
-= \varepsilon^2\omega\lambda/2 =: \mu_0$. $\mu(\{s\}) = p\cdot\#\{(c, R) : s \in R\} \le p\cdot k =: \mu_1$
-by (K3) ($R$ is a live conflict through $s$ with another member in $L(d)$; $R$ determines $c$). By (n5)
+= \varepsilon^2\omega\lambda/2 =: \mu_0$. $\mu(\{y\}) = p\cdot\#\{(c, R) : y \in R\} \le p\cdot k =: \mu_1$
+by (K3) ($R$ is a live conflict through $y$ with another member in $L(d)$; $R$ determines $c$). By (n5)
 $e^2\mu_1 \le s$, so $\tau_1 = s$. (P4), $i = 2$:
 count $\le 2k\cdot\max(e^2\varepsilon^2\omega\lambda/2, s)\cdot s \le \gamma\varepsilon\lambda/4$ by (n5).
 
@@ -1421,17 +1500,17 @@ By (A3.1): $(j - 1)\cdot d \le \omega\lambda^{j-1}$.
 A \textbf{cause} for $R \in A$ is one of
 \begin{itemize}[nosep]
 \item $(z, c')$ with $c' \in \cO(R)$; variable $Z_{c'}$; \emph{true} if $Z_{c'} = 1$;
-\item $(b, c', s)$ with $c' \in \cO(R)$, $s \in P(c')$, $s \ne c$; variable $\Sel(s)$; \emph{true} if
-  $\Sel(s) = 1$;
-\item $(u, c', s)$ with $c' \in \cO(R)$, $s \in L(\cl(c'))$ ($s = c'$ allowed); variable $\Sel(s)$;
-  \emph{true} if $\Sel(s) = 1$; \emph{effective} if moreover the class $\cl(c')$ is clean.
+\item $(b, c', y)$ with $c' \in \cO(R)$, $y \in P(c')$, $y \ne c$; variable $\Sel(y)$; \emph{true} if
+  $\Sel(y) = 1$;
+\item $(u, c', y)$ with $c' \in \cO(R)$, $y \in L(\cl(c'))$ ($y = c'$ allowed); variable $\Sel(y)$;
+  \emph{true} if $\Sel(y) = 1$; \emph{effective} if moreover the class $\cl(c')$ is clean.
 \end{itemize}
 
-(The condition $s \ne c$ in the causes of type $b$ is necessary: for $j = 2$ the coefficient of $\Sel(c)$
+(The condition $y \ne c$ in the causes of type $b$ is necessary: for $j = 2$ the coefficient of $\Sel(c)$
 would be $d_2(c)$, which is not bounded by $k^2$.)
 
-A true cause $(z, c')$ or $(b, c', s)$ implies that $c'$ is killed (in the second case $c'$ is blocked by
-the live conflict with residue $\{c', s\}$). An effective cause $(u, c', s)$ implies that $\cl(c')$ is
+A true cause $(z, c')$ or $(b, c', y)$ implies that $c'$ is killed (in the second case $c'$ is blocked by
+the live conflict with residue $\{c', y\}$). An effective cause $(u, c', y)$ implies that $\cl(c')$ is
 clean. Let $m_R$ be the number of true causes of the types $z$, $b$ plus the number of effective causes
 of type $u$, and $m^{\circ}_R \ge m_R$ the number of all true causes for $R$. Then, since
 $\mathbf{1}[m \ge 1] \ge m - \binom{m}{2}$ for integers $m \ge 0$:
@@ -1443,34 +1522,34 @@ $\mathbf{1}[m \ge 1] \ge m - \binom{m}{2}$ for integers $m \ge 0$:
 \emph{The first sum.} $\sum_R m_R = Y^z + Y^b + Y^u_{\mathrm{eff}}$ with
 \begin{align*}
   Y^z &:= \sum_{c' \in N} g(c')\cdot Z_{c'},\\
-  Y^b &:= \sum_{s \in \cL,\ s \ne c} h(s)\cdot\Sel(s),\qquad h(s) := \sum_{c' \in N : s \in P(c')} g(c'),\\
+  Y^b &:= \sum_{y \in \cL,\ y \ne c} h(y)\cdot\Sel(y),\qquad h(y) := \sum_{c' \in N : y \in P(c')} g(c'),\\
   Y^u_{\mathrm{eff}} &:= \sum_{f \in U} G(f)\cdot\mathbf{1}[f \text{ clean}]
 \end{align*}
-(for clean $f$ exactly one $s \in L(f)$ is selected, so each $R$ with a member $c'$ in $L(f)$ has exactly
-one effective cause $(u, c', s)$). For a class $f$ let $n_f := \abs{L(f) \cap \Sel}$ and
-$\beta_f := \#\{s \in L(f) \cap \Sel : s \text{ blocked}\}$. Then
+(for clean $f$ exactly one $y \in L(f)$ is selected, so each $R$ with a member $c'$ in $L(f)$ has exactly
+one effective cause $(u, c', y)$). For a class $f$ let $n_f := \abs{L(f) \cap \Sel}$ and
+$\beta_f := \#\{y \in L(f) \cap \Sel : y \text{ blocked}\}$. Then
 $\mathbf{1}[f \text{ clean}] \ge n_f - n_f(n_f - 1) - \beta_f$ ($n_f = 0$: $0 \ge 0$; $n_f = 1$: equality;
 $n_f \ge 2$: the right side is $\le 0$). So
 $Y^u_{\mathrm{eff}} \ge Y^u - \Dist_1 - \Dist_2$ with
 \[
-  Y^u := \sum_{s \in \cL} G(\cl(s))\cdot\Sel(s),\qquad \Dist_1 := \sum_f G(f)\cdot n_f(n_f - 1),\qquad
+  Y^u := \sum_{y \in \cL} G(\cl(y))\cdot\Sel(y),\qquad \Dist_1 := \sum_f G(f)\cdot n_f(n_f - 1),\qquad
   \Dist_2 := \sum_f G(f)\cdot\beta_f.
 \]
 
 \emph{The second sum.} $\binom{m^{\circ}_R}{2}$ is the number of unordered pairs of distinct true causes
 for $R$. Two distinct causes for the same $R$ have the same variable only in the cases
-$\{(b, c', s), (b, c'', s)\}$ with $c' \ne c''$, and $\{(b, c', s), (u, c'', s)\}$ (then $c'' \ne c'$,
-because $s \in P(c')$ is in another class than $c'$). Call these pairs \emph{degenerate}, the others
+$\{(b, c', y), (b, c'', y)\}$ with $c' \ne c''$, and $\{(b, c', y), (u, c'', y)\}$ (then $c'' \ne c'$,
+because $y \in P(c')$ is in another class than $c'$). Call these pairs \emph{degenerate}, the others
 \emph{proper}. $\Deg :=$ the number of ($R$, degenerate pair of true causes); $\Over :=$ the number of
 ($R$, proper pair of true causes).
 
 \textbf{Lemma R3 (deterministic).} For every outcome:
 $X_j(c) \ge Y - \Dist_1 - \Dist_2 - \Deg - \Over$, where $Y := Y^z + Y^b + Y^u$ is a linear form in the
-independent coordinates with coefficients in $[0, K]$: the coefficient of $Z_{c'}$ is $g(c') \le k$, the
-coefficient of $\Sel(s)$ is $h(s)\cdot\mathbf{1}[s \ne c] + G(\cl(s)) \le k^2 + k$.
+independent coordinates with coefficients in $[0, k_2]$: the coefficient of $Z_{c'}$ is $g(c') \le k$, the
+coefficient of $\Sel(y)$ is $h(y)\cdot\mathbf{1}[y \ne c] + G(\cl(y)) \le k^2 + k$.
 
-($h(s) \le k\cdot\#\{c' \in N : s \in P(c')\} \le k\cdot k$: such a $c'$ shares a live conflict with $c$
-and one with $s$, $c \ne s$: (K4).)
+($h(y) \le k\cdot\#\{c' \in N : y \in P(c')\} \le k\cdot k$: such a $c'$ shares a live conflict with $c$
+and one with $y$, $c \ne y$: (K4).)
 
 \subsubsection{(B-i): the expectation of $Y$}
 $\E Y^z + \E Y^b = \sum_{c' \in N} g(c')\cdot(\rho_{c'} + p\cdot\abs{P(c') \setminus \{c\}})
@@ -1481,9 +1560,9 @@ for all $f \in U$ and (A6.1). So
   (j - 1)\cdot d\cdot(\kappa + \varepsilon - p) \le \E Y \le (j - 1)\cdot d\cdot(\kappa + \varepsilon)
   \le \varepsilon(\omega + 1)\cdot\omega\lambda^{j-1} =: \mu^{+}. \tag{A6.3}
 \]
-(P2) with $b := K$, $t := \delta\varepsilon\omega\lambda^{j-1}$: exponent
-$t^2/(2K\mu^{+}) = \delta^2\cdot\varepsilon\omega\lambda^{j-1}/(2K(\omega + 1))
-\ge \delta^2\varepsilon\lambda/(18K) \ge s$ by $\omega > 1/8$ ($\omega/(\omega + 1) \ge 1/9$) and (n7). So
+(P2) with $b := k_2$, $t := \delta\varepsilon\omega\lambda^{j-1}$: exponent
+$t^2/(2k_2\mu^{+}) = \delta^2\cdot\varepsilon\omega\lambda^{j-1}/(2k_2(\omega + 1))
+\ge \delta^2\varepsilon\lambda/(18k_2) \ge s$ by $\omega > 1/8$ ($\omega/(\omega + 1) \ge 1/9$) and (n7). So
 $Y \ge \E Y - \delta\varepsilon\omega\lambda^{j-1}$ except on one elementary event. And
 $(j - 1)\cdot d\cdot p \le \omega\lambda^{j-1}\cdot\varepsilon/\lambda
 \le \delta\varepsilon\omega\lambda^{j-1}$ by (n3). Hence
@@ -1497,25 +1576,25 @@ $2$-subsets of $L(f) \cap \Sel\}$. Family: index $(f, Q, r)$ with
 $Q \subset L(f)$, $\abs{Q} = 2$, $1 \le r \le 2G(f)$; set $Q$. Multiplicity $m := 2k$.
 $\mu(\emptyset) = \sum_f 2G(f)\cdot\binom{\lambda}{2}\cdot p^2 \le \varepsilon^2\cdot\sum_f G(f)
 \le \varepsilon^2\omega\lambda^{j-1} =: \mu_0$.
-$\mu(\{s\}) = 2G(\cl s)(\lambda - 1)p \le 2k\varepsilon =: \mu_1$; $\tau_1 = s$ by (n10). (P4), $i = 2$:
+$\mu(\{y\}) = 2G(\cl(y))(\lambda - 1)p \le 2k\varepsilon =: \mu_1$; $\tau_1 = s$ by (n10). (P4), $i = 2$:
 $\Dist_1 \le 2k\cdot 2\cdot\max(e^2\varepsilon^2\omega\lambda^{j-1}, s)\cdot s
 \le \delta\cdot\varepsilon\omega\lambda^{j-1}$ by (n10).
 
 \subsubsection{(B-i): $\Dist_2$ (a selected candidate that is blocked)}
-A selected blocked $s$ has a live $R'$ with $s \in \res(R') \subset \Sel$. So
+A selected blocked $y$ has a live $R'$ with $y \in \res(R') \subset \Sel$. So
 $\Dist_2 \le \sum_{i=2}^{4} D^{(i)}$,
-$D^{(i)} := \sum_{s \in \cL} G(\cl s)\cdot\#\{R' \in \cR_i(s) : \res(R') \subset \Sel\}$. Family for fixed
-$i$: index $(s, R', r)$ with $s \in \cL$, $R' \in \cR_i(s)$, $1 \le r \le G(\cl s)$; set $\res(R')$ (an
+$D^{(i)} := \sum_{y \in \cL} G(\cl(y))\cdot\#\{R' \in \cR_i(y) : \res(R') \subset \Sel\}$. Family for fixed
+$i$: index $(y, R', r)$ with $y \in \cL$, $R' \in \cR_i(y)$, $1 \le r \le G(\cl(y))$; set $\res(R')$ (an
 $i$-set of $\Sel$-coordinates).
 \begin{itemize}[nosep]
 \item Multiplicity: for an $i$-set $Q$,
-  $\#\{(s, R', r)\} \le \sum_{s \in Q} k\cdot\#\{R' : \res(R') = Q\} \le i\cdot k\cdot k$ (K2).
+  $\#\{(y, R', r)\} \le \sum_{y \in Q} k\cdot\#\{R' : \res(R') = Q\} \le i\cdot k\cdot k$ (K2).
   $m := i\cdot k^2$.
-\item $\mu(\emptyset) = p^i\cdot\sum_s G(\cl s)\cdot d_i(s)
+\item $\mu(\emptyset) = p^i\cdot\sum_y G(\cl(y))\cdot d_i(y)
   \le p^i\cdot(\omega\lambda^{i-1}/(i - 1))\cdot\lambda\cdot\sum_f G(f)
   \le \varepsilon^i\cdot\omega\cdot(j - 1)d \le \varepsilon^2\omega^2\lambda^{j-1} =: \mu_0$ (by (A3.1) for
-  $s$, by $\sum_{s \in \cL} G(\cl s) = \lambda\cdot\sum_f G(f)$, and (A6.1)).
-\item $\mu(\{x\}) = p^{i-1}\cdot\sum_{R' \in \cR_i(x)} \sum_{s \in \res(R')} G(\cl s)
+  $y$, by $\sum_{y \in \cL} G(\cl(y)) = \lambda\cdot\sum_f G(f)$, and (A6.1)).
+\item $\mu(\{x\}) = p^{i-1}\cdot\sum_{R' \in \cR_i(x)} \sum_{y \in \res(R')} G(\cl(y))
   \le p^{i-1}\cdot d_i(x)\cdot i\cdot k \le \varepsilon^{i-1}\cdot\omega\cdot k\cdot i/(i - 1)
   \le 2k\varepsilon\omega =: \mu_1$.
 \item $\abs{T} = 2$ ($i \ge 3$): $\mu(T) \le p^{i-2}\cdot k\cdot i\cdot k \le 4k^2p =: \mu_2$ (K2).
@@ -1527,12 +1606,12 @@ $\Dist_2 \le (4 + 18 + 96)\cdot k^2\cdot\max(e^2\varepsilon^2\omega^2\lambda^{j-
 \le \delta\cdot\varepsilon\omega\lambda^{j-1}$ by (n11).
 
 \subsubsection{(B-i): $\Deg$ and $\Over$ (two causes for one conflict)}
-\emph{$\Deg$.} $\Deg = \sum_{s \ne c} q(s)\cdot\Sel(s)$,
-$q(s) := \#\{(R, \text{degenerate pair with variable } \Sel(s))\}$. For one $R$ there are at most
-$\binom{3}{2} + 3\cdot 2 = 9$ degenerate pairs with a given $s$, and $R$ must have a member in $P(s)$:
-$q(s) \le 9k^2 =: b$ ((K4), (K2), as for $h(s)$).
-$\sum_s q(s) \le \sum_R \bigl(\sum_{c' \ne c''} \abs{P(c') \cap P(c'')}
-+ \sum_{(c',c''),\ c' \ne c''} \abs{P(c') \cap L(\cl c'')}\bigr) \le d\cdot(3k + 6k)$ by (K4) and (K3). So
+\emph{$\Deg$.} $\Deg = \sum_{y \ne c} q(y)\cdot\Sel(y)$,
+$q(y) := \#\{(R, \text{degenerate pair with variable } \Sel(y))\}$. For one $R$ there are at most
+$\binom{3}{2} + 3\cdot 2 = 9$ degenerate pairs with a given $y$, and $R$ must have a member in $P(y)$:
+$q(y) \le 9k^2 =: b$ ((K4), (K2), as for $h(y)$).
+$\sum_y q(y) \le \sum_R \bigl(\sum_{c' \ne c''} \abs{P(c') \cap P(c'')}
++ \sum_{(c',c''),\ c' \ne c''} \abs{P(c') \cap L(\cl(c''))}\bigr) \le d\cdot(3k + 6k)$ by (K4) and (K3). So
 $\E \Deg \le 9k\cdot d\cdot\varepsilon/\lambda \le 9k\varepsilon\omega\lambda^{j-2} =: \mu^{+}$. (P1$'$)
 with $t := \max(\mu^{+}, 8bs/3)$:
 $\Deg \le 2\mu^{+} + 24k^2s \le \delta\cdot\varepsilon\omega\lambda^{j-1}$ by (n12), except on one
@@ -1548,9 +1627,9 @@ $\le 6\kappa + 3\varepsilon \le 6\varepsilon(1 + \omega)$.
 \item $\mu(\emptyset) \le \sum_R \sigma_R^2/2 \le 18\varepsilon^2(1 + \omega)^2\cdot d
   \le 18\varepsilon^2(1 + \omega)^2\cdot\omega\lambda^{j-1} =: \mu_0$.
 \item $\mu(\{v\})$ for one variable $v$: the number of $(R, e)$ with $e$ a cause for $R$ with variable $v$
-  is $\le k$ if $v = Z_{c'}$ ($g(c') \le k$), and $\le k^2 + k$ if $v = \Sel(s)$ (type $b$:
-  $c' \in N \cap P(s)$, $\le k$ choices by (K4), then $\le k$ conflicts $R$ by (K2); type $u$: the
-  $R \in A$ with a member in $L(\cl s)$, $\le k$ by (K3), and $c'$ is determined). For each $(R, e)$ the
+  is $\le k$ if $v = Z_{c'}$ ($g(c') \le k$), and $\le k^2 + k$ if $v = \Sel(y)$ (type $b$:
+  $c' \in N \cap P(y)$, $\le k$ choices by (K4), then $\le k$ conflicts $R$ by (K2); type $u$: the
+  $R \in A$ with a member in $L(\cl(y))$, $\le k$ by (K3), and $c'$ is determined). For each $(R, e)$ the
   other cause contributes $\le \sigma_R$. So
   $\mu(\{v\}) \le (k^2 + k)\cdot 6\varepsilon(1 + \omega) \le 12k^2\varepsilon(1 + \omega) =: \mu_1$;
   $\tau_1 = s$ by (n13).
@@ -1582,8 +1661,8 @@ $i = 2$: $S^2_4 \le 2k\cdot\max(e^2\varepsilon^2\omega\lambda, s)\cdot s
 \le \delta\cdot\varepsilon\omega\lambda$ by (n9). \qed
 
 \subsubsection{Count of the elementary events}
-$\abs{E} = 2\abs{\cL} \le 2\ell^{a+1}$; $1 + \abs{E} \le 3\ell^{a+1}$. Number of classes $\le \ell^a$; number
-of pairs $(c, j) \le 3\ell^{a+1}$.
+$\abs{E} = 2\abs{\cL} \le 2\ell^{\nu+1}$; $1 + \abs{E} \le 3\ell^{\nu+1}$. Number of classes $\le \ell^{\nu}$; number
+of pairs $(c, j) \le 3\ell^{\nu+1}$.
 \begin{itemize}[nosep]
 \item Claim A, per class: $1$ (P1) $+\ (1 + \abs{E})$ (P4, $i = 2$) $+\ (1 + \abs{E})^2$ (P4, $i = 3$)
   $\le 3(1 + \abs{E})^2$.
@@ -1591,15 +1670,15 @@ of pairs $(c, j) \le 3\ell^{a+1}$.
   $+\ [(1 + \abs{E}) + (1 + \abs{E})^2 + (1 + \abs{E})^3]$ ($\Dist_2$) $+\ 1$ ($\Deg$)
   $+\ (1 + \abs{E})$ ($\Over$) $+\ 1$ (B-ii) $+\ (1 + \abs{E})$ (B-iii) $\le 8(1 + \abs{E})^3$.
 \end{itemize}
-Total $\le \ell^a\cdot 3(1 + \abs{E})^2 + 3\ell^{a+1}\cdot 8(1 + \abs{E})^3
-\le 27\cdot\ell^{a+1}\cdot(3\ell^{a+1})^3 = 729\cdot\ell^{4a+4}$. Each has probability
-$\le e^{-s} = e^{-7}\cdot\ell^{-(4a+4)}$. \textbf{Total failure probability
+Total $\le \ell^{\nu}\cdot 3(1 + \abs{E})^2 + 3\ell^{\nu+1}\cdot 8(1 + \abs{E})^3
+\le 27\cdot\ell^{\nu+1}\cdot(3\ell^{\nu+1})^3 = 729\cdot\ell^{4\nu+4}$. Each has probability
+$\le e^{-s} = e^{-7}\cdot\ell^{-(4\nu+4)}$. \textbf{Total failure probability
 $\le 729\cdot e^{-7} < 0.67 < 1$.} By (P5) there is an outcome for which Claim~A (all classes) and Claim~B
 (all $c$, $j$) hold.
 
 \subsubsection{The numerical conditions}
-All follow from (RC): $\varepsilon\cdot 10^{7}k^2(1 + \omega_0)^3s^3 \le 1$ [E1],
-$\varepsilon\lambda \ge 10^{10}k^2(1 + \omega_0)s^4$ [E2$'$], $1/8 < \omega \le \omega_0$, $s \ge 7$,
+All follow from (RC): $\varepsilon\cdot 10^{7}k^2(1 + \omega_0)^3s^3 \le 1$ [L1],
+$\varepsilon\lambda \ge 10^{10}k^2(1 + \omega_0)s^4$ [L2$'$], $1/8 < \omega \le \omega_0$, $s \ge 7$,
 $k \ge 1$, $\gamma = 10^{-2}$, $\delta = 10^{-3}$,
 $p = \varepsilon/\lambda \le 1/\lambda \le 10^{-10}/k^2$.
 
@@ -1609,32 +1688,32 @@ $p = \varepsilon/\lambda \le 1/\lambda \le 10^{-10}/k^2$.
 \hline
 id & needed inequality & follows from \\
 \hline
-n1 & $\theta \le 1/10$ and $3\kappa + \varepsilon \le 1$ & E1: $\varepsilon(1 + \omega_0) \le 10^{-7}$ \\
-n2 & $11\theta^2 \le \gamma\varepsilon$ & $\theta \le \varepsilon(1 + \omega_0)$; E1:
+n1 & $\theta \le 1/10$ and $3\kappa + \varepsilon \le 1$ & L1: $\varepsilon(1 + \omega_0) \le 10^{-7}$ \\
+n2 & $11\theta^2 \le \gamma\varepsilon$ & $\theta \le \varepsilon(1 + \omega_0)$; L1:
   $11\varepsilon(1 + \omega_0)^2 \le 10^{-2}$ \\
-n3 & $1/\lambda \le \delta$ & E2$'$: $\lambda \ge 10^{10}$ \\
-n4 & $\varepsilon\lambda \ge 8k(\omega_0 + 1)s/\gamma^2 = 8\cdot 10^{4}\cdot k(\omega_0 + 1)s$ & E2$'$ \\
+n3 & $1/\lambda \le \delta$ & L2$'$: $\lambda \ge 10^{10}$ \\
+n4 & $\varepsilon\lambda \ge 8k(\omega_0 + 1)s/\gamma^2 = 8\cdot 10^{4}\cdot k(\omega_0 + 1)s$ & L2$'$ \\
 n5 & $e^2k\varepsilon\omega s \le \gamma/4$; $2ks^2 \le \gamma\varepsilon\lambda/4$; $e^2pk \le s$ &
-  E1 ($\varepsilon k\omega_0s \le 10^{-7}$); E2$'$ ($\varepsilon\lambda \ge 800ks^2$); $p \le 10^{-10}$ \\
+  L1 ($\varepsilon k\omega_0s \le 10^{-7}$); L2$'$ ($\varepsilon\lambda \ge 800ks^2$); $p \le 10^{-10}$ \\
 n6 & $2e^2k\varepsilon^2\omega s^2 \le \gamma/4$; $6ks^3 \le \gamma\varepsilon\lambda/4$;
-  $e^2p^2k \le s$, $e^2pk \le s$ & E1; E2$'$ ($\varepsilon\lambda \ge 2400ks^3$); $p \le 10^{-10}$ \\
-n7 & $\varepsilon\lambda \ge 18Ks/\delta^2$ ($K \le 2k^2$: $3.6\cdot 10^{7}k^2s$) & E2$'$ \\
-n8 & $\varepsilon\lambda \ge 24ks/\delta^2 = 2.4\cdot 10^{7}ks$ & E2$'$ \\
+  $e^2p^2k \le s$, $e^2pk \le s$ & L1; L2$'$ ($\varepsilon\lambda \ge 2400ks^3$); $p \le 10^{-10}$ \\
+n7 & $\varepsilon\lambda \ge 18k_2s/\delta^2$ ($k_2 \le 2k^2$: $3.6\cdot 10^{7}k^2s$) & L2$'$ \\
+n8 & $\varepsilon\lambda \ge 24ks/\delta^2 = 2.4\cdot 10^{7}ks$ & L2$'$ \\
 n9 & $2e^2k\varepsilon s \le \delta$; $2ks^2 \le \delta\varepsilon\omega\lambda$ ($\omega > 1/8$:
-  $\varepsilon\lambda \ge 1.6\cdot 10^{4}ks^2$); $2e^2kp \le s$ & E1; E2$'$; $p$ \\
+  $\varepsilon\lambda \ge 1.6\cdot 10^{4}ks^2$); $2e^2kp \le s$ & L1; L2$'$; $p$ \\
 n10 & $4e^2k\varepsilon s \le \delta$; $4ks^2 \le \delta\varepsilon\omega\lambda$
-  ($\varepsilon\lambda \ge 3.2\cdot 10^{4}ks^2$); $2e^2k\varepsilon \le s$ & E1; E2$'$; E1 \\
+  ($\varepsilon\lambda \ge 3.2\cdot 10^{4}ks^2$); $2e^2k\varepsilon \le s$ & L1; L2$'$; L1 \\
 n11 & $118e^2k^2\varepsilon\omega s^3 \le \delta$ (i.e.\
   $\varepsilon k^2\omega_0s^3 \le 1.14\cdot 10^{-6}$); $118k^2s^4 \le \delta\varepsilon\omega\lambda$
   ($\varepsilon\lambda \ge 9.44\cdot 10^{5}k^2s^4$); $2e^2k\varepsilon\omega \le s$; $4e^2k^2p \le s$ &
-  E1; E2$'$; E1; $p \le 10^{-10}/k^2$ \\
+  L1; L2$'$; L1; $p \le 10^{-10}/k^2$ \\
 n12 & $18k\varepsilon\omega\lambda^{j-2} \le \delta\varepsilon\omega\lambda^{j-1}/2$
   ($\lambda \ge 3.6\cdot 10^{4}k$); $24k^2s \le \delta\varepsilon\omega\lambda/2$
-  ($\varepsilon\lambda \ge 3.84\cdot 10^{5}k^2s$) & E2$'$; E2$'$ \\
+  ($\varepsilon\lambda \ge 3.84\cdot 10^{5}k^2s$) & L2$'$; L2$'$ \\
 n13 & $288e^2k^2\varepsilon(1 + \omega)^2s \le \delta$ (i.e.\
   $\varepsilon k^2(1 + \omega_0)^2s \le 4.6\cdot 10^{-7}$); $16k^2s^2 \le \delta\varepsilon\omega\lambda$
   ($\varepsilon\lambda \ge 1.28\cdot 10^{5}k^2s^2$); $12e^2k^2\varepsilon(1 + \omega) \le s$ &
-  E1; E2$'$; E1 \\
+  L1; L2$'$; L1 \\
 \hline
 \end{tabular}
 \endgroup
@@ -1741,8 +1820,8 @@ $\abs{\cT(J \cup \{d\})} \ge \abs{L(d)}\cdot\abs{\cT(J)}/2$. With $\abs{\cT(\emp
 $\abs{\cT(U)} \ge (\lambda/2)^{\abs{U}} > 0$.
 \end{proof}
 
-\textbf{Proof of Theorem STT.} Let $k, a \ge 1$ (Remark (R1) of \S\ref{sec:stt}), $\alpha = 1/200$,
-$\ell_0$ as in \S A.4.2, $\ell \ge \ell_0$, $S$ with (Q0)--(Q4). Initial state $\Sigma_0$ (\S A.3.4) with
+\textbf{Proof of Theorem STT.} Let $k, \nu \ge 1$ (Remark (M1) of \S\ref{sec:stt}), $\alpha = 1/200$,
+$\ell_0$ as in \S A.4.2, $\ell \ge \ell_0$, $\fS$ with (Q0)--(Q4). Initial state $\Sigma_0$ (\S A.3.4) with
 $\lambda_0 = \ell$, $\omega_0$. By induction on $i \le T$ there are states
 $\Sigma_i = (U_i, m_i, L_i, \lambda_i, \omega_i)$ with the scheduled $\lambda_i$, $\omega_i$, with
 $m_{i+1}$ extending $m_i$, or $U_i = \emptyset$ for some $i \le T$: for $i < T$ and $U_i \ne \emptyset$
@@ -1758,8 +1837,8 @@ $\lambda := \lambda_T$:
   = 2d_2(c)/\lambda + 4d_3(c)/\lambda^2 + 8d_4(c)/\lambda^3 \le (8/3)\cdot w(c) \le 1/3 \le 1/2.
 \]
 Lemma~F for the lists $L_T(d)$, $d \in U_T$, and the family $(\res(R))_{R \in \cR}$ (Lemma~D2) gives $t$
-with no residue inside $t(U_T)$. Define $s := m_T$ on $\classes \setminus U_T$ and $s := t$ on $U_T$. If a
-conflict $R$ were a subset of $s(\classes) = M \cup t(U_T)$, then
+with no residue inside $t(U_T)$. Define $\psi := m_T$ on $\classes \setminus U_T$ and $\psi := t$ on $U_T$. If a
+conflict $R$ were a subset of $\psi(\classes) = M \cup t(U_T)$, then
 $R \setminus M \subset t(U_T) \subset \cL$, so $R$ is live and $\res(R) \subset t(U_T)$: contradiction.
 Lemma~D1. \qed
 
@@ -1783,9 +1862,9 @@ only place where the size of $\omega_0 = 6\alpha\cdot\log\ell$ matters:}
 $e^{-4\omega_0} = \ell^{-24\alpha}$. The lists shrink by a \emph{power} of $\ell$, not by a constant
 factor, and the theorem survives because $\ell^{1-24\alpha}$ is still a positive power of $\ell$:
 $\lambda_T \ge \ell^{3/4}$. All concentration steps need
-$\varepsilon\lambda_T \ge \operatorname{polylog}(\ell)$ (E2) and
-$\varepsilon\cdot\operatorname{polylog}(\ell) \le 1$ (E1); with $\varepsilon = \ell^{-1/3}$ both hold. If
-the degrees were $\alpha\cdot\ell\cdot(\log\ell)^{1+\eta}$, the lists would shrink faster than every power
+$\varepsilon\lambda_T \ge \operatorname{polylog}(\ell)$ (L2) and
+$\varepsilon\cdot\operatorname{polylog}(\ell) \le 1$ (L1); with $\varepsilon = \ell^{-1/3}$ both hold. If
+the degrees were $\alpha\cdot\ell\cdot(\log\ell)^{1+\zeta}$, the lists would shrink faster than every power
 of $\ell$ and the argument would fail. The present schedule needs
 $\varepsilon\cdot\ell^{1-24\alpha} \to \infty$ faster than $\operatorname{polylog}(\ell)$, i.e.\
 $1 - 24\alpha > 1/3$, i.e.\ $\alpha < 1/36$ (a schedule with decay rate close to $\varepsilon$ and a
@@ -1795,6 +1874,228 @@ $T \le 1 + (2/\varepsilon)\cdot\log(8\omega_0) = O(\ell^{1/3}\cdot\log\log\ell)$
 beyond the schedule: each round is an existence statement from the invariants (J1)--(J3) and
 $\abs{L(d)} = \lambda_i$ alone, and the local bounds (K2)--(K4) are inherited deterministically with the
 same $k$.
+
+
+\section{Theorem STT with a smaller constant from the theorem of Delcourt and Postle}\label{app:dp}
+
+\subsection{Purpose and notation}
+
+This appendix writes out the derivation behind the sentence of \S\ref{sec:stt} that Theorem~STT is, up to
+the value of the constant $\alpha$, a special case of \cit{DP, Theorem~1.16}. It is \textbf{not used in the
+proof of Theorem~1}. The derivation was written out and checked by one AI referee (an agent that read
+Theorem~1.16 and the Definitions 1.6, 1.10, 1.14, 1.15 of \cit{DP} on the pages of the PDF); the editing
+agent copied it here. The proof of the cited theorem was not checked.
+
+Notation of this appendix: $\fS$, $V$, $\cK$, $\cl$, $\cand$, $\classes$, $\conf$, $\lst$, $\dg_j$,
+$\codeg$, $\classDeg$, $\commonDeg$, $k$, $\ell$, $\psi$ are those of \S\ref{sec:stt}. $X$, $Y$ are the two
+parts of a bipartite hypergraph (they are called $A$, $B$ in \cit{DP}). \textbf{$D$ is the degree
+parameter of the cited theorem; it is not the $D$ of \S\ref{sec:apply}.} $\alpha_{DP}$ and $D_\beta$ are
+the constants of the cited theorem ($\alpha$ and $D_\beta$ in \cit{DP}). The indices of the codegree
+condition are $u$, $v$ (they are $k$, $\ell$ in \cit{DP}).
+
+\subsection{The cited theorem}
+
+Definitions of \cit{DP} (Definitions 1.6, 1.10, 1.14, 1.15 and p.~3 there). A hypergraph is
+\emph{$r$-bounded} if every edge has at most $r$ vertices; multi-hypergraph: repeated edges allowed. The
+\emph{degree} of a vertex is the number of edges containing it; the \emph{codegree} of two distinct
+vertices is the number of edges containing both. $G = (X, Y)$ is \emph{bipartite with parts $X$ and $Y$} if
+$V(G) = X \cup Y$ and every edge of $G$ contains exactly one vertex of $X$. A matching of $G$ (a set of
+pairwise disjoint edges) is \emph{$X$-perfect} if every vertex of $X$ lies in an edge of the matching. A
+\emph{configuration hypergraph} $H$ of $G$ is a hypergraph with $V(H) = E(G)$ whose edge set is a set of
+matchings of $G$ of size at least two; a matching of $G$ is \emph{$H$-avoiding} if it contains no edge of
+$H$ as a subset. $\Delta_i(H) :=$ the maximum over $w \in V(H)$ of the number of edges of $H$ of size $i$
+that contain $w$. $\Delta_{u,v}(H) :=$ the maximum over $v$-subsets of $V(H)$ of the number of edges of
+$H$ of size $u$ that contain the subset. The \emph{common $2$-degree} of distinct $w, w' \in V(H)$ is
+$\#\{w'' \in V(H) : \{w, w''\}, \{w', w''\} \in E(H)\}$; the maximum common $2$-degree is the maximum over
+all pairs of distinct vertices of $H$. For $z \in V(G)$ and $e \in E(G)$ with $z \notin e$, the
+\emph{$2$-codegree} of $z$ and $e$ is the number of edges of $H$ of size $2$ that contain $e$ and an edge
+of $G$ incident with $z$; the maximum $2$-codegree of $G$ with $H$ is the maximum over all such $(z, e)$.
+
+\begin{named}{Theorem DP (cited; \cit{DP}, Theorem 1.16 of arXiv v4, p.~7; letters changed as said in \S B.1)}
+For all integers $r, g \ge 2$ and real $\beta \in (0, 1)$, there exist an integer $D_\beta \ge 0$ and real
+$\alpha_{DP} > 0$ such that the following holds for all $D \ge D_\beta$: Let $G = (X, Y)$ be a bipartite
+$r$-bounded (multi)-hypergraph with codegrees at most $D^{1-\beta}$ such that every vertex in $X$ has
+degree at least $(1 + D^{-\alpha_{DP}})D$ and every vertex in $Y$ has degree at most $D$. Let $H$ be a
+$g$-bounded configuration hypergraph of $G$ with $\Delta_i(H) \le \alpha_{DP}\cdot D^{i-1}\cdot\log D$ for
+all $2 \le i \le g$ and $\Delta_{u,v}(H) \le D^{u-v-\beta}$ for all $2 \le v < u \le g$. If the maximum
+$2$-codegree of $G$ with $H$ and the maximum common $2$-degree of $H$ are both at most $D^{1-\beta}$, then
+there exists an $H$-avoiding $X$-perfect matching of $G$ and indeed even a set of $D$ disjoint
+$H$-avoiding $X$-perfect matchings of $G$.
+\end{named}
+
+\subsection{The statement that follows}
+
+Fix $r = 2$, $g = 4$, $\beta = 1/2$. Let $D_{1/2}$ and $\alpha_{DP}$ be the constants of Theorem~DP for
+$(2, 4, 1/2)$.
+
+\begin{named}{Proposition STT$'$ (from Theorem DP)}
+Put $\alpha' := \alpha_{DP}/9$ and, for every integer $k \ge 0$,
+$\ell_0'(k) := 2\cdot\max(D_{1/2}, 2981, k^2)$. Every star system $\fS$ that satisfies (Q1)--(Q4) with
+$\alpha = \alpha'$, with this $k$ and with some integer $\ell \ge \ell_0'(k)$ has a good transversal.
+\end{named}
+
+So Theorem~DP gives the statement of Theorem~STT without (Q0), with $\ell_0$ independent of $\nu$, and
+with the absolute constant $\alpha'$ in place of $\alpha$. It does not give the clause ``one can take
+$\alpha = 1/200$'': the largest constant that the statement of Theorem~DP can give in this way is the
+supremum over $\beta$ of its constant for $(2, 4, \beta)$, which \cit{DP} does not give explicitly
+(\S B.5).
+
+\subsection{Dictionary}
+
+Let $\fS$ be a star system. Put $\cand' := \{c \in \cand : \cl(c) \in \classes\}$,
+$\conf' := \{R \in \conf : R \subset \cand'\}$.
+\begin{itemize}[nosep]
+\item $X := \classes$. $Y := \{\pi_c : c \in \cand'\}$, one new (``private'') vertex for each candidate;
+  the $\pi_c$ are distinct and not in $X$. $E(G) := \{e_c : c \in \cand'\}$,
+  $e_c := \{\cl(c), \pi_c\}$. So $G$ is a graph ($r = 2$), a disjoint union of stars, one star for each
+  class; $c \mapsto e_c$ is a bijection $\cand' \to E(G)$ and $G$ has no parallel edges. $G$ is finite.
+\item $H$: $V(H) := E(G)$, $E(H) := \{\{e_c : c \in R\} : R \in \conf'\}$. $g = 4$.
+\item The degree of a class $d$ in $G$ is $\abs{\lst(d)}$. The degrees of the vertices of $Y$ are $1$.
+\item $\dg_j$ corresponds to $\Delta_j(H)$; $\codeg$ to $\Delta_{u,v}(H)$; $\classDeg$ to the
+  $2$-codegree of $G$ with $H$; $\commonDeg$ to the common $2$-degree of $H$.
+\item $X$-perfect matchings of $G$ correspond to maps $t$ on $\classes$ with $t(d) \in \lst(d)$: a
+  matching that covers every vertex of $X$ contains exactly one edge $e_c$ at each class $d$, and every
+  such choice is a matching (the vertices of $Y$ are private). The matching is $H$-avoiding iff no
+  $R \in \conf'$ is a subset of $t(\classes)$.
+\end{itemize}
+
+\subsection{Proof of Proposition STT$'$}
+
+Let $\fS$ satisfy (Q1)--(Q4) with $\alpha'$, $k$ and an integer $\ell \ge \ell_0'(k)$. If
+$\classes = \emptyset$ there is nothing to prove. Otherwise put
+$\boldsymbol{D := \lfloor \ell/2\rfloor}$. Then $D$ is an integer, $D \ge \max(D_{1/2}, 2981, k^2)$ and
+$2D \le \ell \le 2D + 1$. Take $G$, $H$ as in \S B.4. The hypotheses of Theorem~DP:
+\begin{enumerate}[leftmargin=2em]
+\item \emph{$G$ is bipartite, $2$-bounded, finite.} By construction.
+\item \emph{Codegrees of $G$ $\le D^{1/2}$.} Two distinct vertices lie in at most one common edge.
+  $1 \le D^{1/2}$.
+\item \emph{Degrees in $Y$ $\le D$.} They are $1$.
+\item \emph{Degrees in $X$ $\ge (1 + D^{-\alpha_{DP}})\cdot D$.} The degree of $d$ is
+  $\abs{\lst(d)} \ge \ell \ge 2D \ge (1 + D^{-\alpha_{DP}})\cdot D$, because $D \ge 1$. The slack comes
+  from the choice of $D$ only: a star system has no condition on the side $Y$, so ``list $\ge \ell$'' can
+  be read as ``degree $\ge 2D$''. No trimming is needed: Theorem~DP asks for the degrees in $X$ from below
+  only. (Version~1 of this text trimmed the lists to exactly $\lceil(1 + D^{-\alpha})D\rceil$ candidates,
+  so that its application does not depend on a slip in the written proof of \cit{DP}, which cuts these
+  degrees to $\le 2D$ without saying so; that is a matter of the proof, not of the statement.)
+\item \emph{$H$ is a configuration hypergraph, its edges are matchings of size $\ge 2$, no repeated
+  edges.} For $R \in \conf'$ the edges $e_c$ ($c \in R$) have distinct vertices in $X$ ($\cl$ is injective
+  on $R$) and distinct private vertices in $Y$, so they are pairwise disjoint: a matching of size
+  $\abs{R} \in \{2, 3, 4\}$. $R \mapsto \{e_c : c \in R\}$ is injective and $\conf'$ is a set, so $E(H)$ is
+  a set. Conflicts with a member outside $\cand'$ were removed; they can never lie inside
+  $\psi(\classes)$ (every element of $\psi(\classes)$ has its class in $\classes$).
+\item \emph{$\Delta_i(H) \le \alpha_{DP}\cdot D^{i-1}\cdot\log D$, $i = 2, 3, 4$.}
+  $\Delta_i(H) \le \max_c \dg_i(c) \le \alpha'\cdot\ell^{i-1}\cdot\log\ell$. With $\ell \le 2D + 1$ and
+  $D \ge 2981 > e^8$: $(\ell/D)^{i-1} \le (2 + 1/D)^3 \le 8.21$ and
+  $\log\ell/\log D \le 1 + \log(2.01)/8 \le 1.09$. Product $\le 8.95 \le 9$. So
+  $\Delta_i(H) \le 9\alpha'\cdot D^{i-1}\cdot\log D = \alpha_{DP}\cdot D^{i-1}\cdot\log D$. This is the
+  cost of the choice of $D$: a factor $9$ in $\alpha$ (a factor $2^{i-1}$ from $\ell^{i-1}$, about $1$
+  from the logarithm).
+\item \emph{$\Delta_{u,v}(H) \le D^{u-v-1/2}$ for $2 \le v < u \le 4$.} For a $v$-subset of $V(H)$, i.e.\
+  $T \subset \cand'$ with $\abs{T} = v \ge 2$: the number of conflicts of size $u$ that contain $T$ is
+  $\le \codeg(T) \le k \le D^{1/2} \le D^{u-v-1/2}$ ($u - v \ge 1$, $D \ge k^2$). This is where $\ell_0'$
+  depends on $k$.
+\item \emph{Maximum $2$-codegree of $G$ with $H$ $\le D^{1/2}$} (for $z \in V(G)$, $e \in E(G)$,
+  $z \notin e$: the number of edges of $H$ of size $2$ that contain $e$ and an edge incident with $z$).
+  Let $e = e_c$. If $z = f \in X$: $f \ne \cl(c)$, and the edges counted are the pairs
+  $\{c, c'\} \in \conf$ with $\cl(c') = f$; each is counted in $\classDeg(c, f) \le k \le D^{1/2}$. If
+  $z = \pi_{c'} \in Y$, $c' \ne c$: at most the one pair $\{c, c'\}$; $1 \le D^{1/2}$.
+\item \emph{Maximum common $2$-degree of $H$ $\le D^{1/2}$.} For $c_1 \ne c_2$: every $x$ with
+  $\{c_1, x\}, \{c_2, x\} \in \conf$ is a candidate $\ne c_1, c_2$ counted in
+  $\commonDeg(c_1, c_2) \le k \le D^{1/2}$. All pairs $c_1 \ne c_2$ are covered, also two candidates of
+  one class.
+\item \emph{$D \ge D_{1/2}$, $D$ an integer.} By the choice of $\ell_0'$.
+\end{enumerate}
+
+Theorem~DP gives an $H$-avoiding $X$-perfect matching $M$. For $d \in \classes$ let $\psi(d)$ be the
+candidate $c$ with $e_c \in M$, $\cl(c) = d$. Then $\psi(d) \in \lst(d)$, and a conflict
+$R \subset \psi(\classes)$ would be in $\conf'$ and its image an edge of $H$ inside $M$. So $\psi$ is a
+good transversal. \qed
+
+\medskip
+Remarks. (1) Only the first conclusion of Theorem~DP (one matching) is used. (2) The constant: with
+$D :=$ the largest integer with $(1 + D^{-\alpha_{DP}})\cdot D \le \ell$ one has $\ell/D \to 1$ and gets
+every $\alpha' < \alpha_{DP}$ for large $\ell$. One cannot do better: the degree gap forces $D < \ell$, so
+Theorem~DP with parameter $D$ covers at most $\dg_j \le \alpha_{DP}\cdot\ell^{j-1}\cdot\log\ell$. Hence
+the largest $\alpha$ that the statement of Theorem~DP yields for star systems is the supremum over
+$\beta$ of its constant for $(2, 4, \beta)$. \cit{DP} does not give this constant explicitly; an AI
+referee of version~1 estimated from the written proof of \cit{DP} a constant below $5\cdot 10^{-6}$ for
+$r = 2$, $g = 4$. (3) The bounds by the constant $k$ are much stronger than what Theorem~DP needs (it
+would allow bounds as large as $(\ell/2)^{1-\beta}$ here). (Q3) and (Q4) are used in this derivation
+through conflicts of size $2$ only; the direct proof of Appendix~\ref{app:stt} needs them for conflicts
+of all sizes (Remark (M3) of \S\ref{sec:stt}). In this respect Theorem~STT assumes more than Theorem~DP.
+(4) (Q0) is not used in this derivation. (5) The same dictionary, with degrees $2D$ on the side of the
+classes, is in \cit{BDLP}, where \cit{DP, Theorem~1.16} is applied to a disjoint union of stars.
+
+\begin{thebibliography}{GJKKL}
+
+\bibitem[AKS]{AKS} M.~Ajtai, J.~Koml\'os, E.~Szemer\'edi, A dense infinite Sidon sequence,
+  \emph{European J. Combin.} 2 (1981), 1--11.
+
+\bibitem[AM]{AM} B.~Alexeev, D.~G.~Mixon, Forbidden Sidon subsets of perfect difference sets, featuring a
+  human-assisted proof, arXiv:2510.19804v2 (16 Jan 2026). (Claim~10 was read.)
+
+\bibitem[BDLP]{BDLP} P.~Bennett, M.~Delcourt, L.~Li, L.~Postle, On generalized Ramsey numbers in the
+  non-integral regime, \emph{Electron. J. Combin.} 33(2) (2026), \#P2.18, DOI 10.37236/14326;
+  arXiv:2212.10542v3.
+
+\bibitem[CF]{CF} Y.-G.~Chen, J.-H.~Fang, Dense perfect difference sets constructed from Sidon sets,
+  \emph{J. Combin. Theory Ser. A} 225 (2027), 106239, DOI 10.1016/j.jcta.2026.106239.
+
+\bibitem[CN]{CN} J.~Cilleruelo, M.~B.~Nathanson, Perfect difference sets constructed from Sidon sets,
+  \emph{Combinatorica} 28(4) (2008), 401--414, DOI 10.1007/s00493-008-2339-4; arXiv:math/0609244.
+  (\S4.1, Problem~1, read in the arXiv version.)
+
+\bibitem[DP]{DP} M.~Delcourt, L.~Postle, Finding an almost perfect matching in a hypergraph avoiding
+  forbidden submatchings, \emph{J. London Math. Soc.} 114(2) (2026), e70660, DOI 10.1112/jlms.70660;
+  arXiv:2204.08981v4 (24 Aug 2026). (Journal data from Crossref; journal PDF not seen. Not used in the
+  proof of Theorem~1; source of the method (\S\ref{sec:stt}); the cited theorem of the second route and
+  of Appendix~\ref{app:dp}.)
+
+\bibitem[Er80]{Er80} P.~Erd\H{o}s, A survey of problems in combinatorial number theory, \emph{Ann.
+  Discrete Math.} 6 (1980), 89--115. (The source of the problem: p.~100.)
+
+\bibitem[Fang]{Fang} J.-H.~Fang, On generalized perfect difference sets constructed from Sidon sets,
+  \emph{Discrete Math.} 344(12) (2021), 112589, DOI 10.1016/j.disc.2021.112589.
+
+\bibitem[Forum]{Forum} Forum page of Erd\H{o}s problem 1194, \url{https://www.erdosproblems.com/1194}
+  (read 2026-11-29; comments dated 23 April -- 3 May 2026). Its lower bounds are not checked by us and not
+  used.
+
+\bibitem[GJKKL]{GJKKL} S.~Glock, F.~Joos, J.~Kim, M.~K\"uhn, L.~Lichev, Conflict-free hypergraph
+  matchings, \emph{J. London Math. Soc.} 109(5) (2024), e12899, DOI 10.1112/jlms.12899; arXiv:2205.05564.
+
+\bibitem[Hall]{Hall} M.~Hall, Jr., Cyclic projective planes, \emph{Duke Math. J.} 14 (1947), 1079--1090.
+  (Theorem~3.1 and Lemma~3.1 were read.)
+
+\bibitem[JMS]{JMS} F.~Joos, D.~Mubayi, Z.~Smith, Conflict-free hypergraph matchings and coverings,
+  \emph{Combin. Probab. Comput.} 35(2) (2026), 230--254 (published online 4 December 2025),
+  DOI 10.1017/S0963548325100291; arXiv:2407.18144.
+
+\bibitem[LB]{LB} GitHub user \texttt{lechmazur}, repository \texttt{lechmazur/erdos\_1194},
+  \url{https://github.com/lechmazur/erdos_1194} (created 29 April 2026, last change 30 April 2026): a
+  Lean~4 proof of the lower bound: for each fixed $B > 1/2 + \gamma_E - \log\log 2$,
+  $a_n > n^2/(2\cdot\log 2\cdot(\log n - \log\log n + B))$ for infinitely many $n$. (The description of the
+  repository was read; the Lean proof was not re-checked by us.)
+
+\bibitem[Lev]{Lev} V.~F.~Lev, Reconstructing integer sets from their representation functions,
+  \emph{Electron. J. Combin.} 11(1) (2004), \#R78, DOI 10.37236/1831. (\S3 was read.)
+
+\bibitem[Pol]{Pol} A.~D.~Pollington, On the density of $B_2$-bases, \emph{Discrete Math.} 58 (1986),
+  209--211.
+
+\bibitem[PVE]{PVE} A.~Pollington, C.~Vanden Eynden, The integers as differences of a sequence,
+  \emph{Canad. Math. Bull.} 24(4) (1981), 497--499. (It reports the greedy sequence of Erd\H{o}s and refers to
+  Problem P.~290, \emph{Canad. Math. Bull.} 23(3) (1980) and 24(4) (1981), 504--505; the problem pages
+  were not opened by us.)
+
+\bibitem[Ruz]{Ruz} I.~Z.~Ruzsa, Sidon sets from Erd\H{o}s and Tur\'an to yesterday,
+  \emph{J. London Math. Soc.} 114(3) (2026), e70702, DOI 10.1112/jlms.70702. (Data from the publisher's
+  PDF.)
+
+\end{thebibliography}
+
+All bibliographic data were compared with Crossref or with the paper itself on 2026-11-29 (\cit{AKS},
+\cit{AM}, \cit{CF}, \cit{Er80}, \cit{Fang}, \cit{Hall}, \cit{Pol}, \cit{PVE}, \cit{Ruz}: with the paper only).
 
 \section*{Provenance and change log}
 
@@ -1807,9 +2108,13 @@ GitHub user \texttt{schulzee}. Version~1: an author agent wrote the argument of
 version~1 as a whole); a fifth agent made the novelty search. Version~2: a further author agent wrote the
 direct proof of Theorem~STT and its application (Lemma~C, Lemma~4$^{+}$, Lemma~APP) with a simulation
 program; a further referee agent checked that text and wrote its own programs; an editing agent assembled
-this text. The internal working files of these agents are not part of the repository.
+the text. Version~2.1: a referee agent read version~2 as a whole; a second referee agent wrote out and
+checked the relation to \cit{DP} (Appendix~\ref{app:dp}, and the attribution of \S\ref{sec:stt}); a
+further agent read the literature a second time; the editing agent applied their fixes. The internal
+working files of these agents are not part of the repository.
 
-\textbf{Changes of version 2.} Sources: (V1) version~1 of this text, \texttt{paper/v1/}; (S) the proof
+\textbf{Changes of version 2} (as written for version~2, with one correction in item 2 and the new
+item 17; letters and labels as they were in version~2). Sources: (V1) version~1 of this text, \texttt{paper/v1/}; (S) the proof
 text of Theorem~STT (13 sections, not in the repository), refereed once. \textbf{The assembled text was
 not refereed.} No argument was changed on purpose. Every change against (V1) and (S):
 
@@ -1818,8 +2123,8 @@ not refereed.} No argument was changed on purpose. Every change against (V1) and
 \item Header, status words: rewritten for version~2.
 \item \S0: the notation paragraph ($\Dst$ removed; \S1 and Appendix~A have their own notation);
   ``Theorem~1 (proved)'' in place of ``(proved, using the cited Theorem~DP)''; the paragraph on the
-  external result; the sentence on the lower bound (now cites the Lean proof of \cit{Maz}; the bound is
-  stated in its exact form); in ``Earlier work'' the source of the logarithmic gain; the structure
+  external result; the sentence on the lower bound (it cited a Lean proof under the label [Maz]; the bound was given with
+  ``$B$ a constant'', which is not its exact form: the range of $B$ was missing; corrected in version~2.1); in ``Earlier work'' the source of the logarithmic gain; the structure
   paragraph.
 \item \S1 (the cited theorem, its definitions, its implicit assumptions (H1)--(H8)) is replaced by the
   statement of Theorem~STT, remarks, the source of the method and the second route.
@@ -1838,7 +2143,7 @@ not refereed.} No argument was changed on purpose. Every change against (V1) and
 \item \S6: ``whatever matching Theorem~DP returns'' is now ``whatever transversal Theorem~STT returns''.
   No other change. \S7: no change ($C_1$ and $\Nst$ have their new values; the condition (ii) and the
   constant $C$ are as written).
-\item \S8, \S9: rewritten for version~2. References: \cit{Maz} added; the note at \cit{DP} changed.
+\item \S8, \S9: rewritten for version~2. References: [Maz] added; the note at \cit{DP} changed.
 \end{enumerate}
 
 \noindent Against (S):
@@ -1883,68 +2188,96 @@ not refereed.} No argument was changed on purpose. Every change against (V1) and
   bound).
 \item The LaTeX version was made by hand from the markdown file of the same name. The markdown file is the
   reference text.
+\item Differences that the log of version~2 did not list (found by the referee of version~2; all
+  harmless). \S1: the two introduction sentences; the theorem title ``(Star Transversal Theorem; proved in
+  Appendix~A)''; ``Conventions: $\log = \ln$'' removed; ``\cit{DP}'' added in the fourth remark;
+  ``\S3.1'', ``\S6.9'' $\to$ ``\S A.3.1'', ``\S A.6.9'' in the remarks. \S5: ``; proved'' added to the
+  titles of Lemma~C, Lemma~4$^{+}$, Lemma~APP; ``(new count in $\Hz$)'' $\to$ ``(a count in $\Hz$)'';
+  ``Missing:'' $\to$ ``Two more facts are necessary: \dots\ a bound for \dots''; in the proof of Lemma~APP
+  ``$\ell \ge \ell_0(k, a)$: $D \ge \Dz/5 \to \infty$'' $\to$ ``$\ell \ge \ell_0$: $D \ge \ell_0$ for
+  $N \ge \Nst$ ($D \ge \Dz/5 \to \infty$)'', ``2--4'' $\to$ ``2, 3 or 4'', ``every class'' $\to$ ``every
+  class $d \in I$'', ``$N \ge \Nst(\alpha)$'' $\to$ ``$N \ge \Nst$''; the last paragraph of (S) \S10.4
+  (which items of (V1) \S5 are not needed; changes to (V1)) replaced by the sentence ``(Second route:
+  \dots)''. Appendix~A: the horizontal rules between the sections removed.
+\end{enumerate}
+
+\textbf{Changes of version 2.1.} Sources: three AI reports on version~2: (R2) a referee of the assembled
+text (verdict: ``Correct after the listed fixes. No fix changes a statement, a constant or a proof
+step.''); (D) a referee of the sentence ``special case of \cit{DP, Theorem~1.16}''; (N) a second reading of
+the literature. \textbf{Version 2.1 was not refereed.} No constant and no step of a proof was changed.
+Every change:
+
+\begin{enumerate}[leftmargin=2em,resume]
+\item Letters and labels (report (R2), issue C1). Rename table:
+
+  \smallskip
+  {\footnotesize\renewcommand{\arraystretch}{1.2}
+  \noindent\begin{tabular}{@{}p{0.2\textwidth} p{0.24\textwidth} p{0.2\textwidth} p{0.24\textwidth}@{}}
+  \hline
+  Where & Version 2 & Version 2.1 & Reason \\
+  \hline
+  \S1, Lemma APP & $K$ (set of classes) & $\cK$ & $K = N^{1.2}$ is the bound of \CodK \\
+  \S A.6 & $K := k^2 + k$ & $k_2 := k^2 + k$ & the same \\
+  \S1, \S2, \S5, Appendix~A & $a$ (exponent of (Q0); $a = 61$) & $\nu$ & $a$ is an element of $A$; $a_n$ \\
+  \S1, Appendix~A & $S$ (star system) & $\fS$ & $S$ is a set of candidates in \S3 and \S5 \\
+  \S1, \S5, \S A.3.1, \S A.8 & $s$ (transversal) & $\psi$ & $s$ is the parameter of the tail bounds \\
+  \S A.3.2--\S A.6.7 & $s$, $s'$ (a candidate) & $y$, $y'$ & the same \\
+  \S5, Lemma C & $\eta$ (a sign) & $\varsigma$ & $\eta_N$ of \S4--\S6 \\
+  \S A.9 & $\eta$ (an exponent) & $\zeta$ & the same \\
+  \S1 & Remarks (R1)--(R4) & (M1)--(M4) & (R1)--(R5) of \S7 \\
+  \S A.4.2, \S A.6.10 & (E1)--(E3), E1, E2$'$ & (L1)--(L3), L1, L2$'$ & (E1), (E2) of \S6 \\
+  \S0 & ``the $k$-th element'', $[C(k-1)^3, Ck^3)$ & ``the $i$-th element'', $[C(i-1)^3, Ci^3)$ &
+    $k$ is the constant of Theorem~STT \\
+  Appendix~A & $\cl\,s$, $\cl\,c''$ & $\cl(y)$, $\cl(c'')$ & printed as one word in the PDF \\
+  \S9 & $\Phi$ & $\Phz$ & index was missing \\
+  References & [Maz] & \cit{LB} & the source names no person \\
+  \hline
+  \end{tabular}}
+  \smallskip
+
+  The letter $s$ is now a number at each place (the parameter of the tail bounds). Not renamed: the
+  letters that \S A.1 lists (they are used in one part only at each place), and the names Lemma~R0, R3,
+  R6, ``Round Lemma (R7)'' of Appendix~A.
+\item \S1, definition of a good transversal: a map $\psi : \classes \to \cand$ (was: a map $K \to V$).
+  Reason (reports (R2), (D)): with no classes, $V$ empty and $K$ not empty the hypotheses hold and no map
+  $K \to V$ exists. Each use was checked: Lemma~D1 and \S A.8 define the map on the classes; Lemma~APP
+  uses $\psi(I)$ only; Appendix~B.
+\item Lemma~APP: $\cK := I$ (was $K := \Z$, against ``all sets are finite'' of \S1; report (R2), issue
+  B1). The verification of (Q3) is the same.
+\item \S0. The notation paragraph (it said ``used throughout''). The paragraph after Theorem~1: the
+  sentence on \cit{DP} is the wording of report (D). New paragraph ``Context'': the source of the problem
+  \cit{Er80}; existence and the greedy step \cit{Hall} (read in full); the greedy sequence of Erd\H{o}s with cubic growth reported in \cit{PVE} (version~2 named \cit{Lev} only); the lower bound with the range of $B$, the user name in place
+  of a personal name, and the dates of the repository (report (R2), issue B2). ``Earlier work'':
+  \cit{Hall}, Erd\H{o}s; ``geometric scales'' for \cit{AKS} (was ``dyadic scales''); the note of
+  \texttt{memoatwit} (report (N)). Structure paragraph.
+\item \S1, ``What Theorem STT is, and the source of the method'': the sentence on the special case and
+  the paragraph on the method are the wordings of report (D) (word for word, with our letters). The
+  sentence on \cit{BDLP} is new. Removed: ``The method of the proof \dots\ is that of \cit{DP} and
+  \cit{GJKKL}'' and the sentences ``What we add is a direct, elementary proof \dots'', ``Two properties of
+  the special case make this possible \dots''; report (D) found the credit to \cit{GJKKL} for the proof
+  too generous and the short form ``is a special case'' an overclaim by the value of $\alpha$.
+\item \S4: the convention before Lemma~4 is stated once (report (R2), issue C3); the bracket after
+  Lemma~4$^{+}$ refers to it. No other change in \S2--\S4, \S6, \S7 except the letter $\nu$ in \S2.
+\item \S8: items 1, 2, 5, 6, 7 rewritten (the quotation ``Lemma~T'' is explained; two more papers read in full are named in item 5; which fix of the first
+  referee concerns the text; the referee pass on version~2 with its verdict and estimates; the second
+  reading; the status of the derivation from \cit{DP}). \S9: the item on \texttt{stt\_sim.c} says which
+  runs have raw outputs.
+\item \S A.1 rewritten (list of the letters with another meaning). Appendix~B is new: the derivation of
+  Theorem~STT with a smaller constant from \cit{DP, Theorem~1.16}, taken from report (D) (its dictionary
+  and its 10 verification items), with these changes of letters: $\kappa \to k$; $A, B \to X, Y$; the
+  indices $k$, $l$ of the codegree condition $\to u, v$; $\alpha \to \alpha_{DP}$ in the cited theorem; a
+  vertex of $G$ is $z$. The statement and the definitions of the cited theorem in \S B.2 are those of
+  version~1, \S1, with the same changes of letters.
+\item Header: the abstract and the title footnote of the PDF are now also in the markdown file; the
+  abstract is rewritten. References: \cit{AM}, \cit{Er80}, \cit{Hall} added; the forum page has the label
+  \cit{Forum}; \cit{LB} in place of [Maz], in alphabetical order; notes at \cit{DP} and \cit{PVE}. The last
+  two sections have the same order in the markdown file and in the PDF.
+\item Not done: the loose lines of the PDF (pp.~11--12 of version~2); the points of report (R2) under
+  ``no repair necessary'', except $\Phz$.
 \end{enumerate}
 
 \textbf{Changes of version 1} (before the publication of version~1; details in \texttt{paper/v1/}): the
 12 fixes of the last referee of version~1 were applied; names of internal working files were removed;
 context paragraphs and references were added. None of these edits was refereed.
-
-\begin{thebibliography}{GJKKL}
-
-\bibitem[AKS]{AKS} M.~Ajtai, J.~Koml\'os, E.~Szemer\'edi, A dense infinite Sidon sequence,
-  \emph{European J. Combin.} 2 (1981), 1--11.
-
-\bibitem[BDLP]{BDLP} P.~Bennett, M.~Delcourt, L.~Li, L.~Postle, On generalized Ramsey numbers in the
-  non-integral regime, \emph{Electron. J. Combin.} 33(2) (2026), \#P2.18, DOI 10.37236/14326;
-  arXiv:2212.10542v3.
-
-\bibitem[CF]{CF} Y.-G.~Chen, J.-H.~Fang, Dense perfect difference sets constructed from Sidon sets,
-  \emph{J. Combin. Theory Ser. A} 225 (2027), 106239, DOI 10.1016/j.jcta.2026.106239.
-
-\bibitem[CN]{CN} J.~Cilleruelo, M.~B.~Nathanson, Perfect difference sets constructed from Sidon sets,
-  \emph{Combinatorica} 28(4) (2008), 401--414, DOI 10.1007/s00493-008-2339-4; arXiv:math/0609244.
-  (\S4.1, Problem~1, read in the arXiv version.)
-
-\bibitem[DP]{DP} M.~Delcourt, L.~Postle, Finding an almost perfect matching in a hypergraph avoiding
-  forbidden submatchings, \emph{J. London Math. Soc.} 114(2) (2026), e70660, DOI 10.1112/jlms.70660;
-  arXiv:2204.08981v4 (24 Aug 2026). (Journal data from Crossref; journal PDF not seen. Not used in the
-  present proof; source of the method and of the second route, \S\ref{sec:stt}.)
-
-\bibitem[Fang]{Fang} J.-H.~Fang, On generalized perfect difference sets constructed from Sidon sets,
-  \emph{Discrete Math.} 344(12) (2021), 112589, DOI 10.1016/j.disc.2021.112589.
-
-\bibitem[GJKKL]{GJKKL} S.~Glock, F.~Joos, J.~Kim, M.~K\"uhn, L.~Lichev, Conflict-free hypergraph
-  matchings, \emph{J. London Math. Soc.} 109(5) (2024), e12899, DOI 10.1112/jlms.12899; arXiv:2205.05564.
-
-\bibitem[JMS]{JMS} F.~Joos, D.~Mubayi, Z.~Smith, Conflict-free hypergraph matchings and coverings,
-  \emph{Combin. Probab. Comput.} 35(2) (2026), 230--254 (published online 4 December 2025),
-  DOI 10.1017/S0963548325100291; arXiv:2407.18144.
-
-\bibitem[Lev]{Lev} V.~F.~Lev, Reconstructing integer sets from their representation functions,
-  \emph{Electron. J. Combin.} 11(1) (2004), \#R78, DOI 10.37236/1831. (\S3 was read.)
-
-\bibitem[Pol]{Pol} A.~D.~Pollington, On the density of $B_2$-bases, \emph{Discrete Math.} 58 (1986),
-  209--211.
-
-\bibitem[Maz]{Maz} L.~Mazur, repository \texttt{lechmazur/erdos\_1194},
-  \url{https://github.com/lechmazur/erdos_1194} (April--May 2026): a Lean proof of the lower bound
-  $a_n > n^2/(2\cdot\log 2\cdot(\log n - \log\log n + B))$ for infinitely many $n$. (Read by an agent of
-  the project for the literature search; the Lean proof was not re-checked by us.)
-
-\bibitem[PVE]{PVE} A.~Pollington, C.~Vanden Eynden, The integers as differences of a sequence,
-  \emph{Canad. Math. Bull.} 24(4) (1981), 497--499.
-
-\bibitem[Ruz]{Ruz} I.~Z.~Ruzsa, Sidon sets from Erd\H{o}s and Tur\'an to yesterday,
-  \emph{J. London Math. Soc.} 114(3) (2026), e70702, DOI 10.1112/jlms.70702. (Data from the publisher's
-  PDF.)
-
-\bibitem[Forum]{Forum} Forum page of Erd\H{o}s problem 1194, \url{https://www.erdosproblems.com/1194}
-  (read 2026-11-29; comments dated 23 April -- 3 May 2026). Its lower bounds are not checked by us and not
-  used.
-
-\end{thebibliography}
-
-All bibliographic data were compared with Crossref or with the paper itself on 2026-11-29 (\cit{AKS},
-\cit{CF}, \cit{Fang}, \cit{Pol}, \cit{PVE}, \cit{Ruz}: with the paper only).
 
 \end{document}
