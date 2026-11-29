@@ -12,8 +12,11 @@ with `C = 16`, and `Erdos1194Greedy.exists_perfect_difference_set`. These are th
 `erdos_1194.variants.greedy_upper_bound` and `erdos_1194.variants.exists_perfect_difference_set` of
 google-deepmind/formal-conjectures.
 
-**It does not prove Theorem 1 of the paper** (`a_n ≤ C·n³/log n`). There is no Lean proof of that bound. A
-formalization is in progress. To our knowledge the cited theorem of Delcourt and Postle has no formal proof.
+**It does not prove Theorem 1 of the paper** (`a_n ≤ C·n³/log n`). There is no Lean proof of that bound in this
+repository. A formalization is in progress: Layer 1 of the proof (the reduction of Theorem 1 to the Stage Lemma)
+and the deterministic counting lemmas are formalized in Lean in a working tree that is not yet in this
+repository. Nothing more is formalized; in particular there is no formal proof of the Star Transversal Theorem
+(paper, Appendix A).
 
 The mathematics of the file is the greedy construction of Lev (2004). It is not a new result, and we do not claim
 that it is the first formal proof: the formal-conjectures file cites an Isabelle proof, and our literature search

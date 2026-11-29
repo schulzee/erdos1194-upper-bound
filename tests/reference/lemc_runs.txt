@@ -1,0 +1,18 @@
+N=6 W=120 n=4 |A|=0 |Omega|=480  bad pairs: 0.291 of all pairs of distinct classes
+c1=(12,15): deg4=16013 (=0.0174 n^3W^2; bound 8)  max classDeg4=16013 (=0.0695 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 9239 at c2=(12,10)  = 0.0388*(n^3W+n^2W^2) (bound 9216) = 0.5770*deg4
+   c2 with a common point (outside Lemma C): max 6840 at c2=(12,3) = 0.4272*deg4
+c1=(12,54): deg4=11703 (=0.0127 n^3W^2; bound 8)  max classDeg4=11703 (=0.0508 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 4160 at c2=(12,49)  = 0.0175*(n^3W+n^2W^2) (bound 9216) = 0.3555*deg4
+   c2 with a common point (outside Lemma C): max 2278 at c2=(12,42) = 0.1947*deg4
+N=6 W=120 n=8 |A|=0 |Omega|=960  bad pairs: 0.289 of all pairs of distinct classes
+c1=(11,31): deg4=893567 (=0.1212 n^3W^2; bound 8)  max classDeg4=445373 (=0.4833 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 329048 at c2=(11,29)  = 0.3347*(n^3W+n^2W^2) (bound 9216) = 0.3682*deg4
+   c2 with a common point (outside Lemma C): max 349510 at c2=(12,30) = 0.3911*deg4
+c1=(11,109): deg4=1060700 (=0.1439 n^3W^2; bound 8)  max classDeg4=536239 (=0.5819 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 475176 at c2=(11,111)  = 0.4834*(n^3W+n^2W^2) (bound 9216) = 0.4480*deg4
+   c2 with a common point (outside Lemma C): max 486777 at c2=(12,109) = 0.4589*deg4
+N=6 W=120 n=12 |A|=0 |Omega|=1440  bad pairs: 0.291 of all pairs of distinct classes
+c1=(10,47): deg4=2985866 (=0.1200 n^3W^2; bound 8)  max classDeg4=921248 (=0.4443 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 852318 at c2=(10,46)  = 0.3737*(n^3W+n^2W^2) (bound 9216) = 0.2855*deg4
+   c2 with a common point (outside Lemma C): max 1186043 at c2=(9,47) = 0.3972*deg4

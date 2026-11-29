@@ -1,0 +1,41 @@
+== ref_sim.py 2 80 40 48 10 240 1380 0.08 6
+
+== initial state: lam=48 |U|=40 omega(max w)=0.6479 mean w=0.4274 eps=0.05 K=80
+   live residues: size2=9336 size3=142083 size4=567842; |M|=0
+   Y1      total: measured       63.413  exact       62.203  rel.dev +0.01944  z(total) +0.70 | per-entry z: mean +0.148 sd 1.032 max|z| 2.39 (n=40)
+   killed per class: mean 1.5803 (kappa*lam = 1.5551); ratio 1.0162
+   Yu2     total: measured      915.975  exact      933.600  rel.dev -0.01888  z(total) -0.27 | per-entry z: mean -0.172 sd 0.813 max|z| 3.13 (n=1920)
+   Yzb2    total: measured      595.725  exact      585.475  rel.dev +0.01751  z(total) +0.59 | per-entry z: mean -0.032 sd 1.087 max|z| 5.75 (n=1920)
+   X2: sum of means 1432.100; first order (j-1)(kappa+eps)*sum d_j = 1538.525; ratio 0.9308 (deficit = second order, about eps(1+omega) = 0.082)
+   Yu3     total: measured    41847.100  exact    42624.900  rel.dev -0.01825  z(total) -0.26 | per-entry z: mean -0.248 sd 0.310 max|z| 1.27 (n=1920)
+   Yzb3    total: measured    28161.425  exact    27614.044  rel.dev +0.01982  z(total) +0.72 | per-entry z: mean +0.480 sd 0.737 max|z| 2.91 (n=1920)
+   S1_3    total: measured      875.425  exact      888.019  rel.dev -0.01418  z(total) -0.20 | per-entry z: mean -0.176 sd 0.998 max|z| 6.41 (n=1920)
+   X3: sum of means 62838.700; first order (j-1)(kappa+eps)*sum d_j = 70243.671; ratio 0.8946 (deficit = second order, about eps(1+omega) = 0.082)
+   Yu4     total: measured   334254.150  exact   340705.200  rel.dev -0.01893  z(total) -0.27 | per-entry z: mean -0.264 sd 0.187 max|z| 1.05 (n=1920)
+   Yzb4    total: measured   224968.525  exact   220722.376  rel.dev +0.01924  z(total) +0.70 | per-entry z: mean +0.652 sd 0.348 max|z| 1.78 (n=1920)
+   S1_4    total: measured     6967.800  exact     7098.025  rel.dev -0.01835  z(total) -0.26 | per-entry z: mean -0.235 sd 0.669 max|z| 3.17 (n=1920)
+   X4: sum of means 482312.925; first order (j-1)(kappa+eps)*sum d_j = 561464.868; ratio 0.8590 (deficit = second order, about eps(1+omega) = 0.082)
+   violations of the row inequality behind (6.2): 0;  violations of Lemma R0(c): 0 in 4 new states (J1, J2 asserted in each)
+round 0: lam 48->43 (min surv 43, list fail True), |U| 40->37, mean w 0.4274->0.3927 (first order 0.3932), max w 0.6479->0.6486, row viol 0, R0(c) viol 0
+round 1: lam 43->38 (min surv 38, list fail True), |U| 37->33, mean w 0.3927->0.3488 (first order 0.3613), max w 0.6486->0.6298, row viol 0, R0(c) viol 0
+round 2: lam 38->34 (min surv 34, list fail True), |U| 33->33, mean w 0.3488->0.3502 (first order 0.3209), max w 0.6298->0.6560, row viol 0, R0(c) viol 0
+round 3: lam 34->30 (min surv 30, list fail True), |U| 33->32, mean w 0.3502->0.3411 (first order 0.3222), max w 0.6560->0.6523, row viol 0, R0(c) viol 0
+round 4: lam 30->26 (min surv 26, list fail True), |U| 32->30, mean w 0.3411->0.3177 (first order 0.3138), max w 0.6523->0.6566, row viol 0, R0(c) viol 0
+round 5: lam 26->21 (min surv 21, list fail True), |U| 30->29, mean w 0.3177->0.3130 (first order 0.2923), max w 0.6566->0.7739, row viol 0, R0(c) viol 0
+
+== state after 6 rounds (M non-empty, residues of mixed origin): lam=21 |U|=29 omega(max w)=0.7739 mean w=0.3130 eps=0.05 K=80
+   live residues: size2=1222 size3=4945 size4=5372; |M|=11
+   Y1      total: measured       23.250  exact       23.565  rel.dev -0.01337  z(total) -0.36 | per-entry z: mean -0.154 sd 0.924 max|z| 2.25 (n=29)
+   killed per class: mean 0.7961 (kappa*lam = 0.8126); ratio 0.9797
+   Yu2     total: measured      113.737  exact      122.200  rel.dev -0.06925  z(total) -0.74 | per-entry z: mean -0.441 sd 1.065 max|z| 5.30 (n=599)
+   Yzb2    total: measured       88.312  exact       88.750  rel.dev -0.00493  z(total) -0.12 | per-entry z: mean -0.215 sd 1.134 max|z| 4.84 (n=597)
+   X2: sum of means 198.787; first order (j-1)(kappa+eps)*sum d_j = 216.769; ratio 0.9170 (deficit = second order, about eps(1+omega) = 0.089)
+   Yu3     total: measured     1373.275  exact     1483.500  rel.dev -0.07430  z(total) -0.79 | per-entry z: mean -0.690 sd 0.658 max|z| 2.93 (n=609)
+   Yzb3    total: measured     1125.713  exact     1147.638  rel.dev -0.01910  z(total) -0.51 | per-entry z: mean -0.261 sd 0.964 max|z| 3.32 (n=609)
+   S1_3    total: measured       68.400  exact       70.643  rel.dev -0.03175  z(total) -0.32 | per-entry z: mean -0.325 sd 1.225 max|z| 7.81 (n=609)
+   X3: sum of means 2283.238; first order (j-1)(kappa+eps)*sum d_j = 2631.567; ratio 0.8676 (deficit = second order, about eps(1+omega) = 0.089)
+   Yu4     total: measured     2968.988  exact     3223.200  rel.dev -0.07887  z(total) -0.85 | per-entry z: mean -0.782 sd 0.485 max|z| 2.73 (n=609)
+   Yzb4    total: measured     2452.225  exact     2493.409  rel.dev -0.01652  z(total) -0.44 | per-entry z: mean -0.285 sd 0.835 max|z| 2.76 (n=609)
+   S1_4    total: measured      140.963  exact      153.486  rel.dev -0.08159  z(total) -0.86 | per-entry z: mean -0.516 sd 1.105 max|z| 5.96 (n=609)
+   X4: sum of means 4727.725; first order (j-1)(kappa+eps)*sum d_j = 5717.604; ratio 0.8269 (deficit = second order, about eps(1+omega) = 0.089)
+   violations of the row inequality behind (6.2): 0;  violations of Lemma R0(c): 0 in 4 new states (J1, J2 asserted in each)

@@ -1,0 +1,30 @@
+
+== initial state: lam=24 |U|=50 omega(max w)=1.3739 mean w=0.8305 eps=0.05 K=800
+   live residues: size2=4107 size3=32310 size4=366062; |M|=0
+   Y1      total: measured       83.050  exact       82.435  rel.dev +0.00746  z(total) +1.21 | per-entry z: mean +0.261 sd 0.912 max|z| 2.84 (n=50)
+   killed per class: mean 1.6484 (kappa*lam = 1.6487); ratio 0.9998
+   Yu2     total: measured      416.629  exact      410.700  rel.dev +0.01444  z(total) +0.64 | per-entry z: mean +0.189 sd 0.981 max|z| 4.22 (n=1198)
+   Yzb2    total: measured      551.409  exact      547.154  rel.dev +0.00778  z(total) +1.22 | per-entry z: mean +0.115 sd 1.007 max|z| 4.79 (n=1198)
+   X2: sum of means 927.251; first order (j-1)(kappa+eps)*sum d_j = 974.967; ratio 0.9511 (deficit = second order, about eps(1+omega) = 0.119)
+   Yu3     total: measured     9852.575  exact     9693.000  rel.dev +0.01646  z(total) +0.73 | per-entry z: mean +0.630 sd 0.488 max|z| 2.11 (n=1200)
+   Yzb3    total: measured    13421.004  exact    13314.745  rel.dev +0.00798  z(total) +1.30 | per-entry z: mean +0.651 sd 0.855 max|z| 3.58 (n=1200)
+   S1_3    total: measured      411.228  exact      403.875  rel.dev +0.01820  z(total) +0.80 | per-entry z: mean +0.246 sd 0.942 max|z| 3.81 (n=1200)
+   X3: sum of means 20637.958; first order (j-1)(kappa+eps)*sum d_j = 23010.357; ratio 0.8969 (deficit = second order, about eps(1+omega) = 0.119)
+   Yu4     total: measured   223273.819  exact   219637.200  rel.dev +0.01656  z(total) +0.73 | per-entry z: mean +0.723 sd 0.186 max|z| 1.47 (n=1200)
+   Yzb4    total: measured   303953.456  exact   301710.220  rel.dev +0.00744  z(total) +1.21 | per-entry z: mean +1.135 sd 0.325 max|z| 2.41 (n=1200)
+   S1_4    total: measured     9307.054  exact     9151.550  rel.dev +0.01699  z(total) +0.75 | per-entry z: mean +0.645 sd 0.495 max|z| 2.31 (n=1200)
+   X4: sum of means 440616.525; first order (j-1)(kappa+eps)*sum d_j = 521400.028; ratio 0.8451 (deficit = second order, about eps(1+omega) = 0.119)
+   violations of the row inequality behind (6.2): 0;  violations of Lemma R0(c): 0 in 32 new states (J1, J2 asserted in each)
+round 0: lam 24->19 (min surv 19, list fail True), |U| 50->46, mean w 0.8305->0.7665 (first order 0.7973), max w 1.3739->1.4197, row viol 0, R0(c) viol 0
+round 1: lam 19->14 (min surv 14, list fail True), |U| 46->43, mean w 0.7665->0.7264 (first order 0.7358), max w 1.4197->1.2310, row viol 0, R0(c) viol 0
+round 2: lam 14->11 (min surv 11, list fail True), |U| 43->42, mean w 0.7264->0.7244 (first order 0.6974), max w 1.2310->1.3486, row viol 0, R0(c) viol 0
+round 3: lam 11->9 (min surv 9, list fail True), |U| 42->41, mean w 0.7244->0.7284 (first order 0.6954), max w 1.3486->1.3457, row viol 0, R0(c) viol 0
+round 4: lam 9->8 (min surv 8, list fail True), |U| 41->39, mean w 0.7284->0.6895 (first order 0.6992), max w 1.3457->1.3125, row viol 0, R0(c) viol 0
+round 5: lam 8->6 (min surv 6, list fail True), |U| 39->36, mean w 0.6895->0.6353 (first order 0.6619), max w 1.3125->1.2778, row viol 0, R0(c) viol 0
+round 6: lam 6->4 (min surv 4, list fail True), |U| 36->34, mean w 0.6353->0.6176 (first order 0.6099), max w 1.2778->1.6719, row viol 0, R0(c) viol 0
+round 7: lam 4->3 (min surv 3, list fail True), |U| 34->33, mean w 0.6176->0.6016 (first order 0.5929), max w 1.6719->1.8889, row viol 0, R0(c) viol 0
+
+== state after 8 rounds (M non-empty, residues of mixed origin): lam=3 |U|=33 omega(max w)=1.8889 mean w=0.6016 eps=0.05 K=800
+   live residues: size2=49 size3=29 size4=17; |M|=17
+[The program stopped here with an error: the lists had fallen to size 3 and the second phase did not run.
+ The error message of the interpreter is removed from this copy. The later state is tested in the run with seed 2.]

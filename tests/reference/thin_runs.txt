@@ -1,0 +1,4 @@
+N=16 n=32 W=20000 D0=8 kept=247 (min class 1) pairs with a common point=2 | H': 117 pairs 1910 triples 183512 quads | max deg2=3 deg3=50 deg4=3680 | max codeg(pair)=82  max classDeg=701 (quads only: 701)  max commonDeg=244
+N=16 n=32 W=20000 D0=8 kept=266 (min class 4) pairs with a common point=7 | H': 146 pairs 2411 triples 253073 quads | max deg2=4 deg3=48 deg4=4572 | max codeg(pair)=91  max classDeg=768 (quads only: 768)  max commonDeg=262
+N=16 n=32 W=80000 D0=8 kept=265 (min class 4) pairs with a common point=4 | H': 35 pairs 620 triples 62577 quads | max deg2=2 deg3=15 deg4=1155 | max codeg(pair)=30  max classDeg=261 (quads only: 259)  max commonDeg=261
+N=16 n=32 W=80000 D0=8 kept=284 (min class 4) pairs with a common point=2 | H': 48 pairs 723 triples 79933 quads | max deg2=4 deg3=19 deg4=1346 | max codeg(pair)=37  max classDeg=257 (quads only: 256)  max commonDeg=280

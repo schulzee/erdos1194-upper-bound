@@ -1,0 +1,8 @@
+== lemc 6 120 4 3 7 11 12 0 2 1
+N=6 W=120 n=4 |A|=0 |Omega|=480  bad pairs: 0.315 of all pairs of distinct classes
+c1=(3,19): deg4=13526 (=0.0147 n^3W^2; bound 8)  max classDeg4=13526 (=0.0587 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 7714 at c2=(3,15)  = 0.0324*(n^3W+n^2W^2) (bound 9216) = 0.5703*deg4
+   c2 with a common point (outside Lemma C): max 6338 at c2=(3,16) = 0.4686*deg4
+c1=(7,98): deg4=12195 (=0.0132 n^3W^2; bound 8)  max classDeg4=12195 (=0.0529 n^2W^2; bound 4096)
+   Lemma C: max common triples, point-disjoint c2: 5448 at c2=(7,94)  = 0.0229*(n^3W+n^2W^2) (bound 9216) = 0.4467*deg4
+   c2 with a common point (outside Lemma C): max 4315 at c2=(7,105) = 0.3538*deg4

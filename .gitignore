@@ -8,3 +8,6 @@ tests/h0_fixed
 *.log
 *.out
 .DS_Store
+tests/stt_sim
+tests/lemc
+tests/thin

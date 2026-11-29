@@ -1,0 +1,2 @@
+== thin 16 20000 8 1
+N=16 n=32 W=20000 D0=8 kept=247 (min class 1) pairs with a common point=2 | H': 117 pairs 1910 triples 183512 quads | max deg2=3 deg3=50 deg4=3680 | max codeg(pair)=82  max classDeg=701 (quads only: 701)  max commonDeg=244
