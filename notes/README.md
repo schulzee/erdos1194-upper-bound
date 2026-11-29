@@ -38,6 +38,30 @@ that was false for small `N` (Proposition 14.5), and several statements that wer
 Remark 10.8, Sections 11, 12.1, 13.4). All are repaired. **The repairs have no referee pass**; see "What needs
 the next referee" below. The computations that are marked "reported" have no check outside their source.
 
+## Version 2.2 (2026-11-29)
+
+Version 2.1 is the text of the commit `fa02bbe`. Version 2.2 changes two things.
+
+**A correction of the earlier text.** "Online", "frozen history" and "stage construction" are properties of
+a presentation of a set, not of a set: every perfect difference set is the increasing union of its initial
+segments. So the bounds "exponent at least 3" that the notes gave for such constructions are bounds for a
+stated count or a stated budget of positions. They are not theorems about classes of sets. The corrected
+places: Section 0; Section 5.2 (the word "architecture" for sets with many late labels; Corollary 5.4(i) and
+(iii)); the paragraph after Proposition 6.3 (a bound for the construction of Theorem 6.1); Remark 10.8;
+Sections 8.4, 10 and 13 (wording); Question 6; the introduction of the list of dead ends. The exact form of
+the density statement of Section 5 is now in Section 16.2: it holds for sets with `A(R(N)) = N^(1+o(1))`,
+and one direction fails with a linear lower bound only.
+
+**New text.** Section 16, "Classes of sets and what is left": thin sets (for `0 < gamma <= 1/3` the least
+exponent of a perfect difference set with `A(x) = O(x^gamma)` is exactly `1/gamma`); monotone tops,
+non-crossing pairs, short spans; classes without a perfect difference set; the formula
+`limsup a_n / n^2 = 1 / (4 (liminf (sqrt(x_(i+1)) - sqrt(x_i)))^2)`; a partition of all perfect difference
+sets into settled classes and residual classes; necessary conditions in the residual classes; two targets;
+the greedy sets (a question about `R(N)`, not a conjecture for all `n`). Section 14.3: sorting exponents of
+algebraic families (reported). Section 15.4: window moments of higher order (one proposition proved; one
+construction reported). The text of these sections has no referee pass. No result changes the bounds
+`2 <= alpha <= 3`.
+
 ## Version 2.1 (2026-11-29)
 
 Version 2 is the text of the commit `0942798`. Version 2.1 changes two things.
@@ -65,7 +89,7 @@ again and no new unconditional statement about `a_n`.** The text of Section 15 h
 
 | File | Content |
 |---|---|
-| `exponent-gap.pdf` | the notes (81 pages) |
+| `exponent-gap.pdf` | the notes (89 pages) |
 | `exponent-gap.md` | the reference text in Markdown (mathematics in TeX notation) |
 | `exponent-gap.tex` | LaTeX source, made from the Markdown file by `tools/md2tex.py`; compile with `tectonic exponent-gap.tex` |
 | `tools/compare_md_tex.py` | compares the Markdown file and the LaTeX file (mathematics, and words outside mathematics) |
@@ -130,7 +154,15 @@ report and is not included. CONDITIONAL = proved from a hypothesis that is not p
 | Thm. 15.1, Cor. 15.2 | several turns of a modular Sidon set: reduction to one cut (factor 25); `L >= T^(4/3) / 21.6` for Singer sets with `T < v <= L` | PROVED | GPT; the Singer bound: Claude | Claude (two families); the Singer bound: one check; the text: writer only |
 | Sec. 15.2 | largest gap of a Singer set: sources of 2017, the constant 1.88607 of a 2026 preprint, a fourth-moment reduction, incidence and polarity stop at `q^(3/2)` | CITED; PROVED (Prop. 15.3 and the example) | others (the sources); GPT | Claude (two families) |
 | Prop. 15.4 to 15.8, Thm. 15.9 | spans of the pairs: growing spans; the uniform span lemma; adjacent gaps `>= X / (log 2 log X)`; polylogarithmic spans with `B / log 2`; power spans with upper density `>= alpha / (1 + alpha)`; bands; a cover with long spans; a perfect difference set with long spans at checkpoints | PROVED; no bound for `a_n` beyond `n^2 / log n` | GPT | Claude (two families); the texts: writer only |
-| Sec. 16, 17 | open questions; dead ends | OPEN; as marked | | |
+| Sec. 14.3 | sorting exponents of planar functions of Dembowski–Ostrom type and of three families with discrete logarithms: 1/2 and no less (in the stated scope); counting forces no positive exponent | REPORTED | Claude | GPT |
+| Prop. 15.10 | window moments: the triple and the quadruple identity | PROVED | GPT | Claude; writer |
+| Sec. 15.4 | a perfect difference set with the leading higher moments of the sorted profile at selected scales (it says nothing about sets with `a_n = O(n^2)`) | REPORTED | GPT | Claude |
+| Thm. 16.1, 16.2 | thin sets: `c * (upper density exponent) >= 1`; for `0 < gamma <= 1/3` a set with `A(x) <= 2 (x/K)^gamma` and `a_n <= (2K+1) n^(1/gamma)` | PROVED | Claude | GPT; the text: writer only |
+| Prop. 16.3, 16.4 | monotone tops, non-crossing pairs, short spans; classes without a perfect difference set | PROVED | Claude | GPT; the text: writer only |
+| Prop. 16.5, 16.6 | `limsup a_n / n^2` by the adjacent pairs; tops, density and marks at the checkpoints | PROVED | Claude | GPT; the text: writer only |
+| Sec. 16.3, 16.4 | the partition (U1, U2, R1, R2; L1 to L4); necessary conditions in the residual classes; two targets | PROVED (the implications); two memberships REPORTED | Claude; final form by GPT | GPT; the text: writer only |
+| Sec. 16.5 | greedy sets: `R(N) <= 16 N^3 + N` (PROVED); data up to `N = 8192` (COMPUTED, reported) | as stated | Claude | GPT |
+| Sec. 17, 18 | open questions; dead ends | OPEN; as marked | | |
 
 ## The referee reports
 
@@ -181,6 +213,8 @@ Only the edits after the third notes report have no referee pass:
 9. The literature paragraph of Theorem 9.1 and the new form of Remark 9.3 (attribution to MacMahon 1923).
 10. All of Section 15 in its printed form (version 2.1), and the changed attributions in Remark 3.3(3),
     Proposition 5.7 and Question 10.
+11. Version 2.2: Section 16 in its printed form; Proposition 15.10; the rewritten Section 0; the corrected
+    wordings in Sections 5.2, 6.1, 8.4, 10, 13 and in the list of dead ends.
 
 All statements with the marks REPORTED and COMPUTED (reported) rest on internal reports. Their programs and
 data are not in this repository. This includes: the host tables and the gap-word search (Section 10), the
@@ -205,6 +239,7 @@ python3 notes_report_checks.py           # the corrections after the referee rep
 python3 sec8_checks.py                   # Section 8, small sizes (about 30 seconds)
 python3 v2_checks.py                     # Sections 9 to 14, small sizes (about 1 minute)
 python3 v21_checks.py                    # Section 15, small sizes
+python3 v22_checks.py                    # Section 16 and Proposition 15.10, small sizes
 ```
 
 `shift_results_modified.tsv` and `shift_results_original.tsv` are the recorded runs of the row-shift scheme up to

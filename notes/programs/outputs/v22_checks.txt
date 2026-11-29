@@ -1,0 +1,15 @@
+Theorem 16.2: the thin set, K = 16
+  gamma = 0.333, labels up to 60: 120 marks, Sidon True, covered True, a_n <= 33 n^theta True, A(x) <= 2 (x/16)^gamma True
+  gamma = 0.250, labels up to 40: 80 marks, Sidon True, covered True, a_n <= 33 n^theta True, A(x) <= 2 (x/16)^gamma True
+  all: True
+Section 16.5: the greedy set (least start from 1)
+  N = 80: 54 marks, R(80) = 7546, R(N) <= 16 N^3 + N for all N <= 80: True; R(80) / 80^3 = 0.015
+  labels n = x_i - x_0 have a_n = n + x_0: True
+Proposition 16.5: for each top the largest a_n / n^2 is at the adjacent pair
+   True
+Proposition 16.3 on the greedy set, N = 80
+  longest set with monotone tops: 36; M(N) = 54 >= s^2/(3N) = 5.4: True
+Proposition 15.10: window moments of two sets with the same differences
+  [0, 1, 4, 10, 12, 17]: differences [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17]; (M_2, M_3, M_4) at X = 10: (45, 12, 0)
+  [0, 1, 8, 11, 13, 17]: differences [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17]; (M_2, M_3, M_4) at X = 10: (45, 13, 1)
+  same differences, formula equal to the direct count, values (45,12,0) and (45,13,1): True

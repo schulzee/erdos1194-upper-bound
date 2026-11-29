@@ -207,7 +207,7 @@ The full reference list is at the end of the paper.
 
 ## Notes on the exponent gap: partial results and dead ends
 
-The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (version 2.1, 81 pages; reference text
+The directory [`notes/`](notes/) has a separate document, `notes/exponent-gap.pdf` (version 2.2, 89 pages; reference text
 `notes/exponent-gap.md`). It is a record of the work on the gap between the exponents 2 and 3 after the proof
 of Theorem 1.
 
@@ -228,7 +228,9 @@ a referee of another model family read version 2 and found more errors, which ar
 repairs of that last round have no referee pass, and the reported computations have no outside check. Version 2.1
 corrects three attributions (the bound for the largest gap of a Singer set is from 2017; a 2026 preprint has a
 better constant; the mark bound `N ≤ 2k^{5/3}` is the theorem of an earlier note of another project, with a
-better constant here) and adds Section 15, whose results give no new bound for `a_n`. The notes do **not** change the bounds for the problem: the exponent for all `n` is between
+better constant here) and adds Section 15, whose results give no new bound for `a_n`. Version 2.2
+adds a partition of all perfect difference sets into settled and residual classes (Section 16) and corrects
+earlier wording: bounds for constructions in stages are bounds for a count, not theorems about classes of sets. The notes do **not** change the bounds for the problem: the exponent for all `n` is between
 2 and 3 before and after them. Erdős Problem 1194 is open.
 
 ## How to run the tests
