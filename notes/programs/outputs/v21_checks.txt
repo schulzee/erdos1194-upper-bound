@@ -1,0 +1,17 @@
+Theorem 15.1, lemma on sets: sum of C(|B_i|,2) >= m^2/16 for families with pairwise intersections of size 1 and no common point
+  899 families (lines of small projective planes, near-pencils): True
+Theorem 15.1: all Sidon subsets of several turns of a small modular Sidon set
+  modulus 7, 4 turns: largest T for k = 0, 1, ...: [3, 5, 5, 5]
+  modulus 13, 3 turns: largest T for k = 0, 1, ...: [5, 9, 9]
+  modulus 21, 2 turns: largest T for k = 0, 1, ...: [9, 12]
+  1180 Sidon subsets, parts (i) to (iv): True
+Lemma 15.5: the identities and the inequality on finite sets that measure [1, T] exactly once
+  cut of a Singer set, q = 31: measures [1, 137], largest span 8: True
+  cut of a Singer set, q = 101: measures [1, 470], largest span 11: True
+  cut of a Singer set, q = 331: measures [1, 2238], largest span 15: True
+  all: True
+  p = 101: 26 points, 0.0256 p^(3/2), no pair with form 0
+  p = 499: 310 points, 0.0278 p^(3/2), no pair with form 0
+  p = 1009: 882 points, 0.0275 p^(3/2), no pair with form 0
+Section 15.2, the polarity example: True
+Proposition 15.8, labels up to 600: all covered True; d = +-1 mod 5 has one pair True; largest top/d for these 2.99; at least d/5 - 1 marks between True: True

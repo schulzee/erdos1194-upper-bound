@@ -29,7 +29,7 @@ front section "Where the problem stands", Sections 9 to 16 and an appendix with 
 - Sections 11 and 12: tests of five routes of an outside report (all negative).
 - Section 13: separated blocks with few marks; the curve of exponents; the cost of patches.
 - Section 14: Question 4 in exact form, with a proof of its implication.
-- Sections 15 and 16: open questions; the list of the dead ends.
+- Sections 16 and 17 (15 and 16 in version 2): open questions; the list of the dead ends.
 
 **Referee of version 2.** GPT-6.2 Astra refereed the commit `258c156` on 2026-11-29 ("the third notes
 report"; verdict: ready after the listed fixes). It derived the proofs of Sections 8.1, 8.4 and 9 to 14 again.
@@ -38,11 +38,34 @@ that was false for small `N` (Proposition 14.5), and several statements that wer
 Remark 10.8, Sections 11, 12.1, 13.4). All are repaired. **The repairs have no referee pass**; see "What needs
 the next referee" below. The computations that are marked "reported" have no check outside their source.
 
+## Version 2.1 (2026-11-29)
+
+Version 2 is the text of the commit `0942798`. Version 2.1 changes two things.
+
+**Attribution corrections.**
+
+- The bound `O(q^(3/2))` for the largest gap of a Singer set (Proposition 5.7) and the question of that gap
+  (Question 10) are in two MathOverflow questions of February and March 2017 (262063 and 265085) and their
+  answers. Proposition 5.7 is that argument with an explicit constant. It is not ours.
+- A preprint of 26 October 2026 (arXiv:2610.36207) has the better constant 1.88607. Its Conjecture 7.4 points
+  the other way from the gap law of our data; the notes say so next to Question 10.
+- The incidence barrier at `q^(3/2)` is cited from arXiv:1109.1573 (only the abstract was read).
+- Theorem 3.1 (`N <= 2 k^(5/3)`): the same theorem is in a note of another project of October 2026 (page
+  time 2026-10-15, public commit 2026-10-19), with the constant 5.83. Ours has the better constant 1.651.
+  Remark 3.3(3) now says exactly this.
+
+**A new Section 15** with results of two more rounds, each proved by one model family and derived again by
+the other: several turns of a modular Sidon set are not better than one cut by more than the factor 25
+(for Singer sets `L >= T^(4/3) / 21.6`; the exponent 2 only under the gap law of the data; the constructions
+with Singer sets are **not** closed by this); a fourth-moment reduction for the gap question; results on the
+number of gaps between the two elements of a pair. **The results on spans give the known bound `n^2 / log n`
+again and no new unconditional statement about `a_n`.** The text of Section 15 has no referee pass.
+
 ## Files
 
 | File | Content |
 |---|---|
-| `exponent-gap.pdf` | the notes (72 pages) |
+| `exponent-gap.pdf` | the notes (81 pages) |
 | `exponent-gap.md` | the reference text in Markdown (mathematics in TeX notation) |
 | `exponent-gap.tex` | LaTeX source, made from the Markdown file by `tools/md2tex.py`; compile with `tectonic exponent-gap.tex` |
 | `tools/compare_md_tex.py` | compares the Markdown file and the LaTeX file (mathematics, and words outside mathematics) |
@@ -104,7 +127,10 @@ report and is not included. CONDITIONAL = proved from a hypothesis that is not p
 | Thm. 14.3, Prop. 14.4, 14.6, Thm. 14.7 | sorted blocks give `a_n <= C n^3` with quadratic checkpoints; sorting exponent `a` gives `3 + 2a`; `a = 1/2` holds; `(c_1 + 1) c_2 >= 4`; clusters in the designed set | PROVED | Claude | GPT (third notes report) |
 | Prop. 14.5 | the level maps of the parabola do not sort better (for `N >= 10`) | PROVED | Claude; correction by GPT | the corrected text: writer only |
 | Prop. 14.8 | exponent of a tower with clusters; the exponent `2 + sqrt 3` goes down for `c <= 2 sqrt 3 - 1` | CONDITIONAL | Claude; correction by GPT | the corrected text: writer only |
-| Sec. 15, 16 | open questions; dead ends | OPEN; as marked | | |
+| Thm. 15.1, Cor. 15.2 | several turns of a modular Sidon set: reduction to one cut (factor 25); `L >= T^(4/3) / 21.6` for Singer sets with `T < v <= L` | PROVED | GPT; the Singer bound: Claude | Claude (two families); the Singer bound: one check; the text: writer only |
+| Sec. 15.2 | largest gap of a Singer set: sources of 2017, the constant 1.88607 of a 2026 preprint, a fourth-moment reduction, incidence and polarity stop at `q^(3/2)` | CITED; PROVED (Prop. 15.3 and the example) | others (the sources); GPT | Claude (two families) |
+| Prop. 15.4 to 15.8, Thm. 15.9 | spans of the pairs: growing spans; the uniform span lemma; adjacent gaps `>= X / (log 2 log X)`; polylogarithmic spans with `B / log 2`; power spans with upper density `>= alpha / (1 + alpha)`; bands; a cover with long spans; a perfect difference set with long spans at checkpoints | PROVED; no bound for `a_n` beyond `n^2 / log n` | GPT | Claude (two families); the texts: writer only |
+| Sec. 16, 17 | open questions; dead ends | OPEN; as marked | | |
 
 ## The referee reports
 
@@ -153,6 +179,8 @@ Only the edits after the third notes report have no referee pass:
 7. Proposition 14.8: hypotheses, the supply of primes, and the criterion `c <= 2 sqrt 3 - 1`.
 8. The revised questions 4, 5, 6, 8, 10, 12, 13, 15 and the revised list of dead ends.
 9. The literature paragraph of Theorem 9.1 and the new form of Remark 9.3 (attribution to MacMahon 1923).
+10. All of Section 15 in its printed form (version 2.1), and the changed attributions in Remark 3.3(3),
+    Proposition 5.7 and Question 10.
 
 All statements with the marks REPORTED and COMPUTED (reported) rest on internal reports. Their programs and
 data are not in this repository. This includes: the host tables and the gap-word search (Section 10), the
@@ -176,6 +204,7 @@ cc -O2 -o shift shift.c -lpthread -lm && ./shift mod 1 2 3 8 4096 4096
 python3 notes_report_checks.py           # the corrections after the referee report
 python3 sec8_checks.py                   # Section 8, small sizes (about 30 seconds)
 python3 v2_checks.py                     # Sections 9 to 14, small sizes (about 1 minute)
+python3 v21_checks.py                    # Section 15, small sizes
 ```
 
 `shift_results_modified.tsv` and `shift_results_original.tsv` are the recorded runs of the row-shift scheme up to
