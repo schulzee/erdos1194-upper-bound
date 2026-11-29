@@ -1,4 +1,7 @@
-# Lean file
+# Lean files
+
+This directory has two things: the complete Lean 4 proof of Theorem 1 in [`erdos1194/`](erdos1194/), and one
+older file, `Erdos1194Greedy.lean`, which this page describes.
 
 `Erdos1194Greedy.lean` is a Lean 4 proof of the **classical cubic bound** only:
 
@@ -12,9 +15,9 @@ with `C = 16`, and `Erdos1194Greedy.exists_perfect_difference_set`. These are th
 `erdos_1194.variants.greedy_upper_bound` and `erdos_1194.variants.exists_perfect_difference_set` of
 google-deepmind/formal-conjectures.
 
-**It does not prove Theorem 1 of the paper** (`a_n ≤ C·n³/log n`). There is no Lean proof of that bound in this
-repository. A formalization is in progress.
-Machine-checked in Lean in a working tree that is not yet in this repository: all twelve statements of the round, the schedule and the counting finish of the Star Transversal Theorem; all ten items of the thinning lemma; the application lemma; and seven of the ten cases of the invariant lemma (Lemma 5). Open: three cases of the invariant lemma and the final assembly.
+**It does not prove Theorem 1 of the paper** (`a_n ≤ C·n³/log n`). The complete Lean proof of Theorem 1 is a
+separate project in the directory [`erdos1194/`](erdos1194/); read its `README.md`. The file here is older and
+is not a part of that project.
 
 The mathematics of the file is the greedy construction: the greedy step is in Hall (1947), a greedy sequence
 with cubic growth is due to Erdős (reported by Pollington and Vanden Eynden 1981), and Lev (2004) wrote it out

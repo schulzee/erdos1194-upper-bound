@@ -11,3 +11,8 @@ tests/h0_fixed
 tests/stt_sim
 tests/lemc
 tests/thin
+lean/erdos1194/.lake/
+lean/erdos1194/build/
+lean/erdos1194/build_check/
+lean/erdos1194/audit_out/
+lean/erdos1194/Check.lean

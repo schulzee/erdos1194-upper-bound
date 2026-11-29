@@ -1,0 +1,62 @@
+# module                                    source                                                      dependencies (modules of this list)
+ErdosProblems.Erdos207.FiniteProbability     vendor:ErdosProblems/Erdos207/FiniteProbability.lean
+ErdosProblems.Erdos207.FiniteRealExpectation vendor:ErdosProblems/Erdos207/FiniteRealExpectation.lean ErdosProblems.Erdos207.FiniteProbability
+Erdos1194.Defs Erdos1194/Defs.lean
+Erdos1194.Statements Erdos1194/Statements.lean Erdos1194.Defs
+Erdos1194.ProbStatements Erdos1194/ProbStatements.lean Erdos1194.Statements ErdosProblems.Erdos207.FiniteRealExpectation
+Erdos1194.Tails Erdos1194/Tails.lean ErdosProblems.Erdos207.FiniteRealExpectation
+Erdos1194.ToolStatements Erdos1194/ToolStatements.lean Erdos1194.ProbStatements Erdos1194.Tails
+Erdos1194.ProbBasics Erdos1194/ProbBasics.lean Erdos1194.ToolStatements
+Erdos1194.Bernstein Erdos1194/Bernstein.lean Erdos1194.ToolStatements
+Erdos1194.LemmaT Erdos1194/LemmaT.lean Erdos1194.ToolStatements
+Erdos1194.Asymptotics Erdos1194/Asymptotics.lean Erdos1194.ToolStatements
+Erdos1194.Thin4ab Erdos1194/Thin4ab.lean Erdos1194.ProbBasics
+Erdos1194.CountingFinish Erdos1194/CountingFinish.lean Erdos1194.Statements
+Erdos1194.STT.Statements Erdos1194/STT/Statements.lean Erdos1194.ToolStatements
+Erdos1194.STT.Assembly Erdos1194/STT/Assembly.lean Erdos1194.STT.Statements
+Erdos1194.STT.Round Erdos1194/STT/Round.lean Erdos1194.STT.Assembly
+Erdos1194.Schedule Erdos1194/Schedule.lean Erdos1194.Statements
+Erdos1194.FarBlock Erdos1194/FarBlock.lean Erdos1194.Statements
+Erdos1194.StageStep Erdos1194/StageStep.lean Erdos1194.FarBlock
+Erdos1194.Limit Erdos1194/Limit.lean Erdos1194.Statements
+Erdos1194.Basics Erdos1194/Basics.lean Erdos1194.Statements
+Erdos1194.Transversal Erdos1194/Transversal.lean Erdos1194.Basics
+Erdos1194.H0Structure Erdos1194/H0Structure.lean Erdos1194.Transversal
+Erdos1194.CommonPartners Erdos1194/CommonPartners.lean Erdos1194.Transversal
+Erdos1194.H0Pairs Erdos1194/H0Pairs.lean Erdos1194.H0Structure
+Erdos1194.H0Relation Erdos1194/H0Relation.lean Erdos1194.H0Structure
+Erdos1194.H0Triples Erdos1194/H0Triples.lean Erdos1194.H0Structure
+Erdos1194.H0Quads Erdos1194/H0Quads.lean Erdos1194.H0Structure
+Erdos1194.ConflictSystem Erdos1194/ConflictSystem.lean Erdos1194.CommonPartners Erdos1194.H0Pairs Erdos1194.H0Relation Erdos1194.H0Triples Erdos1194.H0Quads
+Erdos1194.CommonTriples Erdos1194/CommonTriples.lean Erdos1194.ConflictSystem
+Erdos1194.Thin4cde Erdos1194/Thin4cde.lean Erdos1194.Thin4ab Erdos1194.Asymptotics Erdos1194.ConflictSystem
+Erdos1194.Cover Erdos1194/Cover.lean Erdos1194.Defs
+Erdos1194.Thin4fg Erdos1194/Thin4fg.lean Erdos1194.Cover Erdos1194.ProbBasics Erdos1194.LemmaT Erdos1194.Asymptotics Erdos1194.ConflictSystem
+Erdos1194.Thin4hi Erdos1194/Thin4hi.lean Erdos1194.Cover Erdos1194.Thin4ab Erdos1194.Asymptotics Erdos1194.CommonTriples
+Erdos1194.Application Erdos1194/Application.lean Erdos1194.Asymptotics Erdos1194.ProbBasics Erdos1194.H0Structure
+Erdos1194.STT.Deterministic Erdos1194/STT/Deterministic.lean Erdos1194.STT.Assembly
+Erdos1194.STT.Schedule Erdos1194/STT/Schedule.lean Erdos1194.STT.Statements Erdos1194.Asymptotics
+Erdos1194.STT.Destroy Erdos1194/STT/Destroy.lean Erdos1194.STT.Assembly
+Erdos1194.STT.Common Erdos1194/STT/Common.lean Erdos1194.STT.Round
+Erdos1194.STT.ClaimA Erdos1194/STT/ClaimA.lean Erdos1194.STT.Common Erdos1194.Bernstein Erdos1194.LemmaT Erdos1194.STT.Round
+Erdos1194.STT.Shrink Erdos1194/STT/Shrink.lean Erdos1194.STT.Destroy Erdos1194.STT.Common Erdos1194.Bernstein Erdos1194.LemmaT Erdos1194.STT.Round
+Erdos1194.STT.Weight Erdos1194/STT/Weight.lean Erdos1194.STT.Statements
+Erdos1194.Lemma5Case13 Erdos1194/Lemma5Case13.lean Erdos1194.Defs Erdos1194.Tails
+Erdos1194.T5.Statements Erdos1194/T5/Statements.lean Erdos1194.ToolStatements
+Erdos1194.T5.Basics Erdos1194/T5/Basics.lean Erdos1194.T5.Statements Erdos1194.ProbBasics Erdos1194.Basics
+Erdos1194.T5.CaseOne Erdos1194/T5/CaseOne.lean Erdos1194.T5.Basics Erdos1194.Lemma5Case13 Erdos1194.Asymptotics
+Erdos1194.T5.Assembly Erdos1194/T5/Assembly.lean Erdos1194.T5.CaseOne Erdos1194.Thin4ab Erdos1194.Bernstein Erdos1194.Asymptotics
+Erdos1194.STT.ExpectY Erdos1194/STT/ExpectY.lean Erdos1194.Bernstein Erdos1194.LemmaT Erdos1194.STT.Round
+Erdos1194.STT.DegOverTools Erdos1194/STT/DegOverTools.lean Erdos1194.Bernstein Erdos1194.LemmaT
+Erdos1194.STT.DegOver Erdos1194/STT/DegOver.lean Erdos1194.STT.Destroy Erdos1194.STT.Round Erdos1194.STT.DegOverTools
+Erdos1194.T5.CaseThreeTools Erdos1194/T5/CaseThreeTools.lean Erdos1194.T5.CaseOne Erdos1194.LemmaT
+Erdos1194.T5.CaseThree Erdos1194/T5/CaseThree.lean Erdos1194.T5.CaseThreeTools Erdos1194.Asymptotics
+Erdos1194.T5.CaseFourCount Erdos1194/T5/CaseFourCount.lean Erdos1194.T5.CaseOne Erdos1194.LemmaT
+Erdos1194.T5.CaseFour Erdos1194/T5/CaseFour.lean Erdos1194.T5.CaseFourCount Erdos1194.Asymptotics
+Erdos1194.T5.CaseTwoTools Erdos1194/T5/CaseTwoTools.lean Erdos1194.T5.CaseOne Erdos1194.LemmaT Erdos1194.Asymptotics
+Erdos1194.T5.CaseTwo Erdos1194/T5/CaseTwo.lean Erdos1194.T5.CaseTwoTools
+Erdos1194.Skeleton Erdos1194/Skeleton.lean Erdos1194.ProbBasics Erdos1194.Bernstein Erdos1194.LemmaT Erdos1194.Asymptotics Erdos1194.CountingFinish Erdos1194.CommonTriples Erdos1194.STT.Round Erdos1194.Thin4ab Erdos1194.Schedule Erdos1194.StageStep Erdos1194.Limit Erdos1194.ConflictSystem Erdos1194.Thin4cde Erdos1194.Thin4fg Erdos1194.Thin4hi Erdos1194.Application Erdos1194.T5.Assembly Erdos1194.STT.Deterministic Erdos1194.STT.Schedule Erdos1194.STT.Destroy Erdos1194.STT.ClaimA Erdos1194.STT.Shrink Erdos1194.STT.Weight Erdos1194.STT.ExpectY Erdos1194.STT.DegOver Erdos1194.T5.CaseThree Erdos1194.T5.CaseFour Erdos1194.T5.CaseTwo
+Erdos1194.Main Erdos1194/Main.lean Erdos1194.Skeleton
+Erdos1194.Audit Erdos1194/Audit.lean Erdos1194.Main Erdos1194.Skeleton Erdos1194.Lemma5Case13
+Erdos1194.Sanity Erdos1194/Sanity.lean Erdos1194.Statements
+Erdos1194.Sanity2 Erdos1194/Sanity2.lean Erdos1194.Schedule Erdos1194.STT.Statements

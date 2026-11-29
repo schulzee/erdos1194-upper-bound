@@ -1,6 +1,6 @@
 # A perfect difference set with a_n ≤ C·n³/log n
 
-Version 2.2, 2026-11-29. Credit: GitHub user `schulzee`. Written by AI agents (Claude, Anthropic); see the
+Version 3.0, 2026-11-29. Credit: GitHub user `schulzee`. Written by AI agents (Claude, Anthropic); see the
 README of the repository. **Not peer reviewed by a human.**
 
 **Abstract.** We show that there are a perfect difference set A of positive integers and a constant C such
@@ -10,8 +10,9 @@ Erdős problem 1194. The proof uses no cited result as a black box. Its one tool
 transversals of star systems without conflicts. Up to the value of one constant this tool is a special
 case of a theorem of Delcourt and Postle on conflict-free matchings, and its proof is their semi-random
 nibble specialised to a disjoint union of stars, with elementary tools. Version 1 of this text used the
-theorem of Delcourt and Postle as a cited theorem. All proofs were checked by AI referees only. A
-literature search of 2026-11-29 found no prior work for the main theorem.
+theorem of Delcourt and Postle as a cited theorem. The text of the proofs was checked by AI referees only.
+Theorem 1 itself is machine-checked in Lean 4: the complete formal proof is in the directory
+`lean/erdos1194/` of the repository. A literature search of 2026-11-29 found no prior work for the main theorem.
 
 **Versions.** Version 1 proved the same theorem modulo a cited theorem of Delcourt and Postle; it is in
 the directory `paper/v1/` of the repository. In version 2 the cited theorem is replaced by a special case
@@ -23,10 +24,14 @@ changed; two definitions were repaired (a transversal is a map on the classes, �
 Version 2.2 corrects intermediate formulas
 that a referee from a different model family found to be false as written (8 issues; change log, items
 28–30); Theorem 1, Theorem STT, the Stage Lemma, all constants and the construction are not changed.
+Version 3.0: Theorem 1 is machine-checked in Lean 4 (`lean/erdos1194/` in the repository); in the text
+only the sentences on the status of the formal proof are changed (header, abstract, §8 items 7 and 8,
+change log item 32). The text and the formal proof differ in details that the audit report of the Lean
+project lists; where they differ, the formal proof is the authority.
 Provenance and the list of all changes: end of the text.
 
 **Status words.** **proved** = complete proof in this text (checked by AI referees only; what each referee
-checked: §8). **tested** = computation (§9). Novelty is not stated as a fact: a literature search of
+checked: §8); Theorem 1 has in addition a formal proof (§8, item 7). **tested** = computation (§9). Novelty is not stated as a fact: a literature search of
 2026-11-29 found no prior work for Theorem 1 (§8, item 5); no novelty is claimed for Theorem STT.
 
 ## 0. Statement
@@ -741,11 +746,20 @@ C := max(3.03·C₁, P₀) + 1 for all m ≥ 2. ∎
    STT to [DP, Theorem 1.16] (§1, Appendix B) and the comparison of the proof of Appendix A with the proof
    of [DP] were written out and checked by one AI referee, which read the statement and the definitions
    of [DP] and the parts of its proof named in §1; it did not check the proof of [DP, Theorem 1.16].
-7. **No formal proof.** There is no Lean proof of Theorem 1 and none of Theorem STT. A formalization is in
-   progress (see the README of the repository). The Lean file of the repository proves the classical
-   bound a_n ≤ 16·n³ only. No human mathematician has read this text.
-8. **Remarks from the Lean formalization.** The formalization (a working tree that is not public; not
-   complete) gave these remarks. The editing agent checked the first group; the second group is reported
+7. **Formal proof (version 3.0).** Theorem 1 is machine-checked in Lean 4 (toolchain 4.33.1, with Mathlib):
+   the complete proof, about 21,600 lines, is in the directory `lean/erdos1194/` of the repository. The
+   final statement is written in the definitions of google-deepmind/formal-conjectures (the predicate
+   of §0) and depends on the three standard axioms of Lean only. An audit from an empty build directory
+   passed (no `sorry`, no further axiom, a second build with the plain compiler, a replay of all
+   declarations of the project in the kernel checker). So the correctness of Theorem 1 no longer rests
+   on this text; it rests on the Lean kernel, on Mathlib and on the faithfulness of the formal statement
+   (given in the README). The formal proof follows the route of this text (§2–§7 and Appendix A; it
+   contains a formal proof of Theorem STT) and differs from the text in details: other constants in
+   several lemmas, the form of some statements. The audit report in `lean/erdos1194/` lists the
+   differences. Not formalized: Appendix B, the value of any constant, the numerical tests, the
+   statements on other work. No human mathematician has read this text or reviewed the Lean statement.
+8. **Remarks from the Lean formalization.** The formalization (when version 2.2 was written: a working tree that was not
+   public and not complete; now complete and in the repository, item 7) gave these remarks. The editing agent checked the first group; the second group is reported
    as the Lean project states it.
    Checked and used in version 2.2: the condition C₁ ≥ 1.02 in the last paragraph of §6; "P(≥ 101)" for
    "P(≥ 100)" in Lemma 4(d), (e), (f); the sentence in §A.5.2 that the new state has the structure of a
@@ -1666,6 +1680,12 @@ the definition of "bad" in §3.
     paragraph of §6; "P(≥ 101)" in the proofs of Lemma 4(d), (e), (f) (was "P(≥ 100)"; the bounds N^{−50},
     N^{−70}, N^{−190} are the same); a bracket in §6, case i = 1, cancelling case (the bound 8N·D₀ is kept);
     the two exact sums after Lemma 4⁺(i); in §A.5.2 the sentence on the structure of the new state.
+
+**Changes of version 3.0.**
+
+32. The complete Lean proof of Theorem 1 is in the repository. In this text only the status sentences
+    are changed: header, abstract, §8 item 7 (new text) and the first sentence of §8
+item 8. No mathematical sentence is changed.
 
 **Changes of version 1** (before the publication of version 1; details in `paper/v1/`): the 12 fixes of
 the last referee of version 1 were applied; names of internal working files were removed; context

@@ -1,49 +1,28 @@
 # A perfect difference set with a_n ≤ C·n³/log n (upper side of Erdős Problem 1194)
 
-> **Update (version 2.2, 2026-11-29).**
+> **Update (version 3.0, 2026-11-29): Theorem 1 is machine-checked in Lean 4.**
 >
-> **Version 1.** Theorem 1 was proved modulo one cited theorem (Delcourt–Postle, Theorem 1.16), used as a black
-> box. Two AI referee passes on the derivation; one AI referee read the cited paper in part.
-> Kept in [`paper/v1/`](paper/v1/).
+> The complete formal proof is in [`lean/erdos1194/`](lean/erdos1194/) (59 files, 21,587 lines, Lean 4.33.1 with
+> Mathlib). The final audit passed on 2026-11-29: a build from an empty directory, no `sorry`, only the three
+> standard axioms, and a replay of all declarations of the project in the kernel checker. The statement is
+> written in the definitions of google-deepmind/formal-conjectures; it is quoted below with its three
+> definitions.
 >
-> **Version 2.** A direct proof of the special case that is necessary (the "Star Transversal Theorem", paper §1
-> and Appendix A) and of its application (paper §5). Theorem 1 is proved in the paper without the cited theorem.
-> One AI referee pass on the new part before the assembly.
+> **What this changes.** The correctness of Theorem 1 no longer rests on the written text and its AI referees.
+> It rests on the Lean kernel, on Mathlib, and on the faithfulness of the formal statement, which a reader can
+> check in two minutes below.
 >
-> **Version 2.1.** Fixes from three AI reports on version 2: a referee of the assembled text
-> (verdict: "Correct after the listed fixes. No fix changes a statement, a constant or a proof step."), a referee
-> of the relation to Delcourt–Postle, and a second reading of the literature. Letters are renamed, the
-> attribution to Delcourt–Postle and the history (Hall 1947, Erdős 1980) are made exact, Appendix B is new.
+> **What this does not change.** The result is a one-logarithm improvement of the upper bound. It answers
+> Problem 1 of Cilleruelo and Nathanson (2008; "Problem 4.1" in the version on the web page of the first
+> author). It is **not** a solution of Erdős Problem 1194. The constant is not explicit. Novelty is checked by
+> search only. No human mathematician has reviewed the paper text or the Lean statement.
 >
-> **Version 2.2 (this version).** A referee from a different model family (GPT-6.2 Astra; the earlier referees are
-> Claude agents) read the reference text of version 2.1 in full. Verdict: "correct after listed fixes"; its
-> probability that the text proves Theorem 1, with the local repairs: 95 %. It found 8 issues. Three statements
-> got a restriction that their uses already satisfied (Lemma 1: `P`, `L` integers; Lemma C: `c₁, c₂ ∉ T`; the
-> definition of "bad" in §3). Intermediate formulas or statements that were false as written are corrected at 14
-> places (issues 1 to 7); issue 8 concerns wording. Theorem 1, the Star Transversal Theorem, the Stage Lemma, all constants and the
-> construction are not changed.
->
-> Version 2.2 also uses remarks from the Lean formalization (source: the Lean project of this work, not yet
-> public): one condition made explicit in §6, an off-by-one in three tail events of Lemma 4, one sentence in
-> Appendix A, two constants compared, and a list of hypotheses that the machine-checked proofs did not need
-> (paper §8, item 8).
->
-> **What did not change.** The statement of Theorem 1 is the same in all versions. It is **not** a solution of
-> Erdős Problem 1194. The improvement over the known bound is one logarithm only.
->
-> **Verification status of version 2.2.**
-> * Derivation of Theorem 1 from the transversal theorem (paper §2–§4, §6, §7): two AI referee passes: one on an earlier internal write-up of the argument with other parameters (θ = 1/20), one on version 1 as a whole.
-> * Proof of the Star Transversal Theorem (Appendix A) and its application (§5): one AI referee pass before the
->   assembly (its estimates: 93 % for the proof, 93 % for the application given the lemmas of §3 and §4).
-> * The assembled version 2: **refereed once as a whole** by a further AI referee, which also read all 28 pages of
->   its PDF. It found no error of the assembly. Its estimate that Theorem 1 is proved by the text, up to local
->   repairs of constants: **85 %**; it puts the remaining risk in §A.6 of Appendix A and in Lemma 3 and Lemma 5.
-> * Version 2.1 (reference text): **read in full by a referee from a different model family** (see above). It did
->   not check the LaTeX file, the PDF or the Lean work. The editing agent derived each of its 8 issues again
->   before the correction.
-> * Version 2.2 itself (the corrections and two guide tables): **not refereed.**
-> * Human review: **none.**
-> * Lean proof of Theorem 1: **none yet.** A formalization is in progress. Machine-checked in Lean in a working tree that is not yet in this repository: all twelve statements of the round, the schedule and the counting finish of the Star Transversal Theorem; all ten items of the thinning lemma; the application lemma; and seven of the ten cases of the invariant lemma (Lemma 5). Open: three cases of the invariant lemma and the final assembly.
+> **Earlier versions.** Version 1: proof modulo one cited theorem (Delcourt–Postle, Theorem 1.16); kept in
+> [`paper/v1/`](paper/v1/). Version 2: a direct proof of the special case that is necessary (the "Star
+> Transversal Theorem"). Version 2.1: fixes from three AI reports; exact attribution and history. Version 2.2:
+> corrections of intermediate formulas that a referee from a different model family (GPT-6.2 Astra) and the
+> Lean formalization found; 14 places. The statement of Theorem 1 is the same in all versions. In version 3.0
+> the paper changes only in its sentences on the status of the formal proof.
 
 **Status in one paragraph.** This repository contains a written proof, produced by AI agents, that there is a
 perfect difference set `A` of positive integers with `a_n ≤ C·n³/log n` for all `n ≥ 2`.
@@ -52,9 +31,10 @@ without conflicts. This tool is **not a new matching theorem**: up to the value 
 of Theorem 1.16 of M. Delcourt and L. Postle on conflict-free matchings (their theorem gives it with
 a smaller, unspecified constant and needs one hypothesis less), and we give a direct elementary
 proof of this case.
-**All proofs were checked by AI referees only. No human mathematician has reviewed them. There is no Lean proof
-of the bound.** It is **not** a solution of Erdős Problem 1194. We found no prior work with this bound (search of
-2026-11-29); we do not state novelty as a fact.
+**Theorem 1 is machine-checked in Lean 4** (directory `lean/erdos1194/`). The text of the paper was checked by
+AI referees only; no human mathematician has reviewed it. Where the text and the formal proof differ in
+details, the formal proof is the authority. It is **not** a solution of Erdős Problem 1194. We found no prior
+work with this bound (search of 2026-11-29); we do not state novelty as a fact.
 
 ## The statement
 
@@ -75,6 +55,34 @@ difference set such that `t_n = o(n³)`?", where `t_n = a_n − n`.
 The proof is in [`paper/erdos1194_upper_bound.md`](paper/erdos1194_upper_bound.md) (reference text) and
 [`paper/erdos1194_upper_bound.tex`](paper/erdos1194_upper_bound.tex) (LaTeX version of the same text, with a
 compiled [PDF](paper/erdos1194_upper_bound.pdf)).
+
+## The formal statement (check it in two minutes)
+
+File [`lean/erdos1194/Erdos1194/Main.lean`](lean/erdos1194/Erdos1194/Main.lean):
+
+```lean
+theorem Erdos1194Final.erdos_1194_upper_log :
+    ∃ A : Set ℕ, Erdos1194.IsPerfectDifferenceSetInt A ∧ ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n →
+      ∀ a, Erdos1194.IsLargerElement A n a → (a : ℝ) ≤ C * (n : ℝ) ^ 3 / Real.log n
+```
+
+The three definitions are those of google-deepmind/formal-conjectures (commit `9097e2f9`; imported, not copied):
+
+```lean
+def IsPerfectDifferenceSet (D : Set ℕ) (n : ℕ) : Prop :=
+  D.offDiag.BijOn (fun (a, b) => (a - b : ZMod n)) {x : ZMod n | x ≠ 0}
+def IsPerfectDifferenceSetInt (A : Set ℕ) : Prop := 0 ∉ A ∧ IsPerfectDifferenceSet A 0
+def IsLargerElement (A : Set ℕ) (n a : ℕ) : Prop := a ∈ A ∧ ∃ b ∈ A, a = b + n
+```
+
+Reading: `A` is a set of positive integers (`0 ∉ A`). `ZMod 0` is `ℤ`; the map `(a, b) ↦ a − b` from the pairs of
+distinct elements of `A` to the non-zero integers is a bijection, so every non-zero integer is a difference in
+exactly one way. `IsLargerElement A n a` says that `a` is the larger element of a pair with difference `n`; this
+is `a_n`. One real constant `C` is chosen before `n`. The bound is `C·n³/log n` with real division and the
+natural logarithm; `2 ≤ n` is necessary because `log 1 = 0`. The same file proves the statement with all
+definitions unfolded (`erdos_1194_upper_log_elementary`). The theorem depends on the axioms `propext`,
+`Classical.choice`, `Quot.sound` only. Build instructions, the trusted base, the list of what is not covered
+and the differences from the paper text: [`lean/erdos1194/README.md`](lean/erdos1194/README.md).
 
 ## What is not claimed
 
@@ -112,8 +120,8 @@ compiled [PDF](paper/erdos1194_upper_bound.pdf)).
 | Relation to Delcourt–Postle (paper §1, Appendix B) | Written out and checked by one AI referee: the transversal theorem follows from their Theorem 1.16 with a smaller, unspecified constant and without one hypothesis; the constant 1/200 of the paper does not follow. The proof of their theorem was not checked. |
 | Second route: the cited theorem [Delcourt–Postle, Theorem 1.16] | Published in a refereed journal. Not used by the proof of version 2. Version 1 (`paper/v1/`) derives the result from it; an AI referee checked the cited paper in part only, and the concentration steps of that paper are not verified by us. |
 | Novelty | Literature search on 2026-11-29 by an AI agent: **we found no prior work** for Theorem 1. Six papers were then read in full text (Chen–Fang 2027, Fang 2021, Chen–Fang 2022 part II, Ruzsa 2026, Chen–Fang 2011, Fang 2020); none has a statement on `a_n`. Two items were read in part only (Fang 2024; a 2008 survey of Cilleruelo, from a poor copy); they also have no statement on `a_n` in the parts that were read. A second reading of the sources of the search by a further AI agent did not change the result. Limits of the search: paper §8, item 5. No novelty is claimed for the transversal theorem. |
-| Human peer review | **None.** |
-| Lean proof of Theorem 1 | **None yet.** A formalization is in progress. Machine-checked in Lean in a working tree that is not yet in this repository: all twelve statements of the round, the schedule and the counting finish of the Star Transversal Theorem; all ten items of the thinning lemma; the application lemma; and seven of the ten cases of the invariant lemma (Lemma 5). Open: three cases of the invariant lemma and the final assembly. The Lean statements of these parts already have the corrected forms of version 2.2 where we compared them (see `STATUS.md`). `lean/Erdos1194Greedy.lean` proves the classical bound `a_n ≤ 16·n³` only. |
+| **Formal proof** | **Complete; see [`lean/erdos1194/`](lean/erdos1194/).** Lean 4.33.1 with Mathlib; 21,587 lines; final audit passed (fresh build, no `sorry`, three standard axioms, second build with the plain compiler, kernel replay with `leanchecker`). It covers Theorem 1 with its whole proof, with a formal proof of the Star Transversal Theorem. It does not cover Appendix B, the value of a constant, or the statements on other work. |
+| Human peer review | **None**, of the paper text and of the Lean statement. |
 | Numerical tests | The construction was run end to end with a SAT solver in place of the transversal theorem (up to `N = 512`, `\|A\| = 1698`). The counting lemmas were tested by brute force. The rounds of Appendix A were simulated by two independent programs. The tests are not a proof; no computation reaches the sizes at which the constants of the proof operate. See `tests/`. |
 
 [`STATUS.md`](STATUS.md) has the list of open risks.
@@ -187,11 +195,12 @@ The full reference list is at the end of the paper.
 
 | Path | Content |
 |---|---|
-| `paper/erdos1194_upper_bound.md` | The proof, version 2.1 (reference text). |
+| `paper/erdos1194_upper_bound.md` | The written proof, version 3.0 (reference text of the paper). |
 | `paper/erdos1194_upper_bound.tex` | LaTeX version (amsart). |
 | `paper/erdos1194_upper_bound.pdf` | PDF of the LaTeX version (compiled with tectonic). |
 | `paper/v1/` | Version 1 (markdown, LaTeX, PDF): the proof modulo the cited theorem of Delcourt and Postle. |
-| `lean/Erdos1194Greedy.lean` | Lean 4 proof of the **classical** bound `a_n ≤ 16·n³`. It does not prove Theorem 1. |
+| `lean/erdos1194/` | **The complete Lean 4 proof of Theorem 1**, with build files, audit script and audit report. |
+| `lean/Erdos1194Greedy.lean` | An earlier, separate Lean 4 proof of the **classical** bound `a_n ≤ 16·n³`. It does not prove Theorem 1. |
 | `tests/` | Test and simulation programs of the AI agents, recorded outputs, and four of the sets that the referee constructed. |
 | `STATUS.md` | Open risks. |
 
@@ -222,7 +231,7 @@ python3 ref_sim.py 2 80 40 48 10 240 1380 0.08 6     # identities of the round, 
 The proofs, the texts and the programs were produced by Claude (Anthropic) AI agents under the direction of the
 owner of this repository (GitHub user `schulzee`): author agents, an editor agent, referee agents, an agent for
 the literature search and an agent that prepared this repository. The owner selected the problem and directed
-the work. No human checked the mathematics line by line. Each referee agent worked from the texts and wrote its
+the work. The Lean proof was written by Claude agents in about 30 work packages; the Lean kernel checks it. No human checked the mathematics line by line. Each referee agent worked from the texts and wrote its
 own test programs.
 
 ## License

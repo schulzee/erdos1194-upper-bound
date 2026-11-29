@@ -1,27 +1,30 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. It is not peer reviewed."
 title: "A perfect difference set with a_n <= C n^3 / log n (upper side of Erdős Problem 1194)"
-version: "2.2"
+version: "3.0"
 authors:
   - alias: schulzee
     name: "schulzee"
 date-released: 2026-11-29
 license: Apache-2.0
 keywords:
+  - Lean 4
+  - Mathlib
   - additive combinatorics
   - perfect difference set
   - Sidon set
   - Erdős Problem 1194
   - conflict-free hypergraph matching
 abstract: >-
-  A written proof, produced by AI agents and checked by AI referees only, that there is a perfect difference
-  set A of positive integers with a_n <= C n^3 / log n for all n >= 2. The proof uses no cited result as a
-  black box. Its one tool is a transversal theorem for star systems. This tool is not a new matching
-  theorem: up to the value of one constant it is a special case of Theorem 1.16 of M. Delcourt and L. Postle
-  on conflict-free matchings (their theorem gives it with a smaller, unspecified constant and needs one
-  hypothesis less), and we give a direct elementary proof of this case. The proof is their semi-random
-  nibble specialised to a disjoint union of stars. Version 1 used their theorem as a cited theorem. It is
-  not a solution of Erdős Problem 1194. Not peer reviewed by a human.
+  A proof that there is a perfect difference set A of positive integers with a_n <= C n^3 / log n for all
+  n >= 2, with a complete machine-checked proof in Lean 4 (directory lean/erdos1194; Lean 4.33.1 with
+  Mathlib; statement in the definitions of google-deepmind/formal-conjectures). The written proof was
+  produced by AI agents and checked by AI referees only. Its one tool, a transversal theorem for star
+  systems, is not a new matching theorem: up to the value of one constant it is a special case of Theorem
+  1.16 of M. Delcourt and L. Postle on conflict-free matchings, and the proof is their semi-random nibble
+  specialised to a disjoint union of stars. The result improves the known upper bound by one logarithm and
+  answers Problem 1 of Cilleruelo and Nathanson (2008). It is not a solution of Erdős Problem 1194. Not
+  peer reviewed by a human.
 references:
   - type: article
     title: "Finding an almost perfect matching in a hypergraph avoiding forbidden submatchings"
